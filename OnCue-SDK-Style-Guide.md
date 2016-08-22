@@ -1,5 +1,3 @@
-# OnCue SDK Style Guide
-
 ## Formatting
 
 ### Braces
