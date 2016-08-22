@@ -139,5 +139,3 @@ Example to create "default" CDN setting:  (default has single cdnTag value only)
     }
 }
 ```
-
-## TODO:  DOCUMENT STB CDN
