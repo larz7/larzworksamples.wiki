@@ -5,9 +5,6 @@
 4. External customer login (3-legged token) for when they want to consume content using website.
 5. Set top box (STB) login (3-legged token) for when customers want to consume content using STB.
 
-### Basics
-Look in Agyo client documentation for details on AccessToken.
-
 ### Login
 
 #### API Details
