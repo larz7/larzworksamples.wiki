@@ -1,6 +1,6 @@
 #### There are 5 scenarios:
-1. Client login for server to server auth (When a "external" OnCue system is calling one of IPTV services hosted in LK)(2-legged token)
-2. Internal user login for (3-legged token) when employees are using tools such as OnIT to make changes.
+1. Client login for server to server auth (When a "external" OnCue system is calling a service hosted in LK)(2-legged token)
+2. Internal user login for (3-legged token) when employees are using service management tools such as to make changes.
 3. External customer login (3-legged token) for when they want to consume content using mobile app.
 4. External customer login (3-legged token) for when they want to consume content using website.
 5. Set top box (STB) login (3-legged token) for when customers want to consume content using STB.
