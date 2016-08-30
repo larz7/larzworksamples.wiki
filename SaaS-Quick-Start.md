@@ -1,8 +1,8 @@
-Server backend service for OnIT SaaS toolset and browser client app, help manage the many workflows that power the fiOS product
+The following instructions apply to the server back end service for the OnIT SaaS toolset and browser client app.  Installing the toolkit and client app will enable you to manage the many workflows that power the fiOS product.
 
 ## Overview
 
-This service includes:
+This back end service includes:
 
 * Authentication leveraging int-accounts
 * Proxy system that proxies:
@@ -22,7 +22,7 @@ This service includes:
 brew install mongodb26
 mongod --config /usr/local/etc/mongod.conf
 ```
-If this is the first time you are running mongo, create the `onit` db and `onit-rw` user.
+If this is the first time you are running Mongo, create the `onit` db and `onit-rw` user.
 
 ```
 mongo
@@ -139,7 +139,7 @@ Your first time loading the service/client you will need to disable auth.
 * Then, find your account under Admin/Accounts and add the Onit/Admin/Super User role.
 * Once your account has been saved with the super admin role you can enable auth and restart the onit-service
 * Log out and back in again
-* Finally, create a POST request to http://localhost:3000/admin/nav/section/createDefaults in order to generate the default navigation sections
+* Create a POST request to http://localhost:3000/admin/nav/section/createDefaults in order to generate the default navigation sections
 
 ## Proxy Whitelist
 
