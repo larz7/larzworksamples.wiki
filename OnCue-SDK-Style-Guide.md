@@ -1,7 +1,7 @@
 ## Formatting
 
 ### Braces
-Each brace should get its own line and should line up with its matching brace. For example:
+Each brace should get its own line and line up with its matching brace. For example:
 
 	Car::getDistanceDriven(bool inKM)
 	{
