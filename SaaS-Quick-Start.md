@@ -14,15 +14,15 @@ This service includes:
 
 ## Quick Start
 
-Make sure you have at a minimum **Java 7** installed. The default version installed on Mac OSX is Java 6, so make sure you install the latest version of Java.
+* Make sure you have at a minimum **Java 7** installed. The default version installed on Mac OSX is Java 6, so install the latest version of Java if you have not done so already.
 
-And make sure you have a local instance of MongoDB running. You should use Version 2 (as Mongo 3 is not compatible). Brew will install mongodb version 3 by default if you do `brew install mongodb`.
+* Make sure you have a local instance of MongoDB running. You should use Version 2 since Mongo 3 is not compatible. Brew will install MongoDB version 3 by default if you run `brew install mongodb`.
 
 ```sh
 brew install mongodb26
 mongod --config /usr/local/etc/mongod.conf
 ```
-If this is the first time using mongo, create the `onit` db and `onit-rw` user.
+If this is the first time you are running mongo, create the `onit` db and `onit-rw` user.
 
 ```
 mongo
