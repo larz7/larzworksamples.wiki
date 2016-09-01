@@ -23,7 +23,8 @@ https://imdev-1-0.inventory.svc.oncue.com:8443/v2/artifact/cdn  (Example is for 
 Maestro maintains a cache of CDN settings stored in InventoryService, and refreshes the cache every hour by default.
 You can use service config (intelmedia.ws.sdk.device.mobileCDN.cacheRefresh) to adjust the refresh frequency.
 
-Refresh is executed by a GET call to https://imdev-1-0.inventory.svc.oncue.com:8443/v2/artifact/cdn, and parsing the response to convert to a CDN mapping:  Map(key -> cdnTag)
+Refresh is executed by a GET call to:
+ https://imdev-1-0.inventory.svc.oncue.com:8443/v2/artifact/cdn, and parsing the response to convert to a CDN mapping:  Map(key -> cdnTag)
 
 Map key can be either "default", "someCarrierID_carrier" or "someDeviceID_deviceid"; Map value is the cdnTag name.
 
