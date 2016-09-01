@@ -14,7 +14,7 @@ Be sure to specify the following:
 
 Once your application has been registered and assigned appropriate permissions, you will get a 2-legged client access token that can be used for subsequent requests. This token must be refreshed before its expiry or after it is invalidated. The token is base-64 encoded and may be decoded to view additional context about your client (e.g. business ID). Tampering with the token will result in a `401 UNAUTHORIZED` error.
 
-Note: For other APIs, a 3-legged user access token required._
+Note: For other APIs, a 3-legged user access token required.
 
 Example headers:
 ```HTTP
