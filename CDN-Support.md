@@ -14,17 +14,16 @@ We support 3 kind of CDN settings to indicate what CDN tag should be used:
 - default
    - the default CDN tag
 
-The settings is specified in Inventory under the cdn kind.  You can look at current settings with a GET call to:
+The settings is specified in Inventory under the CDN kind.  You can look at current settings with a GET call to:
 
 https://imdev-1-0.inventory.svc.oncue.com:8443/v2/artifact/cdn  (Example is for dev env)
 
 ### Maestro CDN cache
 
-Maestro maintains a cache of CDN settings stored in InventoryService, and refresh the cache every hour by default.
+Maestro maintains a cache of CDN settings stored in InventoryService, and refreshes the cache every hour by default.
 You can use service config (intelmedia.ws.sdk.device.mobileCDN.cacheRefresh) to adjust the refresh frequency.
 
-Refresh is executed by a by GET call to https://imdev-1-0.inventory.svc.oncue.com:8443/v2/artifact/cdn, and parsing the response
-and convert to a CDN mapping:  Map(key -> cdnTag)
+Refresh is executed by a GET call to https://imdev-1-0.inventory.svc.oncue.com:8443/v2/artifact/cdn, and parsing the response to convert to a CDN mapping:  Map(key -> cdnTag)
 
 Map key can be either "default", "someCarrierID_carrier" or "someDeviceID_deviceid"; Map value is the cdnTag name.
 
@@ -35,7 +34,7 @@ The mobile deviceid (guci) and the carrier is used in the CDN search.
 
 Custom(deviceid) -> Carrier -> Default -> Maestro default CDN
 
-If there a hit in any stage of the search, the cdn tag found will be used and search will not be continued.
+If there is a hit in any stage of the search, the CDN tag found will be used and search will not be continued.
 
 Maestro default CDN is the value defined in service config by (intelmedia.ws.sdk.device.mobileCDN.default).  If the
 value is not found, we fallback to prod_oncue cdn tag.
