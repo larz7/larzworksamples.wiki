@@ -1,9 +1,9 @@
 ## Mobile CDN
 
-For the CDN tag used by mobile app, it will be determine by the CDN settings set in InventoryService.  The setting is
+The CDN tag used by mobile app is determined by the CDN settings set in InventoryService.  The setting is
 per environment (dev/qa/prod).
 
-We support 3 kind of CDN settings to indicate what CDN tag should be used:
+Three types of CDN settings are supported to indicate what CDN tag should be used:
 
 - custom
    - allow specification of deviceID(s) to CDN tag mapping
@@ -21,26 +21,27 @@ https://imdev-1-0.inventory.svc.oncue.com:8443/v2/artifact/cdn  (Example is for 
 ### Maestro CDN cache
 
 Maestro maintains a cache of CDN settings stored in InventoryService, and refreshes the cache every hour by default.
-You can use service config (intelmedia.ws.sdk.device.mobileCDN.cacheRefresh) to adjust the refresh frequency.
+You can use service config :intelmedia.ws.sdk.device.mobileCDN.cacheRefresh to adjust the refresh frequency.
 
 Refresh is executed by a GET call to:
+
 https://imdev-1-0.inventory.svc.oncue.com:8443/v2/artifact/cdn
 
 To parse the response to convert to a CDN mapping use:  Map(key -> cdnTag)
 
-Map key can be either "default", "someCarrierID_carrier" or "someDeviceID_deviceid"; Map value is the cdnTag name.
+Map key can be either "default", "someCarrierID_carrier" or "someDeviceID_deviceid"; Map value is the  cdnTag name.
 
-### Deciding which cdnTag to use
+### Deciding which CDN tag to use
 
 For mobile apps, during bootup call, Maestro will search for the cdnTag to use in the following order.
 The mobile deviceid (guci) and the carrier is used in the CDN search.
 
 Custom(deviceid) -> Carrier -> Default -> Maestro default CDN
 
-If there is a hit in any stage of the search, the CDN tag found will be used and search will not be continued.
+If there is a hit in any stage of the search, the cdnTag found will be used and search will not be continued.
 
-Maestro default CDN is the value defined in service config by (intelmedia.ws.sdk.device.mobileCDN.default).  If the
-value is not found, we fallback to prod_oncue cdn tag.
+Maestro default CDN is the value defined in service config: intelmedia.ws.sdk.device.mobileCDN.default.  If the
+value is not found, the fall back is to prod_oncue cdn tag.
 
 ### How to lookup CDN settings in InventoryService
 
