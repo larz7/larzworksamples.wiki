@@ -24,14 +24,13 @@ Maestro maintains a cache of CDN settings stored in InventoryService, and refres
 You can use service config (intelmedia.ws.sdk.device.mobileCDN.cacheRefresh) to adjust the refresh frequency.
 
 Refresh is executed by a GET call to:
-
 https://imdev-1-0.inventory.svc.oncue.com:8443/v2/artifact/cdn
 
-and parsing the response to convert to a CDN mapping:  Map(key -> cdnTag)
+To parse the response to convert to a CDN mapping use:  Map(key -> cdnTag)
 
 Map key can be either "default", "someCarrierID_carrier" or "someDeviceID_deviceid"; Map value is the cdnTag name.
 
-### Deciding which CDN tag to use
+### Deciding which cdnTag to use
 
 For mobile apps, during bootup call, Maestro will search for the cdnTag to use in the following order.
 The mobile deviceid (guci) and the carrier is used in the CDN search.
