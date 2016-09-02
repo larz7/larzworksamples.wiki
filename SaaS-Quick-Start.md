@@ -55,7 +55,7 @@ $ git clone https://github.oncue.verizon.net/iptv/onit.git
 $ cd onit
 ```
 
-* Use jenkins to [get your own certs](https://jenkins.oncue.verizon.net:8443/job/buildtools-generate-cert/) for communicating with dev/qa and download them after the build is complete.
+* Use Jenkins to [get your own certs](https://jenkins.oncue.verizon.net:8443/job/buildtools-generate-cert/) for communicating with dev/qa and download them after the build is complete.
 * Create (or copy your own) config file in ```http/src/main/resources/local.conf```.
 * Edit ```local.conf``` to make sure that:
   * Database ```db.mongodb.servers``` is pointed to ```localhost:27017```
