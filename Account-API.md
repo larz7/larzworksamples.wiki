@@ -9,7 +9,7 @@
 
 **HTTP Method**: `GET`
 
-**URI**:  `/accounts/devices`
+**Path**:  `/accounts/devices`
 
 **Required Headers**:
 
@@ -72,7 +72,7 @@
 
 **HTTP Method**: `GET`
 
-**URI**:  `/accounts/device/names`
+**Path**:  `/accounts/device/names`
 
 **Required Headers**:
 
