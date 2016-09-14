@@ -2,7 +2,7 @@ The following instructions apply to the server back end service for the OnIT Saa
 
 ## Overview
 
-This back end service includes:
+The back end service includes:
 
 * Authentication leveraging int-accounts
 * Proxy system that proxies:
