@@ -16,7 +16,7 @@ The back end service includes:
 
 * Make sure you have at a minimum **Java 7** installed. The default version installed on Mac OSX is Java 6, so install the latest version of Java if you have not done so already.
 
-* Make sure you have a local instance of MongoDB running. You should use Version 2 since Mongo 3 is not compatible. Brew will install MongoDB version 3 by default if you run `brew install mongodb`.
+* Make sure you have a local instance of MongoDB running. You should use Version 2 since Mongo 3 is not compatible. Brew will install MongoDB version 3 by default.  Run `brew install mongodb`.
 
 ```sh
 brew install mongodb26
