@@ -1,4 +1,4 @@
-This site is a supplement to my [main portfolio](http://larzworksamples.x10host.com). 
+This site is a supplement to my [main portfolio](http://larzworksamples.x10host.com) and [my front end web designs](http://codepen.io/Larz77/full/ORWayd/). 
 
 The reason this content is here is because it is in Markdown and intended specifically for developer audiences.
 
