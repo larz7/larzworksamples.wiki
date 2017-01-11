@@ -9,20 +9,20 @@ This site is maintained by the IPTV Documentation team and serves as a reference
 
 The goal is that it is primarily a discovery tool that links to the well-maintained project information used within a given software component (for example, don't duplicate the monitoring documentation just linking too it).
 
-If there's something you feel is missing, we'd love to hear about it! Please email [Timothy Perrett](mailto:timothy.m.perrett@one.verizon.com) or [Niranjan Ghate](mailto:niranjan.p.ghate@one.verizon.com).
+If there's something you feel is missing, we'd love to hear about it! Please email [Larz](mailto:larzofthenorth@gmail.com).
 
 <h1 id="meet-the-architects" class="page-header">Meet the Architects</h1>
 
-If you are struggling with an aspect of your project, and not sure where or what is the right thing to do, then that is a perfect occasion to reach out to the architecture team! The team is broken down into several specialised subject areas, with several team members in each, so we hope to always be able to help you, no matter what the problem is.
+The architecture team is organized according to several priority areas.
 
 <h3 id="infrastructure-architects" data-subheading-of="meet-the-architects">
   Service and Infrastructure
 </h3>
 
-For anything "in the cloud" or that pertains to process automation around our platform, service and infra arch is who you need to speak too.
+For cloud architecture, development processes, and automation regarding the IPTV platform, services, your primary points of contact are:
 
-+ [Timothy Perrett](mailto:timothy.m.perrett@one.verizon.com)
-+ [Stew O'Connor](mailto:stew.oconnor@one.verizon.com)
++ [Architect1 (mailto:null@nullvoidnull.net)
++ [Architect2](mailto:null@nullvoidnull.net)
 
 <h3 id="security-architects" data-subheading-of="meet-the-architects">
   Security
@@ -30,7 +30,7 @@ For anything "in the cloud" or that pertains to process automation around our pl
 
 Security is of course a very cross-cutting concern, covering every level of the stack. If you are not sure what SSL certificates you need, how our hardware-level security works, or you have questions about DRM, contact security arch.
 
-+ [Niranjan Ghate](mailto:niranjan.p.ghate@one.verizon.com)
++ [Security](mailto:null@nullvoidnull.net)
 
 <h3 id="data-science-architects" data-subheading-of="meet-the-architects">
   Data Science
