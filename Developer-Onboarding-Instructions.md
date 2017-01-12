@@ -21,7 +21,7 @@ The architecture team is organized according to several priority areas.
 
 For cloud architecture, development processes, and automation regarding the IPTV platform, services, your primary points of contact are:
 
-+ [Architect1 (mailto:null@nullvoidnull.net)
++ [Architect1] (mailto:null@nullvoidnull.net)
 + [Architect2](mailto:null@nullvoidnull.net)
 
 <h3 id="security-architects" data-subheading-of="meet-the-architects">
@@ -56,19 +56,19 @@ If you just joined the IPTV team, welcome. The document below outlines the steps
   JIRA
 </h2>
 
-For project management, the team uses JIRA, which [can be found here](https://ctlabs.verizon.net). You can login to JIRA using your VZ domain username and password (the one for your primary computer).
+For project management, the team uses JIRA, which [can be found here]. You can login to JIRA using your VZ domain username and password (the one for your primary computer).
 
 <h2 id="confluence" data-subheading-of="getting-started">
   Confluence
 </h2>
 
-Many of the teams use Github pages for their documentation efforts, when the target audidence is other members of engineering. However, many of the teams also make use of Confluence, which [can be found here](https://ctlabs.verizon.net/docs).
+Many of the teams use Github pages for their documentation efforts, when the target audidence is other members of engineering. However, many of the teams also make use of Confluence, which [can be found here].
 
 <h2 id="slack" data-subheading-of="getting-started">
   Slack
 </h2>
 
-The VZ labs team uses [Slack](https://slack.com) to communicate. Slack is available on all DevNet connected circuits (including VPN), or OnRDNet (red cable) at the San Jose development site. To obtain access to slack, you need to request access to the Slack admin - Hans Krober. Drop him an email with your email address, and VZID.
+The VZ labs team uses [Slack](https://slack.com) to communicate. Slack is available on all DevNet connected devices (including VPN), or OnRDNet. To obtain access to slack, you need to request access to the Slack admin.
 
 <h2 id="vpn-setup" data-subheading-of="getting-started">
   VPN setup
