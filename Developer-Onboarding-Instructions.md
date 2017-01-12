@@ -31,15 +31,11 @@ Security is of course a very cross-cutting concern, covering every level of the 
   Data Science
 </h3>
 
-Questions about computer vision, large-scale data processing or math, contact data science arch.
-
-+ [Russell Horton](mailto:russell.horton@one.verizon.com)
-
 <h3 id="everything-else-architects" data-subheading-of="meet-the-architects">
   Everything Else
 </h3>
 
-This document deliberately ommits all the various details associated to hardware, client platform, player, application, transcoding and network engineering. For information about these topics, please see the appropriate team leaders. If you have questions, concerns or complaints about anything that architecture team are doing as a whole, [Suri Medapati](mailto:suri.medapati@one.verizon.com) is the lead engineering Fellow for IPTV.
+This document deliberately omits all the various details associated to hardware, client platform, player, application, transcoding and network engineering. For information about these topics, please see the appropriate team leaders. If you have questions, concerns or complaints about anything that architecture team are doing as a whole, contact IPTV engineering management.
 
 <h1 id="getting-started" class="page-header">
   Getting Started
@@ -51,13 +47,13 @@ If you just joined the IPTV team, welcome. The document below outlines the steps
   JIRA
 </h2>
 
-For project management, the team uses JIRA, which [can be found here]. You can login to JIRA using your VZ domain username and password (the one for your primary computer).
+For project management, the team uses JIRA, which [can be found here]. You can login to JIRA using your domain username and password (the one for your primary computer).
 
 <h2 id="confluence" data-subheading-of="getting-started">
   Confluence
 </h2>
 
-Many of the teams use Github pages for their documentation efforts, when the target audidence is other members of engineering. However, many of the teams also make use of Confluence, which [can be found here].
+Many of the teams use Github pages for their documentation efforts, when the target audience is other members of engineering. However, many of the teams also make use of Confluence, which [can be found here].
 
 <h2 id="slack" data-subheading-of="getting-started">
   Slack
@@ -85,7 +81,7 @@ All engineering staff in the IPTV org should setup the DevNet VPN. You first mus
   <img src="images/devnet-vpn.png" />
 </div>
 
-The DevNet VPN does not have any outbound proxies or client configuration. It is essentially a split VPN tunnel that allows VZ traffic down the VPN and plain internet traffic out of your network connection, unabated. It should be noted however, that not all routes work when connecting to some of the internal systems - whilst rare, this does happen from time to time. Most notable amongst these is the VSAP system you may need to access to file expenses. With this in mind, if you need to use these systems and you are not on a Verizon site, then you should connect to the Sacremento VPN.
+The DevNet VPN does not have any outbound proxies or client configuration. It is essentially a split VPN tunnel that allows VZ traffic through the VPN and internet traffic out of your network connection. Note, not all routes work when connecting to some of the internal systems.
 
 <h2 id="build-setup" data-subheading-of="getting-started">
   Build setup
