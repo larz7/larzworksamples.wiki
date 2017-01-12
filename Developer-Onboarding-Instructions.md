@@ -1,8 +1,3 @@
-+++
-layout = "single"
-title  = "Home"
-+++
-
 <h1 id="welcome" class="page-header">Welcome</h1>
 
 This site is maintained by the IPTV Documentation team and serves as a reference for the entire IPTV engineering staff. This site will be updated as details change.
