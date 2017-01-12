@@ -275,7 +275,7 @@ Within the [iptv organisation](https://github.oncue.verizon.net/iptv) you - the 
 
 * Every team has at least one team maintainer, and the role of the maintainer is to deal with team management and act as the coordinator for github tasks within that team. *There is no centralised build team looking after this stuff - you are the maintainers*.
 
-* Typically speaking, the team maintainers are the heads of the team in question from an organisational reporting perspective, but logically, teams should be constructed as they are needed (which should not be frequently). With this in mind, there may be times where engineers from one team, will join another team. In the event this happens, the team maintainer will recieve a notification that requires them to approve or deny that member becoming a part of their team. Bare in mind that if a member joins your team, they will have full access and control over all the repos in your team - so choose wisely.
+* Typically speaking, the team maintainers are the heads of the team in question from an organisational reporting perspective, but logically, teams should be constructed as they are needed (which should not be frequently). With this in mind, there may be times where engineers from one team, will join another team. In the event this happens, the team maintainer will receive a notification that requires them to approve or deny that member becoming a part of their team. Bare in mind that if a member joins your team, they will have full access and control over all the repos in your team - so choose wisely.
 
 * If you have 3rd party contractors, then these folks should not be added to the IPTV organisation as a whole, as this will grant read access to every single repository. Instead, these indivuduals should be managed on a per-case basis, as different contractors will require different access to various repositories.
 
@@ -285,7 +285,7 @@ Within the [iptv organisation](https://github.oncue.verizon.net/iptv) you - the 
   Development Process
 </h2>
 
-As mentioned earlier in this document, we make heavy use of [Github]("https://github.oncue.verizon.net") within our development workflow. In practice this means that every mainline project has a repository that exists under the [iptv](https://github.oncue.verizon.net/iptv) organization. This repository should only host two types of work (with a rare third exception):
+As mentioned earlier in this document, we make heavy use of [Github]("https://github.null.net") within our development workflow. In practice this means that every mainline project has a repository that exists under the [iptv](https://github.null.net/iptv) organization. This repository should only host two types of work (with a rare third exception):
 
 1. `master` branch that contains the latest working `HEAD`.
 2. `gh-pages` branch that contains the latest project documentation.
@@ -295,15 +295,7 @@ In addition, upon every release build, *Jenkins* automatically cuts and pushes a
 
 With that being said, no actual development work takes place in that mainline repository: instead, we adopt a "fork and pull" workflow. In practice this means that given a mainline repository `intelmedia/foo` you would *fork* this to `username/foo`, and then conduct all your development work in the fork. Upon completing your assigned work for the foo project, you would send a pull request to the upstream mainline repository. Look for the Fork button in the Github UI:
 
-<div class="clearing">
-  <img src="images/github-fork.png" width="300" />
-</div>
-
 Once you have a fork in place, clone your project by finding the git url in the UI:
-
-<div class="clearing">
-  <img src="images/github-url.png" width="250" />
-</div>
 
 To actually do the clone, you will run the following command in your shell:
 
@@ -329,7 +321,7 @@ There is one golden rule with pull requests: In the unlikely event you have acce
   Versioning Policy
 </h2>
 
-Over time, versioning of software becomes a major issue, and different people attach different semantics to a version number. In an effort to disambiguate this issue for teams within the organization, the following is the versioning policy here at OnCue, and many systems assume this policy (where not following this policy could cause you problems).
+Over time, versioning of software becomes a major issue, and different people attach different semantics to a version number. In an effort to disambiguate this issue for teams within the organization, the following is the versioning policy and many systems assume this policy (where not following this policy could cause you problems).
 
 * **Breaking**: for a change to be breaking, usually one of the following statements is true: a) my project is a library, and the change i'm making is *binary* incompatible with the users of my library, either through source changes made directly, or something transitive like the upgrade of dependencies. b) my project is a service, and the API provided for callers has changed in a way that is no longer compatible with what they were previously using, and its impossible for the old API to be supported further.
 
@@ -341,9 +333,9 @@ Over time, versioning of software becomes a major issue, and different people at
   Travis CI
 </h2>
 
-Our Travis CI installation is [located here](https://travis.oncue.verizon.net) and you will need a valid Github account in order to access it. Travis is intended for doing builds and functional testing: that is, everything should be self-contained to Travis, and it is not a catch-all location for arbitrary automation in the way Jenkins can too frequently be used. Travis is exceedingly simple to use, and to get started you simply need to enable a build for one of your projects.
+Our Travis CI installation is [located here](https://travis.null.net) and you will need a valid Github account in order to access it. Travis is intended for doing builds and functional testing: that is, everything should be self-contained to Travis, and it is not a catch-all location for arbitrary automation in the way Jenkins can too frequently be used. Travis is exceedingly simple to use, and to get started you simply need to enable a build for one of your projects.
 
-Enabling a build for a given repository requires that you have admin rights to said repo. With the way our [iptv organization](https://github.oncue.verizon.net/iptv) has its teams setup, this means that you can enable builds for any repository which your team owns. For repositories that you do not own, but have visibility on, you can access builds and logs, but not control the build directly (as its not your team responsibility).
+Enabling a build for a given repository requires that you have admin rights to said repo. With the way our [iptv organization](https://github.null.net/iptv) has its teams setup, this means that you can enable builds for any repository which your team owns. For repositories that you do not own, but have visibility on, you can access builds and logs, but not control the build directly (as its not your team responsibility).
 
 <div class="alert alert-warning" role="alert">
   <strong>Warning</strong> If you want to enable a build for a repository in your own user-space on github (e.g <a href="https://github.oncue.verizon.net/tim/howdy">tim/howdy</a> then the <code>travis</code> Github user must be added as <a href="https://help.github.com/articles/adding-collaborators-to-a-personal-repository/">repository collaborator</a>)
@@ -443,9 +435,9 @@ Getting new staff setup in a timely fashion can be tricky if you're not entirely
 
 ### General Workarounds
 
-1. Apply for the new employee badge at least two weeks before the employee start date. You must have a valid VZID in order to apply, and you'll need a portrait photo of the emplyoees face. Once gathered, your executive admin can make the badge application for you. Keep a look out for an approval pending email for the badge, as it will not be processed until that has been completed.
+1. Apply for the new employee badge at least two weeks before the employee start date. You must have a valid VZID in order to apply, and you'll need a portrait photo of the employees face. Once gathered, your executive admin can make the badge application for you. Keep a look out for an approval pending email for the badge, as it will not be processed until that has been completed.
 
-1. Order emplyoee laptop ahead of time and ensure that IT have it the day before the new hire starts. Often HR will not run orientation until 11am, so having the laptop means you can get the employee setup before orientatoin even begins (making use of the below section about the relevant systems)
+1. Order employee laptop ahead of time and ensure that IT have it the day before the new hire starts. Often HR will not run orientation until 11am, so having the laptop means you can get the employee setup before orientation even begins (making use of the below section about the relevant systems)
 
 ### System Access
 
@@ -453,7 +445,7 @@ There are a variety of systems the new hire will require access too, but nearly 
 
 #### AAORS for remote access
 
-AAORs is the IT system that governs if your employee has remote access or not. Visit [the AAOR site](https://isapps.verizon.com/cvce/Webpages/) from *safari on mac or windows explorer*, then look for AORS menu on the left hand side. Click it and then open the menu item called "Individual Access Request". Enter the new employee VZID and hit continue, following the steps as you go. Once submitted, you will recieve (as their manager) an email asking you to approve the request. Go back to the main AORS site and look for Access Request Status, and plumb in the recipet number you got on the email. You should then be presented with the option to approve the request or not, and when prompted with a very large table of things to grant access for, you're looking for "Universal ID - Remote Access". Check the box, and complete the form.
+AAORs is the IT system that governs if your employee has remote access or not. Visit [the AAOR site](https://isapps.null.net/cvce/Webpages/) from *safari on mac or windows explorer*, then look for AORS menu on the left hand side. Click it and then open the menu item called "Individual Access Request". Enter the new employee VZID and hit continue, following the steps as you go. Once submitted, you will receive (as their manager) an email asking you to approve the request. Go back to the main AORS site and look for Access Request Status, and the receipt number you got on the email. You should then be presented with the option to approve the request or not, and when prompted with a very large table of things to grant access for, you're looking for "Universal ID - Remote Access". Check the box, and complete the form.
 
 ### USP for OTP token and SPIN
 
@@ -473,13 +465,13 @@ Visit [jira.verizon.com](https://jira.verizon.com) and file a new NPDAAA access 
 
 ### Slack
 
-File a DOPS ticket on the CT labs JIRA (as their manager) or speak to Hans/Craig and ask for a favour ;-) Slack is a use it or loose it system: users that are inactive for two weeks are marked as inactive, and up for suspension. If your account becomes suspended, ask an admin nicely to restore your acccess.
+File a DOPS ticket on the CT labs JIRA (as their manager) or speak to Hans/Craig and ask for a favour ;-) Slack is a use it or loose it system: users that are inactive for two weeks are marked as inactive, and up for suspension. If your account becomes suspended, ask an admin nicely to restore your access.
 
 ### Github
 
 File a DOPS ticket through JIRA.  Github is a use it or loose it system: users that are inactive for a month will be marked dormant and have their accounts suspended (since we pay per seat). If your account becomes suspended, ask an admin to restore your access.
 
-### {jira,confluence}.verizon.com
+### {jira,confluence}.company.net
 
 and file a new Atlassian Tools Request under NPDAAA. Specify that you want JIRA and Confluence access and be sure to fill in all the fields. If the employee has not yet started work, be sure to highlight that in the notes and include email address and vzid.
 
