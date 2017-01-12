@@ -67,19 +67,15 @@ The VZ labs team uses [Slack](https://slack.com) to communicate. Slack is availa
 
 All engineering staff in the IPTV org should setup the DevNet VPN. You first must have your manager file a network access JIRA [here](https://ctlabs.verizon.net). Once accepted and added to the system, you need to configure your Junos client accordingly. Follow these steps:
 
-1. Open Junos Puse
-1. Go to File -> Connections -> Add
-1. New VPN box will open
-1. Select UAC or SSL-VPN for Type
-1. Enter DevNet for Name
-1. Ever https://rcnsslvpn.verizon.com/mac for Server URL
-1. Select Add
-1. Select Connect for this new connection
-1. Use same credentials as the standard VPN when connecting
-
-<div class="clearing">
-  <img src="images/devnet-vpn.png" />
-</div>
+1. Open Junos Pulse
+2. Go to File -> Connections -> Add
+3. New VPN box will open
+4. Select UAC or SSL-VPN for Type
+5. Enter DevNet for Name
+6. Ever https://vpn.null.com/mac in the Server URL field
+7. Select Add
+8. Select Connect for this new connection
+9. Use same credentials as the standard VPN when connecting
 
 The DevNet VPN does not have any outbound proxies or client configuration. It is essentially a split VPN tunnel that allows VZ traffic through the VPN and internet traffic out of your network connection. Note, not all routes work when connecting to some of the internal systems.
 
@@ -94,15 +90,15 @@ mkdir -p ~/bin && \
 curl -o ~/bin/sbt https://raw.githubusercontent.com/paulp/sbt-extras/master/sbt
 ```
 
-Once you have SBT setup, the first time you use a project it will attempt to download all the dependencies needed to make a successful build. Internally SBT uses Apache Ivy which generally speaking reaches out to repositories on the internet to get said dependencies. Internally, we have a Nexus mirror for dependencies in order to keep build resolution times to a minimum, and this mirror also contains our non-public IP (i.e. we should never publish Verizon artifacts to publicly hosted services - unless they are approved for public code release by the legal team; see [the Open Source section](open-source.html) for more on that).
+Once you have SBT setup, the first time you use a project it will attempt to download all the dependencies needed to make a successful build. Internally SBT uses Apache Ivy which reaches out to repositories on the internet to retrieve dependencies. Internally, we have a Nexus mirror for dependencies in order to keep build resolution times to a minimum.  This mirror also contains our non-public IP (i.e. we should never publish Verizon artifacts to publicly hosted services - unless they are approved for public code release by the legal team; see [the Open Source section](open-source.html) for more on that).
 
-Whilst the Nexus repositories will work for you out of the gate with anyone of our projects (resolvers are supplied as a part of our plugin), you will get a significant speed bump in local resolution times by using the following configuration, and placing it in a `~/.sbt/repositories` file:
+While the Nexus repositories will work for all of our projects (resolvers are supplied as a part of our plugin), you will see latency in local resolution times by using the following configuration, and placing it in a `~/.sbt/repositories` file:
 
 ```
 [repositories]
   local
-  nexus-maven-proxy-releases: https://nexus.oncue.verizon.net/nexus/content/groups/internal/
-  nexus-ivy-proxy-releases: https://nexus.oncue.verizon.net/nexus/content/groups/internal-ivy/, [organization]/[module]/(scala_[scalaVersion]/)(sbt_[sbtVersion]/)[revision]/[type]s/[artifact](-[classifier]).[ext]
+  nexus-maven-proxy-releases: https://nexus.null.null.net/nexus/content/groups/internal/
+  nexus-ivy-proxy-releases: https://nexus.null.null.net/nexus/content/groups/internal-ivy/, [organization]/[module]/(scala_[scalaVersion]/)(sbt_[sbtVersion]/)[revision]/[type]s/[artifact](-[classifier]).[ext]
 ```
 
 Then, in your `~/.bash_profile` (or `.bashrc` if you're on linux) add the following:
@@ -111,13 +107,13 @@ Then, in your `~/.bash_profile` (or `.bashrc` if you're on linux) add the follow
 export SBT_OPTS="-Dsbt.override.build.repos=true"
 ```
 
-Once again: whilst the system will work for you locally without these two steps, doing so will mean you never need to reach out to the internet and it will drastically reduce your dependency resolution times.
+While the system will work for you locally without these two steps, doing so will mean you never need to reach out to the internet and it will drastically reduce your dependency resolution times.
 
 <h2 id="docker-setup" data-subheading-of="getting-started">
   Docker setup
 </h2>
 
-Docker is used for much of our deployment infrastructure, so you need to ensure that Docker is setup on your machine. The recomended path for instalation is to [fetch the installer from docker.com](https://docs.docker.com/engine/installation/mac/) and follow the instructions. The all-in-one Docker Toolbox installer will provide a virutalbox VM and the relevant docker client binaries. It is also possible to install view Homebew, but these recipes can often be out of date so its typically better to install / upgrade via the toolbox method.
+Docker is used for IPTV deployment infrastructure. The recommended path for installation is to [fetch the installer from docker.com](https://docs.docker.com/engine/installation/mac/) and follow the instructions. The all-in-one Docker Toolbox installer will provide a VirutalBox VM and the relevant docker client binaries. It is also possible to install view Homebew, but these recipes can often be out of date so its typically better to install / upgrade via the toolbox method.
 
 Once installed, the all-one-one toolbox should have created a Docker VM named `default` and given you access to the `docker-machine command`.
 
@@ -143,10 +139,10 @@ Since your Docker setup lives inside a VM, you need to configure some environmen
 eval $(docker-machine env default)
 ```
 
-OnCue stores all of its images in a private registry (multiple registries in practice), but there is a primary development repository, and in order to configure it you must tell docker how to login to it. Here's an example:
+IPTV stores all of its images in a private registry (multiple registries in practice), but there is a primary development repository, and in order to configure it you must tell docker how to login to it. Here's an example:
 
 ```
-docker login -u myuser -p mypass -e myemail docker.iptv.oncue.com
+docker login -u myuser -p mypass -e myemail docker.iptv.null.net
 ```
 
 This will write a JSON configuration file to `~/.docker/config.json`, which contains the login credentials you just provided, and is a standard docker point of configuration. You can ask a service and infrastructure architect for the credentials that you should use.  (Note: if you received just an email and a token, the token may be the username:password, Base64 encoded.)
@@ -161,7 +157,7 @@ docker pull docker.iptv.oncue.com/units/foundation-alpine-3-2-jdk8
   Docker on the VPN
 </h3>
 
-All the network circuts are in place for this to work flawlessly from Verizon corporate networks. However, there are additional steps to take for using docker on the DevNet VPN, when Junos Pulse is active. These instructions assume you have a docker machine with the name `default`, and you can either follow the instructions to understand *how* this works, or you can simply install [this script](https://github.oncue.verizon.net/gist/tim/e840b37d6cf286d66af7) into `/usr/local/bin/docker-vpn`, run `chmod 755 /usr/local/bin/docker-vpn` and then open a new shell, and run `docker-vpn`.
+All the network circuits are in place for this to work flawlessly from Verizon corporate networks. However, there are additional steps to take for using docker on the DevNet VPN, when Junos Pulse is active. These instructions assume you have a docker machine with the name `default`, and you can either follow the instructions to understand *how* this works, or you can simply install [this script](https://github.oncue.verizon.net/gist/tim/e840b37d6cf286d66af7) into `/usr/local/bin/docker-vpn`, run `chmod 755 /usr/local/bin/docker-vpn` and then open a new shell, and run `docker-vpn`.
 
 Start off _not_ connected to the VPN and with your machine stopped (`docker-machine stop default`). The first time that you do this it is important that you start your machine while you are disconnected from the VPN so you can inspect the routes it sets up.
 
@@ -184,7 +180,7 @@ Routing tables
 
 Internet:
 Destination        Gateway            Flags        Refs      Use   Netif Expire
-192.168.99         link#10            UC              1        0 vboxnet
+192.168.xx.xx      link#7              UC              1      0     vboxnet
 ```
 
 This means that VirtualBox is using the 192.168.99 subnet.
@@ -200,7 +196,7 @@ This should return something like:
 ```
 vboxnet0: flags=8943<UP,BROADCAST,RUNNING,PROMISC,SIMPLEX,MULTICAST> mtu 1500
         ether 0a:00:27:00:00:00
-        inet 192.168.99.1 netmask 0xffffff00 broadcast 192.168.99.255
+        inet 192.168.xx.x netmask 0xffffff00 broadcast 192.168.xx.xxx
 ```
 
 We see that `inet 192.168.99.1` corresponds to the subnet we found with `netstat`. Note the name of the interface (in this case `vboxnet0`). We will need this later.
@@ -214,8 +210,8 @@ sudo route delete -net 192.168.99
 # NOT SHOWN: if you'd like you can now confirm that it's gone with `netstat -nr`
 
 # add a route to bypass the VPN when hitting the VirtualBox network
-# replace 192.168.99 and vboxnet0 with your subnet and interface from earlier
-❯ sudo route add -net 192.168.99 -interface vboxnet0
+# replace 192.168.xx.xx and vboxnet0 with your subnet and interface from earlier
+❯ sudo route add -net 192.168.xx.xx -interface vboxnet0
 ```
 
 You should now be able to ping your VM without DevNet getting in the way.
@@ -227,7 +223,7 @@ ping $(docker-machine ip default)
 Since you are connected to DevNet, you should also be able to connect to our Docker repository.
 
 ```
-telnet docker.iptv.oncue.com 443
+telnet docker.iptv.null.net 443
 ```
 
 If that works, then you should be all set! You should be able to do a `docker pull` as mentioned earlier.
