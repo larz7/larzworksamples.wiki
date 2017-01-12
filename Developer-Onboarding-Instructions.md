@@ -490,12 +490,12 @@ File a DOPS ticket on the CT labs JIRA (as their manager) or speak to Hans/Craig
 
 ### Github
 
-File a DOPS ticket on the CT labs JIRA (as their manager) or speak to Hans and ask for a favour ;-) Github is a use it or loose it system: users that are inactive for a month will be marked domant and have their accounts suspended (as we pay per seat). If your account becomes suspended, ask an admin nicely to restore your acccess.
+File a DOPS ticket through JIRA.  Github is a use it or loose it system: users that are inactive for a month will be marked dormant and have their accounts suspended (since we pay per seat). If your account becomes suspended, ask an admin to restore your access.
 
 ### {jira,confluence}.verizon.com
 
-Only apply for this if the employee is going to be working with other teams in the mothership. This does not apply to most staff. [Visit the JIRA](http://jira.verizon.com/secure/Dashboard.jspa) and file a new Atlassian Tools Request under NPDAAA. Specify that you want JIRA and Confluence access and be sure to fill in all the fields. If the employee has not yet started work, be sure to highlight that in the notes and incldue email address and vzid.
+and file a new Atlassian Tools Request under NPDAAA. Specify that you want JIRA and Confluence access and be sure to fill in all the fields. If the employee has not yet started work, be sure to highlight that in the notes and include email address and vzid.
 
-### CT Labs JIRA
+### CTLabs JIRA
 
-Nothing special needed over here, as the employees domain account will work as soon as their start date has passed.
+Use your domain login.
