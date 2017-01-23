@@ -1171,15 +1171,15 @@ The `ads-dataset-browser` requires:
 * EMR Access
   * Needs ability to create emr jobs
 * S3 Access
-  * read/write access to `s3://{imdev,imqa,improd}-dsc-dataset-store` bucket (depending on the environment this is getting deployed to)
+  * read/write access to `s3://{ixdev,imxqa,ixxprod}-dsc-dataset-store` bucket (depending on the environment this is getting deployed to)
 
 The following configurations should be supplied:
 
-* `oncue.ads.env`: Environment for bucket selection. Defaults to `dev`, other choices: `imdev`, `imqa`, `improd`
-* `intelmedia.ads.dataset.scheduler.modelEvaluation.enable`: Toggle for enabling report workflows.  Reporting workflow periodically triggers an EMR job that evaluates the efficacy of our models.  This should be set to `true`
-* `oncue.ads.detect.modelEvaluation.jar`: The s3 location of the model evaluation jar (`s3://{imdev,imqa,improd}-dsc-datasetstore/model-evaluator/ads-model-evaluator-assembly-(version).jar`).  This jar must be deployed as part of a seperate deployment (refer to the [ads-model-evaluator repo](http://github-media.sc.intel.com/IntelMedia/ads-model-evaluator) for deployment information).
+* `xxxxx.ads.env`: Environment for bucket selection. Defaults to `dev`, other choices: `ixdev`, `ixxqa`, `ixxxprod`
+* `xxxxx.ads.dataset.scheduler.modelEvaluation.enable`: Toggle for enabling report workflows.  Reporting workflow periodically triggers an EMR job that evaluates the efficacy of our models.  This should be set to `true`
+* `xxxxxx.ads.detect.modelEvaluation.jar`: The s3 location of the model evaluation jar (`s3://{imdev,imqa,improd}-dsc-datasetstore/model-evaluator/ads-model-evaluator-assembly-(version).jar`).  This jar must be deployed as part of a seperate deployment (refer to the [ads-model-evaluator repo](http://github-media.sc.xxxxxx.com/xxxxxx/ads-model-evaluator) for deployment information).
 
-In addition to this configuration, the jar specified in config `intelmedia.ads.dataset.scheduler.modelEvaluation.jar` must exist.
+In addition to this configuration, the jar specified in config `xxxxxxx.ads.dataset.scheduler.modelEvaluation.jar` must exist.
 
 ## Deploying ads-model-evaluator-assembly jar to S3
 
@@ -1220,11 +1220,11 @@ Once the interactive console has been loaded, run the following command:
 ### Step 4: Copy code below into console
 
 ````
-import intelmedia.ads.logodetection._
+import xxxxxxxa.ads.logodetection._
 import scala.concurrent.ExecutionContext.Implicits.global
 import java.io.File
-import intelmedia.ads.Clients
-import intelmedia.ads.blobstore._
+import xxxxx.ads.Clients
+import xxxxxx.ads.blobstore._
 import scala.concurrent.Await
 import scala.concurrent.duration.Duration
 val openCVHome = new File("native/Darwin/opencv")
