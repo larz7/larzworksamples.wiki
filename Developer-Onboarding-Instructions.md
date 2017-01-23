@@ -35,13 +35,11 @@ Security is of course a very cross-cutting concern, covering every level of the 
   Everything Else
 </h3>
 
-This document deliberately omits all the various details associated to hardware, client platform, player, application, transcoding and network engineering. For information about these topics, please see the appropriate team leaders. If you have questions, concerns or complaints about anything that architecture team are doing as a whole, contact IPTV engineering management.
-
 <h1 id="getting-started" class="page-header">
   Getting Started
 </h1>
 
-If you just joined the IPTV team, welcome. The document below outlines the steps you need to complete in order to get setup with our development lifecycle internally. This document assumes you have completed the IT on-boarding process and have a Verizon imaged laptop.
+The instructions below outlines how to get set up with IPTV development.
 
 <h2 id="jira" data-subheading-of="getting-started">
   JIRA
@@ -107,7 +105,7 @@ Then, in your `~/.bash_profile` (or `.bashrc` if you're on linux) add the follow
 export SBT_OPTS="-Dsbt.override.build.repos=true"
 ```
 
-While the system will work for you locally without these two steps, doing so will mean you never need to reach out to the internet and it will drastically reduce your dependency resolution times.
+While the system will work for you locally without these two steps, doing so will mean you never need to reach out to the Internet and it will reduce your dependency resolution times.
 
 <h2 id="docker-setup" data-subheading-of="getting-started">
   Docker setup
