@@ -267,23 +267,9 @@ Within the [iptv organisation](https://github.oncue.verizon.net/iptv) you - the 
 
 * We rely on organisational teams for managing access control. A driving principal we have is that teams own repositroies, not individuals. Whenever you are creating a repository, it is critical that a team is assigned the admin role (see example screenshot)
 
-<div class="clearing">
-  <img src="images/github-repo-team.png" />
-</div>
-
-* Every team has at least one team maintainer, and the role of the maintainer is to deal with team management and act as the coordinator for github tasks within that team. *There is no centralised build team looking after this stuff - you are the maintainers*.
-
-* Typically speaking, the team maintainers are the heads of the team in question from an organisational reporting perspective, but logically, teams should be constructed as they are needed (which should not be frequently). With this in mind, there may be times where engineers from one team, will join another team. In the event this happens, the team maintainer will receive a notification that requires them to approve or deny that member becoming a part of their team. Bare in mind that if a member joins your team, they will have full access and control over all the repos in your team - so choose wisely.
-
-* If you have 3rd party contractors, then these folks should not be added to the IPTV organisation as a whole, as this will grant read access to every single repository. Instead, these indivuduals should be managed on a per-case basis, as different contractors will require different access to various repositories.
-
-* As a general rule, Github is a use-it-or-loose it system. If you are inactive for a month, we will revoke your access automatically, as we the product is licensed per-seat. If you ever loose access, but believe you should not have, please contact the DevOps team.
-
 <h2 id="development-process" data-subheading-of="getting-started">
   Development Process
 </h2>
-
-As mentioned earlier in this document, we make heavy use of [Github]("https://github.null.net") within our development workflow. In practice this means that every mainline project has a repository that exists under the [iptv](https://github.null.net/iptv) organization. This repository should only host two types of work (with a rare third exception):
 
 1. `master` branch that contains the latest working `HEAD`.
 2. `gh-pages` branch that contains the latest project documentation.
