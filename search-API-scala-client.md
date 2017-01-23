@@ -1,10 +1,9 @@
-# Ads-Ingestion-Api
+# API
 
-[![Build Status](https://travis.oncue.verizon.net/iptv/ads-ingestion-api.svg?token=Lp2ZVD96vfT8T599xRfV&branch=master)](https://travis.oncue.verizon.net/iptv/ads-ingestion-api)
-[![codecov](https://codecov.oncue.verizon.net/ghe/iptv/ads-ingestion-api/branch/master/graph/badge.svg)](https://codecov.oncue.verizon.net/ghe/iptv/ads-ingestion-api)
+[![Build Status](https://travis.xxxx.null.net/iptv/ads-ingestion-api.svg?token=Lp2ZVD96vfT8T599xRfV&branch=master)](https://travis.xxxx.null.net/iptv/ads-ingestion-api)
+[![codecov](https://codecov.xxxx.null.net/ghe/iptv/ads-ingestion-api/branch/master/graph/badge.svg)](https://codecov.xxxx.null.net/ghe/iptv/ads-ingestion-api)
 
-Ads-Ingestion-Api automates the downloading, transcoding, and management
-of third party ad content.
+This API automates the downloading, transcoding, and management of third party ad content.
 
 ## REST Interface
 
@@ -66,7 +65,7 @@ Returns information about the application instance.
 
   * **Code:** 200 <br />
     **Content:**
-    ``{"servicename":"ads-ingestion:qa:1.0","version":{"major":1,"minor":0,"micro":"100"},"gitRevision":"75841e2009f262e4a8f36b8ccf6536454bd1c1f8","buildDate":"Thu Sep 24 13:17:40 PDT 2015","apis":[],"dependencies":[{"name":"Discovery","version":{"major":1,"minor":0}},{"name":"DevAdmin","version":{"major":1,"minor":0}}],"configFeatures":{"intelmedia.ws.s2s.cacheWarmupEnabled":{"typ":"bool","value":false,"matcher":{},"tolerance":1},"intelmedia.ws.s2s.discoveryLocation":{"typ":"string","value":"s2s-imqa.svc.oncue.com:8443","matcher":{},"tolerance":0},"intelmedia.ws.s2s.cacheWarmupPeriod":{"typ":"string","value":"1 hour","matcher":{},"tolerance":1},"intelmedia.ws.s2s.cacheWarmupStart":{"typ":"string","value":"1 second","matcher":{},"tolerance":1},"intelmedia.ws.s2s.clientPrivateKeyKey":{"typ":"string","value":"/opt/certificates/hsm_key.pem","matcher":{},"tolerance":0},"intelmedia.ws.s2s.caPublicCertificate":{"typ":"string","value":"/opt/certificates/ca_bundle_internal.pem","matcher":{},"tolerance":0},"intelmedia.ws.s2s.defaultServiceTag":{"typ":"string","value":"vod:qa@validated","matcher":{},"tolerance":0},"intelmedia.ws.s2s.clientPublicCertificate":{"typ":"string","value":"/opt/certificates/cert_with_chain_internal.pem","matcher":{},"tolerance":0}}}``
+    ``{"servicename":"ads-ingestion:qa:1.0","version":{"major":1,"minor":0,"micro":"100"},"gitRevision":"75841e2009f262e4a8f36b8ccf6536454bd1c1f8","buildDate":"Thu Sep 24 13:17:40 PDT 2015","apis":[],"dependencies":[{"name":"Discovery","version":{"major":1,"minor":0}},{"name":"DevAdmin","version":{"major":1,"minor":0}}],"configFeatures":{"ixxxxxx.ws.s2s.cacheWarmupEnabled":{"typ":"bool","value":false,"matcher":{},"tolerance":1},"ixxxxxx.ws.s2s.discoveryLocation":{"typ":"string","value":"s2s-imqa.svc.xxxx.com:8443","matcher":{},"tolerance":0},"xxxxx.ws.s2s.cacheWarmupPeriod":{"typ":"string","value":"1 hour","matcher":{},"tolerance":1},"xxxxx.ws.s2s.cacheWarmupStart":{"typ":"string","value":"1 second","matcher":{},"tolerance":1},"ixxxxx.ws.s2s.clientPrivateKeyKey":{"typ":"string","value":"/opt/certificates/hsm_key.pem","matcher":{},"tolerance":0},"inxxx.ws.s2s.caPublicCertificate":{"typ":"string","value":"/opt/certificates/ca_bundle_internal.pem","matcher":{},"tolerance":0},"ixxxxa.ws.s2s.defaultServiceTag":{"typ":"string","value":"vod:qa@validated","matcher":{},"tolerance":0},"xxxxxa.ws.s2s.clientPublicCertificate":{"typ":"string","value":"/opt/certificates/cert_with_chain_internal.pem","matcher":{},"tolerance":0}}}``
 
 * **Error Response:**
 
@@ -364,7 +363,7 @@ None
 **/creative/transcode/failed**
 ----
 
-Given a creative's guid, this entry point marks all transcoding jobs as failed.
+Given a creative's guide, this entry point marks all transcoding jobs as failed.
 
 * **URL**
 
