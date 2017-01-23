@@ -234,10 +234,10 @@ sudo route delete -net 192.168.99
 ```
 
 <div class="alert alert-warning" role="alert">
-  <strong>Warning</strong> Whilst this is a powerful and useful feature for working with docker on the VPN, the process is not automatic - you are responsible for keeping your routing table tidy. If you have static routes in place that accumulate over time, the network may not behave as anticipated.
+<strong>Warning:</strong> While this is a powerful and useful feature for working with docker on the VPN, the process is not automatic.  You are responsible for keeping your routing table up to date. Remove superseded static routes.
 </div>
 
-Now that you have your machine setup ready to work, read the next section to find out how to retrieve the project you have been assigned to work on.
+The next section describes how to retrieve the project you have been assigned to work on.
 
 <h2 id="github" data-subheading-of="getting-started">
   Github
