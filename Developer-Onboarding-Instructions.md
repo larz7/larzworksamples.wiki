@@ -4,7 +4,7 @@ This site is maintained by the IPTV Documentation team and serves as a reference
 
 The goal is that it is primarily a discovery tool that links to the well-maintained project information used within a given software component (for example, don't duplicate the monitoring documentation just linking too it).
 
-If there's something you feel is missing, we'd love to hear about it! Please email [Larz](mailto:larzofthenorth@gmail.com).
+If there's something you feel is missing, we'd love to hear about it! Please email [Larz](mailto:xxxxxh@xxxx.com).
 
 <h1 id="meet-the-architects" class="page-header">Meet the Architects</h1>
 
@@ -63,7 +63,7 @@ The VZ labs team uses [Slack](https://slack.com) to communicate. Slack is availa
   VPN setup
 </h2>
 
-All engineering staff in the IPTV org should setup the DevNet VPN. You first must have your manager file a network access JIRA [here](https://ctlabs.verizon.net). Once accepted and added to the system, you need to configure your Junos client accordingly. Follow these steps:
+All engineering staff in the IPTV org should setup the DevNet VPN. You first must have your manager file a network access JIRA [here](https://xxxxx.xxxxx.net). Once accepted and added to the system, you need to configure your Junos client accordingly. Follow these steps:
 
 1. Open Junos Pulse
 2. Go to File -> Connections -> Add
@@ -85,7 +85,7 @@ The vast majority of builds pertaining to IPTV make use of [Simple Build Tool](h
 
 ```
 mkdir -p ~/bin && \
-curl -o ~/bin/sbt https://raw.githubusercontent.com/paulp/sbt-extras/master/sbt
+curl -o ~/bin/sbt https://raw.githubusercontent.com/xxxx/sbt-extras/master/sbt
 ```
 
 Once you have SBT setup, the first time you use a project it will attempt to download all the dependencies needed to make a successful build. Internally SBT uses Apache Ivy which reaches out to repositories on the internet to retrieve dependencies. Internally, we have a Nexus mirror for dependencies in order to keep build resolution times to a minimum.  This mirror also contains our non-public IP (i.e. we should never publish Verizon artifacts to publicly hosted services - unless they are approved for public code release by the legal team; see [the Open Source section](open-source.html) for more on that).
@@ -131,7 +131,7 @@ If you are _not_ connected to the VPN (DevNet), then you should be able to ping 
 ping $(docker-machine ip default)
 ```
 
-Since your Docker setup lives inside a VM, you need to configure some environment variables so that your `docker` commands work. You might want to check out the output of `docker-machine env default` to see which environment variables it thinks you should set. As long as nothing looks troubling, you can go ahead and run it.
+Since your Docker setup is maintained inside a VM, you need to configure some environment variables so that your `docker` commands work. You might want to check out the output of `docker-machine env default` to see which environment variables it thinks you should set. As long as nothing looks troubling, you can go ahead and run it.
 
 ```
 eval $(docker-machine env default)
@@ -148,7 +148,7 @@ This will write a JSON configuration file to `~/.docker/config.json`, which cont
 Verify your installation with the following image pull:
 
 ```
-docker pull docker.iptv.oncue.com/units/foundation-alpine-3-2-jdk8
+docker pull docker.xxxx.xxxx.com/units/foundation-alpine-3-2-jdk8
 ```
 
 <h3 id="docker-vpn" data-subheading-of="getting-started">
@@ -243,9 +243,9 @@ The next section describes how to retrieve the project you have been assigned to
   Github
 </h2>
 
-All source at OnCue is managed using Git, and we exclusively use Github for managing our repository access and team organization. There are some general rules to obey when using the Github system:
+All source is managed using Git, and we exclusively use Github for managing our repository access and team organization. There are some general rules to obey when using the Github system:
 
-1. **Never** share your Github credentials with anyone. Ever. Github contains the companies most sensitive intellectual property and should be heavily defended at every turn. See the [security section](../security/) for more information on this.
+1. **Never** share your Github credentials with anyone.
 
 1. **Never** check in large binaries (this includes JARs, RPMs, `.dylib`, `.so` etc etc)
 
