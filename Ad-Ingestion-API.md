@@ -1,8 +1,5 @@
 # API
 
-[![Build Status](https://travis.xxxx.null.net/iptv/ads-ingestion-api.svg?token=Lp2ZVD96vfT8T599xRfV&branch=master)](https://travis.xxxx.null.net/iptv/ads-ingestion-api)
-[![codecov](https://codecov.xxxx.null.net/ghe/iptv/ads-ingestion-api/branch/master/graph/badge.svg)](https://codecov.xxxx.null.net/ghe/iptv/ads-ingestion-api)
-
 This API automates the downloading, transcoding, and management of third party ad content.
 
 ## REST Interface
