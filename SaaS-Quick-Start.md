@@ -1,4 +1,4 @@
-The following instructions apply to the server back end service for the OnIT SaaS toolset and browser client app.  Installing the toolkit and client app will enable you to manage the many workflows that power the fiOS product.
+The following instructions apply to the server back end service for the SaaS toolset and browser client app.  Installing the toolkit and client app will enable you to manage the many workflows that power the product.
 
 ## Overview
 
@@ -10,7 +10,7 @@ The back end service includes:
   * HMAC proxy for forwarding requests to integrations services
   * S2S proxy for managing services through discovery and devadmin
 * Monitoring of proxied requests to monitor health of workflow services
-* Other miscellenous backend services required by the `OnIT Client`
+* Other miscellaneous back end services required by the `Client`
 
 ## Quick Start
 
@@ -26,8 +26,8 @@ If this is the first time you are running Mongo, create the `onit` db and `onit-
 
 ```
 mongo
-> use onit
-> db.createUser({ user: "onit-rw",
+> use client
+> db.createUser({ user: "client-rw",
     pwd: "dummypass",
     roles: ["dbOwner"]
   })
@@ -37,8 +37,8 @@ mongo
 If you already have an int-auth-be user that you want to use, you will need to create a local onit record that matches it.
 ```
 mongo
-> use onit
-> db.Account.insert({"email": "your.name@one.verizon.com",
+> use clientt
+> db.Account.insert({"email": "your.name@xxxxx.com",
   "enabled": true,
   "firstName": "yourFirst",
   "lastName": "yourLast",
@@ -51,23 +51,23 @@ mongo
 ```
 
 ```sh
-$ git clone https://github.oncue.verizon.net/iptv/onit.git
+$ git clone https://github.xxxxx.vxxxxx.net/xxxx/client.git
 $ cd onit
 ```
 
-* Use Jenkins to [get your own certs](https://jenkins.oncue.verizon.net:8443/job/buildtools-generate-cert/) for communicating with dev/qa and download them after the build is complete.
+* Use Jenkins to [get your own certs](https://jenkins.xxxx.xxxxx.net:8443/job/buildtools-generate-cert/) for communicating with dev/qa and download them after the build is complete.
 * Create (or copy your own) config file in ```http/src/main/resources/local.conf```.
 * Edit ```local.conf``` to make sure that:
   * Database ```db.mongodb.servers``` is pointed to ```localhost:27017```
   * Authentication is disabled via ```intelmedia.onit.auth.disabled```
-  * Point to your jenkins-generated certs via ```intelmedia.ws.s2s``` and all its associated keys
+  * Point to your jenkins-generated certs via ```xxxxxx.ws.s2s``` and all its associated keys
 
 Example ```local.conf```, with keys in ```/opt/ssl_nonprod```
 
 ```json
 db.mongodb.servers = ["localhost:27017"]
-db.mongodb.database = "onit"
-db.mongodb.username = "onit-rw"
+db.mongodb.database = "client"
+db.mongodb.username = "client-rw"
 db.mongodb.password = "dummypass"
 
 intelmedia.onit {
@@ -76,7 +76,7 @@ intelmedia.onit {
     disableSecureCookies:"true"   # Set to true if you want to access onit-client via browser using http 
                                   # rather than https during development
                                   
-    auto_enabled_emails:["yourfirst.yourlast@one.verizon.com"]
+    auto_enabled_emails:["yourfirst.yourlast@xxxx.com"]
   }
   clip_token: ""
 }
@@ -90,12 +90,12 @@ intelmedia.onit {
 }
 
 intelmedia.ws.s2s {
-  defaultServiceTag = "oncue:dev@enabled"
+  defaultServiceTag = "company:dev@enabled"
   root {
-    location = "https://s2s-imdev.svc.oncue.com:8443"
+    location = "https://s2s-xxx.xxx.xxxx.com:8443"
   }
   Discovery: {
-    location = "https://s2s-imdev.svc.oncue.com:8443"
+    location = "https://s2s-xxx.xxx.xxxx.com:8443"
   }
   DevAdmin {
     spray.can.client.request-timeout = 60 s
@@ -129,15 +129,15 @@ db.system.version.insert({ "_id" : "authSchema", "currentVersion" : 3 })
 Point your browser to:
 
 ```
-http://localhost:9000/onit/
+http://localhost:9000/client/
 ```
-**Note:** You will need to configure the [onit-client](http://github.oncue.verizon.net/IntelMedia/onit-client) and update the client_app config at [/src/main/resources/application.conf](src/main/resources/application.conf) to point to the right location of the onit-client build.
+**Note:** You will need to configure the [maxt-client](http://github.xxx.xxx.net/xxxx/maxt-client) and update the client_app config at [/src/main/resources/application.conf](src/main/resources/application.conf) to point to the right location of the maxt-client build.
 
 ## Initial Setup
 Your first time loading the service/client you will need to disable auth.
 * First, go the the Admin/Managed Constants section and create an entry for business-id.  You can copy the values from dev.
 * Then, find your account under Admin/Accounts and add the Onit/Admin/Super User role.
-* Once your account has been saved with the super admin role you can enable auth and restart the onit-service
+* Once your account has been saved with the super admin role you can enable auth and restart the xxxx-service
 * Log out and back in again
 * Create a POST request to http://localhost:3000/admin/nav/section/createDefaults in order to generate the default navigation sections
 
