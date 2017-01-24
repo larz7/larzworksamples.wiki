@@ -9,7 +9,7 @@ Before running the commands perform the following.
 - Set the `STATE_REPO_DIR` environment variable to the location of the state-repo.
 
 ## Quick start
-To take a snapshot and diff the entire environment perform the following.
+Perform the following to take a snapshot and diff the entire environment.
 
 Clone awsctl project
 
@@ -44,20 +44,20 @@ diff-commit-all
 # Commands
 ## State Commands
 Those are the top level commands and should be used by automation scripts.
-- `init-state` takes a snapshot of the current state and places is under `STATE_REPO_DIR`.
-- `diff-state` takes a new snapshot of the current state and places it under `/tmp` then compares the state to the saved state under `STATE_REPO_DIR`.
+- `init-state` takes a snapshot of the current state and places is within `STATE_REPO_DIR`.
+- `diff-state` takes a new snapshot of the current state and places it within `/tmp` then compares the state to the saved state under `STATE_REPO_DIR`.
 - `commit-state` commits the diffs to git under `STATE_REPO_DIR`.
 
 
 ## aws-state Commands
 ```
 aws-state setup
-aws-state capture vpc-6b93160f --create # --create is passed the first time only
-aws-state diff vpc-6b93160f
+aws-state capture vpc-ffffffff --create # --create is passed the first time only
+aws-state diff vpc-ffffffff
 ```
 
 ## awsctl Commands
-If you plan to use awsctl directly please run `awsctl setup` first to cache the entire state of the aws environment to `$AWSCTL_HOME/awsctl` directory.
+If you plan to use awsctl directly run `awsctl setup` first to cache the entire state of the aws environment to the `$AWSCTL_HOME/awsctl` directory.
 
 ### Use Cases for awsctl
 
@@ -66,28 +66,28 @@ If you plan to use awsctl directly please run `awsctl setup` first to cache the 
 ```
 $ awsctl list vpcs
 VPC ID			STATE		CIDR BLOCK
-vpc-c7debca2	available	10.122.0.0/16
-vpc-ab1711cf	available	10.123.0.0/16
-vpc-43be7b27	available	10.150.0.0/16
-vpc-51715634	available	10.200.0.0/16
-vpc-d10761b6	available	10.140.0.0/16
-vpc-fdcb4892	available	10.0.0.0/16
-vpc-d039f1b7	available	10.2.0.0/16
-vpc-6b93160f	available	10.117.0.0/16
-vpc-cfb8deab	available	10.123.0.0/16
-vpc-04d42f60	available	10.123.0.0/16
-vpc-519cd934	available	10.124.0.0/16
-vpc-d800dfbf	available	10.96.204.0/24
-vpc-bc7cebd9	available	10.20.0.0/16
-vpc-2b3af24c	available	10.0.0.0/16
-vpc-c0a4cca5	available	10.123.0.0/16
-vpc-5f9a5d3a	available	10.1.0.0/16
-vpc-7fa9281a	available	10.1.0.0/16
-vpc-4ec48e2b	available	10.123.0.0/16
-vpc-feac6699	available	10.0.0.0/24
-vpc-7300df14	available	10.96.204.0/24
-vpc-40f2c325	available	10.116.0.0/24
-vpc-961945f3	available	10.125.0.0/16
+vpc-ffffffff	available	10.xxx.0.0/16
+vpc-ffffffff	available	10.xxx.0.0/16
+vpc-ffffffff	available	10.xxx.0.0/16
+vpc-ffffffff	available	10.xxx.0.0/16
+vpc-ffffffff	available	10.xxx.0.0/16
+vpc-ffffffff	available	10.x.0.0/16
+vpc-ffffffff	available	10.x.0.0/16
+vpc-ffffffff	available	10.xxx.0.0/16
+vpc-ffffffff	available	10.xxx.0.0/16
+vpc-ffffffff	available	10.xxx.0.0/16
+vpc-ffffffff	available	10.xxx.0.0/16
+vpc-ffffffff	available	10.xx.xxx.0/24
+vpc-ffffffff9	available	10.xx.0.0/16
+vpc-ffffffff	available	10.0.0.0/16
+vpc-ffffffff	available	10.xxx.0.0/16
+vpc-ffffffff	available	10.x.0.0/16
+vpc-ffffffff	available	10.x.0.0/16
+vpc-ffffffff	available	10.xxx.0.0/16
+vpc-ffffffff	available	10.x.x.0/24
+vpc-ffffffff	available	10.xx.xxx.0/24
+vpc-ffffffff	available	10.xxx.0.0/24
+vpc-ffffffff3	available	10.xxx.0.0/16
 ```
 
 - describe a VPC by VPC-ID
