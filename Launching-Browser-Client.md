@@ -59,7 +59,7 @@ $ cd onit
 * Create (or copy your own) config file in ```http/src/main/resources/local.conf```.
 * Edit ```local.conf``` to make sure that:
   * Database ```db.mongodb.servers``` is pointed to ```localhost:27017```
-  * Authentication is disabled via ```intelmedia.onit.auth.disabled```
+  * Authentication is disabled via ```webapp.service.auth.disabled```
   * Point to your jenkins-generated certs via ```xxxxxx.ws.s2s``` and all its associated keys
 
 Example ```local.conf```, with keys in ```/opt/ssl_nonprod```
@@ -70,10 +70,10 @@ db.mongodb.database = "client"
 db.mongodb.username = "client-rw"
 db.mongodb.password = "dummypass"
 
-intelmedia.onit {
+webapp.service {
   auth {
     disabled:"true"
-    disableSecureCookies:"true"   # Set to true if you want to access onit-client via browser using http 
+    disableSecureCookies:"true"   # Set to true if you want to access webapp-client via browser using http 
                                   # rather than https during development
                                   
     auto_enabled_emails:["yourfirst.yourlast@xxxx.com"]
@@ -89,7 +89,7 @@ webapp.service {
   }
 }
 
-intelmedia.ws.s2s {
+location.ws.s2s {
   defaultServiceTag = "company:dev@enabled"
   root {
     location = "https://s2s-xxx.xxx.xxxx.com:8443"
@@ -152,7 +152,7 @@ The proxypass action allows the proxy of requests to other domains.
 
 ## Proxy Config
 
-* The proxy config is cached for a configurable duration via `intelmedia.onit.proxy_configs_cache_duration` (currently 1 hour).
+* The proxy config is cached for a configurable duration via `webapp.service.proxy_configs_cache_duration` (currently 1 hour).
 * The cache is invalidated when a record is added/updated/removed.
 * Cache can also be manually invalidated via GET => /config/cache-reset.  **Caution**: There may be multiple instances of the service running in production.  Manually clearing cache may require invoking this action on the individual instances
 * Proxy config entries are tied to a specific build number
