@@ -194,7 +194,7 @@ hugo server -w -b 127.0.0.1 -p 4000
 
 Hugo will automatically refresh the page when the source files are changed, which can be very helpful when one is iterating on the documentation site over time.
 
-<h2>Nelson-cli</h2>
+<h1>Nelson-cli</h1>
 
 ## Getting Started
 
@@ -261,13 +261,13 @@ $ nelson dcs list
 # show the units deployed in a given datacenter
 $ nelson units list --namespaces dev --datacenters us-west-2
 
-# show the units availabe in several datacenters
+# show the units available in several datacenters
 $ nelson units list --namespaces dev --datacenters us-west-2,us-west-1
 
-# show the units availabe in all datacenters for a given namespace
+# show the units available in all datacenters for a given namespace
 $ nelson units list --namespaces dev
 
-# show the units availabe in all datacenters for a given namespace and status
+# show the units available in all datacenters for a given namespace and status
 $ nelson units list --namespaces dev --statuses deploying,ready,deprecated
 
 # show the units that have been terminated by nelson in a given namespace
@@ -287,13 +287,13 @@ $ nelson units commit -- foo --version 1.2.3 --target qa
 # show the stacks deployed in a given datacenter
 $ nelson stacks list --namespaces dev --datacenters us-west-2
 
-# show the stacks availabe in several datacenters
+# show the stacks available in several datacenters
 $ nelson stacks list --namespaces dev --datacenters us-west-2,us-west-1
 
-# show the stacks availabe in all datacenters for a given namespace
+# show the stacks available in all datacenters for a given namespace
 $ nelson stacks list --namespaces dev
 
-# show the stacks availabe in all datacenters for a given namespace and status
+# show the stacks available in all datacenters for a given namespace and status
 $ nelson stacks list --namespaces dev --statuses deploying,ready,deprecated
 
 # show the stacks that have been terminated by nelson in a given namespace
