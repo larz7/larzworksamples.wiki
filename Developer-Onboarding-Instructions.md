@@ -22,7 +22,7 @@ AAORs is the IT system that governs if your employee has remote access or not. V
 
 ### USP for OTP token and SPIN
 
-Visit [usp.xxxx.com](http://usp.xxxx.com/) and have the employee setup their security profile, and SPIN (the 8-digit random number they will use as a part of their auth token). It is important - although quite tedious - that the user sets up their security questions at this time. In order to setup a new OTP device token, go to the right hand link list and choose "Universal Identity Services". Choose the second tab at the bottom called "Device Information", and then hit the "Add New Device" button to setup a new computer or mobile phone. It is recommended that the employee setup their laptop and a Verizon issued phone (if applicable) so that they have some redundancy in OTP provider.
+Visit [usp.xxxx.com](http://usp.xxxx.com/) and have the employee setup their security profile, and SPIN (the 8-digit random number they will use as a part of their auth token). It is important - although quite tedious - that the user sets up their security questions at this time. In order to setup a new OTP device token, go to the right hand link list and choose "Universal Identity Services". Choose the second tab at the bottom called "Device Information", and then hit the "Add New Device" button to setup a new computer or mobile phone. It is recommended that the employee setup their laptop and a company issued phone (if applicable) so that they have some redundancy in OTP provider.
 
 ### DevNet access
 
@@ -130,7 +130,7 @@ mkdir -p ~/bin && \
 curl -o ~/bin/sbt https://raw.githubusercontent.com/xxxx/sbt-extras/master/sbt
 ```
 
-Once you have SBT setup, the first time you use a project it will attempt to download all the dependencies needed to make a successful build. Internally SBT uses Apache Ivy which reaches out to repositories on the internet to retrieve dependencies. Internally, we have a Nexus mirror for dependencies in order to keep build resolution times to a minimum.  This mirror also contains our non-public IP (i.e. we should never publish Verizon artifacts to publicly hosted services - unless they are approved for public code release by the legal team; see [the Open Source section](open-source.html) for more on that).
+Once you have SBT setup, the first time you use a project it will attempt to download all the dependencies needed to make a successful build. Internally SBT uses Apache Ivy which reaches out to repositories on the internet to retrieve dependencies. Internally, we have a Nexus mirror for dependencies in order to keep build resolution times to a minimum.  This mirror also contains our non-public IP (e.g. we should never publish artifacts to publicly hosted services - unless they are approved for public code release.).
 
 While the Nexus repositories will work for all of our projects (resolvers are supplied as a part of our plugin), you will see latency in local resolution times by using the following configuration, and placing it in a `~/.sbt/repositories` file:
 
@@ -197,7 +197,7 @@ docker pull docker.xxxx.xxxx.com/units/foundation-alpine-3-2-jdk8
   Docker on the VPN
 </h3>
 
-All the network circuits are in place for this to work flawlessly from Verizon corporate networks. However, there are additional steps to take for using docker on the DevNet VPN, when Junos Pulse is active. These instructions assume you have a docker machine with the name `default`, and you can either follow the instructions to understand *how* this works, or you can simply install [this script](https://github.oncue.verizon.net/gist/tim/e840b37d6cf286d66af7) into `/usr/local/bin/docker-vpn`, run `chmod 755 /usr/local/bin/docker-vpn` and then open a new shell, and run `docker-vpn`.
+All the network circuits are in place for this to work from corporate networks. However, there are additional steps to take for using docker on the DevNet VPN, when Junos Pulse is active. These instructions assume you have a docker machine with the name `default`, and you can either follow the instructions to understand *how* this works, or you can simply install [this script](https://github.xxxx.xxxx.net/gist/xxxx/e840b37d6cf286d66af7) into `/usr/local/bin/docker-vpn`, run `chmod 755 /usr/local/bin/docker-vpn` and then open a new shell, and run `docker-vpn`.
 
 Start off _not_ connected to the VPN and with your machine stopped (`docker-machine stop default`). The first time that you do this it is important that you start your machine while you are disconnected from the VPN so you can inspect the routes it sets up.
 
@@ -291,11 +291,11 @@ All source is managed using Git, and we exclusively use Github for managing our 
 
 1. **Never** check in large binaries (this includes JARs, RPMs, `.dylib`, `.so` etc etc)
 
-1. By default, your Github credentials will allow you to create repositories under your username and also under the `iptv` organisation (you must name your repos lowercase, and use hyphens as the name separator). Github is relatively self-service, and you can request to join teams approprie to your work by [visiting the iptv teams page](https://github.oncue.verizon.net/orgs/iptv/teams). Each team has an assigned Team Maintainer who approves access and controls the read/write/admin privileges for each repository.
+1. By default, your Github credentials will allow you to create repositories under your username and also under the `iptv` organisation (you must name your repos lowercase, and use hyphens as the name separator). Github is relatively self-service, and you can request to join teams appropriate to your work by [visiting the Github teams page](https://github.xxxxx.xxxxx.net/orgs/xxxxx/teams). Each team has an assigned Team Maintainer who approves access and controls the read/write/admin privileges for each repository.
 
 1. Never push directly to the mainline master of a project, even if you are a project administrator (the correct development process is discussed under [Development Process](#development-process))
 
-1. Github Enterprise is the *only* place we store source code. Never, ever, under any circumstances put Verizon source code onto an internet accessible location without first having architectural, security and legal sign-off to do so. Our source code is the companies number one asset and it must be protected.
+1. Github Enterprise is the *only* place we store source code. Never, ever, under any circumstances put source code onto an internet accessible location without first having architectural, security and legal sign-off to do so. Our source code is the companies number one asset and it must be protected.
 
 1. Finally, be kind. Github is not a limitless utopia of unbounded resources. It is hosted on internal bare-metal servers and those servers do have limits in the real world (e.g. disk space and network I/O), so before you checkin that huge 800mb binary and ask people to clone that repo, please remember the system is a shared resource.
 
@@ -303,11 +303,11 @@ All source is managed using Git, and we exclusively use Github for managing our 
   Repositories &amp; Teams
 </h3>
 
-Within the [iptv organisation](https://github.oncue.verizon.net/iptv) you - the developers - have the ability to create new repositories. With great power however, comes great responsibility and the following policies must be adheared too:
+Within the organization you have the ability to create new repositories.
 
 * Repository names must be lowercase, and not include spaces or underscores. The typical convention is "nelson-client" or "buoy". More often than not we prefer single-word names over long, needlessly explanatory names (such things belong in the description text or the `README`)
 
-* We rely on organisational teams for managing access control. A driving principal we have is that teams own repositroies, not individuals. Whenever you are creating a repository, it is critical that a team is assigned the admin role (see example screenshot)
+* We rely on organizational teams for managing access control. A driving principal we have is that teams own repositories, not individuals. Whenever you are creating a repository, it is critical that a team is assigned the admin role (see example screenshot)
 
 <h2 id="development-process" data-subheading-of="getting-started">
   Development Process
