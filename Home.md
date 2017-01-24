@@ -2,4 +2,4 @@ This site is being prepared as a testbed for generating HTML from Github. For no
 
 The navigation menu to the far right links to my Markdown work samples targeted to developer audiences.
 
-**Note - All of the documentation is for superseded, deprecated or non-implemented systems.**
+**All of the documentation is for superseded, deprecated or non-implemented systems.**
