@@ -6,8 +6,8 @@ MemSQL Ops scripts
 
 ```
 cd dbs
-sh install-db.sh -u <memsql user> -p <memsql password> -s "imdev-memsql-main-master.svc.oncue.com" -P 31001 -d accounts
-sh install-db.sh -u <memsql user> -p <memsql password> -s "imdev-memsql-main-master.svc.oncue.com" -P 31001 -d kosekiDB
+sh install-db.sh -u <memsql user> -p <memsql password> -s "ixxxx-memsql-main-master.svc.xxxx.com" -P 31001 -d accounts
+sh install-db.sh -u <memsql user> -p <memsql password> -s "ixxx-memsql-main-master.svc.xxxxx.com" -P 31001 -d kxxxDB
 ```
 
 ## Deploy Jobs
