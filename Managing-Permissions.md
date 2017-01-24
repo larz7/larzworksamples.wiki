@@ -16,7 +16,7 @@ Content-Type: `application/json`
     Authorization: Bearer YWJjZGVmZ3wyfDFNSkI5UEpRM0JJU0E3MEFINEJGSFJDNEtZS1RSMDZIfGpzZGxmamRzbGtma3NqfDI0fGFiY2RlZmdoMTIzNDU2N3wxMC4wLjAuMXx8MTAgMTEgMTIgMTM0IDU2NDcgODcyOCAyODI5fDN8dGJkfDIwMTctMDUtMTlUMTc6MTU6MzlafGlqaWppamlqaWppamlqaWo=
     {
       "name": "create-channel",
-      "serviceName": "koseki",
+      "serviceName": "xxxxx",
       "verb":"post",
       "url":"/v[0-9]+/channel"
     }
@@ -36,7 +36,7 @@ Content-Type: `application/json`
     Authorization: Bearer YWJjZGVmZ3wyfDFNSkI5UEpRM0JJU0E3MEFINEJGSFJDNEtZS1RSMDZIfGpzZGxmamRzbGtma3NqfDI0fGFiY2RlZmdoMTIzNDU2N3wxMC4wLjAuMXx8MTAgMTEgMTIgMTM0IDU2NDcgODcyOCAyODI5fDN8dGJkfDIwMTctMDUtMTlUMTc6MTU6MzlafGlqaWppamlqaWppamlqaWo=
     {
       "name": "create-channel",
-      "serviceName": "koseki",
+      "serviceName": "xxxxx",
       "verb":"post",
       "url":"/v[0-9]+/channel/do"
     }
@@ -68,13 +68,13 @@ Query by service name.
     [
         {
           "name": "create-channel",
-          "serviceName": "koseki",
+          "serviceName": "xxxxx",
           "verb":"post",
           "url":"/v[0-9]+/channel"
         },
         {
           "name": "update-channel",
-          "serviceName": "koseki",
+          "serviceName": "xxxxx",
           "verb":"put",
           "url":"/v[0-9]+/channel"
         }
@@ -89,7 +89,7 @@ Query by service name.
     status: 200 OK
     {
       "name": "create-channel",
-      "serviceName": "koseki",
+      "serviceName": "xxxxx,
       "verb":"post",
       "url":"/v[0-9]+/channel"
     }
@@ -97,20 +97,20 @@ Query by service name.
 ### Get permissions by service name
 
 ###### Sample Request
-    GET /v1/permission/all?serviceName=koseki
+    GET /v1/permission/all?serviceName=xxxxxx
     
 ###### Sample Response
     status: 200 OK
     [
         {
           "name": "create-channel",
-          "serviceName": "koseki",
+          "serviceName": "xxxxx",
           "verb":"post",
           "url":"/v[0-9]+/channel"
         },
         {
           "name": "update-channel",
-          "serviceName": "koseki",
+          "serviceName": "xxxxxx",
           "verb":"put",
           "url":"/v[0-9]+/channel"
         }
@@ -119,7 +119,7 @@ Query by service name.
 # Managing role to permission mapping
 
 Permissions and roles have a many-to-many relationship.  The relationships
- are mannaged as follows.
+ are managed as follows.
 
 ### Add a permission to a role
 
@@ -158,13 +158,13 @@ Permissions and roles have a many-to-many relationship.  The relationships
             "permissions":[
                {
                  "name": "create-channel",
-                 "serviceName": "koseki",
+                 "serviceName": "xxxxxx",
                  "verb":"post",
                  "url":"/v[0-9]+/channel"
                },
                {
                  "name": "update-channel",
-                 "serviceName": "koseki",
+                 "serviceName": "xxxxxxx",
                  "verb":"put",
                  "url":"/v[0-9]+/channel"
                }
