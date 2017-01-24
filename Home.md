@@ -2,4 +2,4 @@ This site is a testbed for generating HTML from Github. For now, it serves as a 
 
 The navigation menu to the far right links to my Markdown work samples targeted to developer audiences.
 
-**Note: all of the documentation is for superseded, deprecated or non-implemented systems.**
+**Note - All of the documentation is for superseded, deprecated or non-implemented systems.**
