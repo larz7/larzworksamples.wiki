@@ -143,11 +143,11 @@ There are a few conventions at play within the *Nelson* codebase:
 
 <a ref="administrivia"><a>
 
-## Administriva
+## Administration
 
 There are a few admin tasks in and around Nelson that are important to understand in order to run the system locally, and operate it in production.
 
-### Create a set of namespaces in a given datacenter
+### Create a set of namespaces in a datacenter
 
 When adding a datacenter to the system, be sure to create appropriate namesapces for that location too. Without this, deployments will fail as there will be no matching namespace to that which was requested.
 
