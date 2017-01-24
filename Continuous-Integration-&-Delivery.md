@@ -117,7 +117,7 @@ docker run --rm \
   -v "`pwd`/etc/classpath/revolver/logback.xml":/opt/application/conf/logback.xml \
   -v "`pwd`/etc/development/docker/nelson.cfg":/opt/application/conf/nelson.cfg \
   -v "`pwd`/db":/opt/application/db \
-  docker.iptv.oncue.com/units/nelson:latest
+  docker.xxxx.xxxxx.com/units/nelson:latest
 ```
 
 Where the `nelson.env` file looks like this (but with valid values, naturally):
