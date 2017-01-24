@@ -4,10 +4,10 @@
 
 Travis CI installation is [located here](https://travis.null.net).  You will need a valid Github account in order to access it. Travis is intended for doing builds and functional testing: that is, everything should be self-contained to Travis, and it is not a catch-all location for arbitrary automation in the way Jenkins can too frequently be used. Travis is exceedingly simple to use, and to get started you simply need to enable a build for one of your projects.
 
-Enabling a build for a given repository requires that you have admin rights to said repo. With the way our [iptv organization](https://github.null.net/iptv) has its teams setup, this means that you can enable builds for any repository which your team owns. For repositories that you do not own, but have visibility on, you can access builds and logs, but not control the build directly (as its not your team responsibility).
+Enabling a build for a given repository requires that you have admin rights to said repo. With the way our [organization](https://github.null.net) has its teams setup, this means that you can enable builds for any repository which your team owns. For repositories that you do not own, but have visibility on, you can access builds and logs, but not control the build directly (as its not your team responsibility).
 
 <div class="alert alert-warning" role="alert">
-  <strong>Warning</strong> If you want to enable a build for a repository in your own user-space on github (e.g <a href="https://github.oncue.verizon.net/tim/howdy">tim/howdy</a> then the <code>travis</code> Github user must be added as <a href="https://help.github.com/articles/adding-collaborators-to-a-personal-repository/">repository collaborator</a>)
+<strong>Warning</strong> If you want to enable a build for a repository in your own user-space on github (e.g <a href="https://github.xxxx.xxxxx.net/tim/howdy">tim/howdy</a> then the <code>travis</code> Github user must be added as <a href="https://help.github.com/articles/adding-collaborators-to-a-personal-repository/">repository collaborator</a>)
 </div>
 
 For most Scala-based projects, the following .travis.yml is all you need to get started. Place this file in the root of your Github repository in a file called `.travis.yml`:
