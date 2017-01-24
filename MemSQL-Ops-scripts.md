@@ -54,5 +54,5 @@ sh deploy-schemas.sh -k ~/dev/qa_certs/hsm_key.pem -c ~/dev/qa_certs/cert_with_c
 
 - create schema in `schemas/schemas/<schema name>`
 - add entry to `schemas/manifest.json`:
-  - example: `{ "schema": "schemas/VideoConsumptionEvent-1.avsc", "channel": { "ns": "iptv.dena.events", "name": "VideoConsumptionEvent" } }`
+  - example: `{ "schema": "schemas/VideoConsumptionEvent-1.avsc", "channel": { "ns": "xxxx.service.events", "name": "VideoConsumptionEvent" } }`
  
