@@ -81,7 +81,7 @@ intelmedia.onit {
   clip_token: ""
 }
 
-intelmedia.onit {
+webapp.service {
   client_app {
     root:"http/src/main/webapp"
     folder:"build",
