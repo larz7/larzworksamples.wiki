@@ -37,7 +37,7 @@ mongo
 If you already have an int-auth-be user that you want to use, you will need to create a local onit record that matches it.
 ```
 mongo
-> use clientt
+> use client
 > db.Account.insert({"email": "your.name@xxxxx.com",
   "enabled": true,
   "firstName": "yourFirst",
