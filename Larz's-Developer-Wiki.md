@@ -2,4 +2,4 @@ This site is a supplement to my [main tech docs portfolio](http://larzworksample
 
 The navigation menu to the far right links to my Markdown work samples targeted to developer audiences.
 
-**All of the documentation is for deprecated systems or systems that are not implemented.**
+**All of the documentation is for superseded, deprecated or non-implemented systems.**
