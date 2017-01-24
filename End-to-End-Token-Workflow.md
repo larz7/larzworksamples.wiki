@@ -1,4 +1,4 @@
-#### There are 5 scenarios:
+#### There are five end to end token workflow scenarios.
 1. Client login for server to server auth (When a "external" system is calling a hosted service)(2-legged token)
 2. Internal user login for (3-legged token) when employees are using service management tools such as to make changes.
 3. External customer login (3-legged token) for when they want to consume content using mobile app.
