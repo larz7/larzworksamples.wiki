@@ -1,6 +1,6 @@
 <h1 id="welcome" class="page-header">Welcome</h1>
 
-This site is maintained by the IPTV Documentation team and serves as a reference for the entire IPTV engineering staff. This site will be updated as details change.
+This site is maintained by the Documentation team and serves as a reference for the entire engineering staff. This site will be updated as details change.
 
 <h2 id="onboarding-new-staff" data-subheading-of="getting-started">
   Onboarding New Staff
@@ -56,7 +56,7 @@ The architecture team is organized according to several priority areas.
   Service and Infrastructure
 </h3>
 
-For cloud architecture, development processes, and automation regarding the IPTV platform, services, your primary points of contact are:
+For cloud architecture, development processes, and automation regarding the platform, services, your primary points of contact are:
 
 + [Architect1] (mailto:null@nullvoidnull.net)
 + [Architect2](mailto:null@nullvoidnull.net)
@@ -81,7 +81,7 @@ Security is of course a very cross-cutting concern, covering every level of the 
   Getting Started
 </h1>
 
-The instructions below outlines how to get set up with IPTV development.
+The instructions below outlines how to get set up with a development tools.
 
 <h2 id="jira" data-subheading-of="getting-started">
   JIRA
@@ -105,7 +105,7 @@ The VZ labs team uses [Slack](https://slack.com) to communicate. Slack is availa
   VPN setup
 </h2>
 
-All engineering staff in the IPTV org should setup the DevNet VPN. You first must have your manager file a network access JIRA [here](https://xxxxx.xxxxx.net). Once accepted and added to the system, you need to configure your Junos client accordingly. Follow these steps:
+All engineering staff should setup the DevNet VPN. You need to configure your Junos client accordingly. Follow these steps:
 
 1. Open Junos Pulse
 2. Go to File -> Connections -> Add
@@ -123,7 +123,7 @@ The DevNet VPN does not have any outbound proxies or client configuration. It is
   Build setup
 </h2>
 
-The vast majority of builds pertaining to IPTV make use of [Simple Build Tool](http://www.scala-sbt.org/) (SBT) in order to compile, package and release. SBT is comprised of a small launcher application that lives on your local machine which in turn downloads the relevant build system needed to operate on the project at hand. To get SBT setup, the only thing you need to do is download and install the following shell script:
+The vast majority of builds make use of [Simple Build Tool](http://www.scala-sbt.org/) (SBT) in order to compile, package and release. SBT is comprised of a small launcher application that lives on your local machine which in turn downloads the relevant build system needed to operate on the project at hand. To get SBT setup, the only thing you need to do is download and install the following shell script:
 
 ```
 mkdir -p ~/bin && \
@@ -153,7 +153,7 @@ While the system will work for you locally without these two steps, doing so wil
   Docker setup
 </h2>
 
-Docker is used for IPTV deployment infrastructure. The recommended path for installation is to [fetch the installer from docker.com](https://docs.docker.com/engine/installation/mac/) and follow the instructions. The all-in-one Docker Toolbox installer will provide a VirutalBox VM and the relevant docker client binaries. It is also possible to install view Homebew, but these recipes can often be out of date so its typically better to install / upgrade via the toolbox method.
+Docker is used for deployment infrastructure. The recommended path for installation is to [fetch the installer from docker.com](https://docs.docker.com/engine/installation/mac/) and follow the instructions. The all-in-one Docker Toolbox installer will provide a VirutalBox VM and the relevant docker client binaries. It is also possible to install view Homebew, but these recipes can often be out of date so its typically better to install / upgrade via the toolbox method.
 
 Once installed, the all-one-one toolbox should have created a Docker VM named `default` and given you access to the `docker-machine command`.
 
@@ -179,10 +179,10 @@ Since your Docker setup is maintained inside a VM, you need to configure some en
 eval $(docker-machine env default)
 ```
 
-IPTV stores all of its images in a private registry (multiple registries in practice), but there is a primary development repository, and in order to configure it you must tell docker how to login to it. Here's an example:
+All images are stored in a private registry (multiple registries in practice), but there is a primary development repository, and in order to configure it you must tell docker how to login to it. Here's an example:
 
 ```
-docker login -u myuser -p mypass -e myemail docker.iptv.null.net
+docker login -u myuser -p mypass -e myemail docker.xxxx.null.net
 ```
 
 This will write a JSON configuration file to `~/.docker/config.json`, which contains the login credentials you just provided, and is a standard docker point of configuration. You can ask a service and infrastructure architect for the credentials that you should use.  (Note: if you received just an email and a token, the token may be the username:password, Base64 encoded.)
@@ -263,7 +263,7 @@ ping $(docker-machine ip default)
 Since you are connected to DevNet, you should also be able to connect to our Docker repository.
 
 ```
-telnet docker.iptv.null.net 443
+telnet docker.xxxx.null.net 443
 ```
 
 If that works, then you should be all set! You should be able to do a `docker pull` as mentioned earlier.
@@ -291,7 +291,7 @@ All source is managed using Git, and we exclusively use Github for managing our 
 
 1. **Never** check in large binaries (this includes JARs, RPMs, `.dylib`, `.so` etc etc)
 
-1. By default, your Github credentials will allow you to create repositories under your username and also under the `iptv` organisation (you must name your repos lowercase, and use hyphens as the name separator). Github is relatively self-service, and you can request to join teams appropriate to your work by [visiting the Github teams page](https://github.xxxxx.xxxxx.net/orgs/xxxxx/teams). Each team has an assigned Team Maintainer who approves access and controls the read/write/admin privileges for each repository.
+1. By default, your Github credentials will allow you to create repositories under your username.  Yyou must name your repos lowercase, and use hyphens as the name separator. Github is relatively self-service, and you can request to join teams appropriate to your work by [visiting the Github teams page](https://github.xxxxx.xxxxx.net/orgs/xxxxx/teams). Each team has an assigned Team Maintainer who approves access and controls the read/write/admin privileges for each repository.
 
 1. Never push directly to the mainline master of a project, even if you are a project administrator (the correct development process is discussed under [Development Process](#development-process))
 
