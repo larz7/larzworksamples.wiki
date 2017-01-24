@@ -16,16 +16,16 @@ Three types of CDN settings are supported to indicate what CDN tag should be use
 
 The settings is specified in Inventory under the CDN kind.  You can look at current settings with a GET call to:
 
-https://imdev-1-0.inventory.svc.oncue.com:8443/v2/artifact/cdn  (Example is for dev env)
+https://xxxxx-1-0.inventory.svc.oncue.com:8443/v2/artifact/cdn  (Example is for dev env)
 
 ### Maestro CDN cache
 
 Maestro maintains a cache of CDN settings stored in InventoryService, and refreshes the cache every hour by default.
-You can use service config :intelmedia.ws.sdk.device.mobileCDN.cacheRefresh to adjust the refresh frequency.
+You can use service config :xxxxxxx.ws.sdk.device.mobileCDN.cacheRefresh to adjust the refresh frequency.
 
 Refresh is executed by a GET call to:
 
-https://imdev-1-0.inventory.svc.oncue.com:8443/v2/artifact/cdn
+https://xxxxx-1-0.inventory.svc.oncue.com:8443/v2/artifact/cdn
 
 To parse the response to convert to a CDN mapping use:  Map(key -> cdnTag)
 
@@ -40,14 +40,14 @@ Custom(deviceid) -> Carrier -> Default -> Maestro default CDN
 
 If there is a hit in any stage of the search, the cdnTag found will be used and search will not be continued.
 
-Maestro default CDN is the value defined in service config: intelmedia.ws.sdk.device.mobileCDN.default.  If the
-value is not found, the fall back is to prod_oncue cdn tag.
+Maestro default CDN is the value defined in service config: xxxxx.ws.sdk.device.mobileCDN.default.  If the
+value is not found, the fall back is to prod_xxxx cdn tag.
 
 ### How to lookup CDN settings in InventoryService
 
 To lookup current CDN settings, do a GET call to InventoryService:
 
-`GET /v2/artifact/cdn/oncue-mobile-app/config`
+`GET /v2/artifact/cdn/xxxxx-mobile-app/config`
 
 OR
 
@@ -71,7 +71,7 @@ Example to update custom CDN settings:
 ```JSON
 {
     "kind": "cdn",
-    "scope": "oncue-mobile-app",
+    "scope": "xxxxx-mobile-app",
     "family": "config",
     "id": "custom",
     "metadata": [
@@ -96,7 +96,7 @@ Example to update carrier CDN settings:
 ```JSON
 {
     "kind": "cdn",
-    "scope": "oncue-mobile-app",
+    "scope": "xxxxx-mobile-app",
     "family": "config",
     "id": "carrier",
     "metadata": [
@@ -131,7 +131,7 @@ Example to create "default" CDN setting:  (default has single cdnTag value only)
 ```JSON
 {
     "kind": "cdn",
-    "scope": "oncue-mobile-app",
+    "scope": "xxxxxx-mobile-app",
     "family": "config",
     "id": "default",
     "metadata": {
