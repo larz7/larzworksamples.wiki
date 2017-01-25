@@ -117,7 +117,7 @@ $ re-start
 
 If you run into errors where `sbt` is not found, make sure that you download SBT ([Scala Build Tool](http://www.scala-sbt.org)). If you run into issues with MongoDB-CR authentication, this is probably due to you running MongoDB version 3. You will need to update your schema.
 
-``
+```
 // http://stackoverflow.com/questions/29006887/mongodb-cr-authentication-failed
 mongo
 use admin
