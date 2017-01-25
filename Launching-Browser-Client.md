@@ -64,7 +64,7 @@ $ cd services
 
 Example ```local.conf```, with keys in ```/opt/ssl_nonprod```
 
-``json
+```json
 db.mongodb.servers = ["localhost:27017"]
 db.mongodb.database = "client"
 db.mongodb.username = "client-rw"
