@@ -3,7 +3,7 @@
 This document describes how to generate a Snapshot (backup) of an AWS S3 instance using the AWS CLI.  This process is necessary to run after each deployment.
 
 ## Snapshots vs AMI
-According to AWS, AMIs (Amazon Machine Images) are not utilized for S3, only EC2 instances. An AMI is a essentially a template that contains a software configuration (such as an operating system, an application server, applications). From an AMI, you launch an instance, which is a copy of the AMI running as a virtual server in the cloud. Snapshots are used to  back up data on your EBS (Elastic Block Store) volumes to Amazon S3 by taking point in time snapshots. Snapshots are incremental backups, which means that only the blocks on the device that have changed after your most recent snapshot are saved. When you delete a snapshot, only the data exclusive to that snapshot is removed.
+AMIs (Amazon Machine Images) are not utilized for S3, only EC2 instances. An AMI is an instance that runs as a virtual server in the cloud. Snapshots are used to back up data on EBS (Elastic Block Store) volumes on AWS S3 by taking point in time, incremental backups. This means that only the blocks on the device that have changed after your most recent snapshot are saved. When you delete a snapshot, only the data exclusive to that snapshot is removed.
 
 ## Prerequisites
 
