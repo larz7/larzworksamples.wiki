@@ -1,13 +1,15 @@
 <h1>
+Overview</h1>
+This document describes the basic setup and configuration requirements to use Travis and Nelson, the primary build and deployment tools used within the engineering team.  
+
+<h1>
   Travis CI
 </h1>
-Travis is the primary tool used for builds and functional testing within the engineering team. The Travis CI installation is located at [https://travis.null.net](https://travis.null.net).   To get started you will need to enable a build for one of your projects.
+Travis CI is used for generating builds and functional testing. The Travis CI installation is located at [https://travis.null.net](https://travis.null.net). 
 
-Enabling a build for a repository requires that you have admin rights to the repo. For repositories that you do not own you can access builds and logs but not control the build directly.
+Enabling a build for a GitHub repository requires that you have admin rights to the repo. For repositories that you do not own you can access builds and logs but not control the build directly. If you want to enable a build for a repository not in your own user-space on GitHub then you must be added as a <a href="https://help.github.com/articles/inviting-collaborators-to-a-personal-repository/">repository collaborator</a>.
 
-If you want to enable a build for a repository in your own user-space on github then the <code>travis</code> Github user must be added as <a href="https://help.github.com/articles/inviting-collaborators-to-a-personal-repository/">repository collaborator</a>.  Travis supports a wide variety of languages and platforms. If you require a build environment that is customized then create a build container for that purpose.
-
-For most Scala-based projects, the following .travis.yml is all you need to get started. Place this file in the root of your Github repository in a file named `.travis.yml`:
+For most Scala-based projects, a .travis.yml is all you need to generate builds. Place this file in the root of your Github repository in a file named `.travis.yml`:
 
 ```
 language: scala
@@ -38,7 +40,6 @@ cache:
     - $HOME/.sbt/boot/scala-$TRAVIS_SCALA_VERSION
 
 ```
-
 
 <h1>
   Nelson
