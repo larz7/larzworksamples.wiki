@@ -168,7 +168,7 @@ awsctl describe subnets --subnetId subnet-xxxxxx
     "VpcId": "vpc-xxxxxxxx",
     "Tags": [
       {
-        "Value": "arn:aws:cloudformation:us-east-1:465404450664:stack/dev-drm-vpc-xxxxxxxx-VpcsDrmNetworking-xxxxxxx/xxxxxxx-xxxx-xxxxx-xxxx-xxxxxxxxxxx",
+        "Value": "arn:aws:cloudformation:us-east-1:xxxxffxxxxxx:stack/dev-drm-vpc-xxxxxxxx-VpcsDrmNetworking-xxxxxxx/xxxxxxx-xxxx-xxxxx-xxxx-xxxxxxxxxxx",
         "Key": "aws:cloudformation:stack-id"
       },
       {
@@ -214,13 +214,13 @@ $ awsctl describe routetables --routeTableId rtb-6b1c6b0f
   {
     "Associations": [
       {
-        "RouteTableAssociationId": "rtbassoc-ffd6de9b",
+        "RouteTableAssociationId": "rtbassoc-fffffff",
         "Main": true,
-        "RouteTableId": "rtb-6b1c6b0f"
+        "RouteTableId": "rtb-fffffff"
       }
     ],
-    "RouteTableId": "rtb-6b1c6b0f",
-    "VpcId": "vpc-6b93160f",
+    "RouteTableId": "rtb-fffffff",
+    "VpcId": "vpc-fffffff",
     "PropagatingVgws": [],
     "Tags": [],
     "Routes": [
