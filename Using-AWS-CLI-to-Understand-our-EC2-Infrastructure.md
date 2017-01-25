@@ -1,23 +1,14 @@
 # AWS CLI
 
-This document describes how to use AWS CLI to understand our AWS EC2 environment.  The complexities of managing multiple VPCs demands that our DevOps team has full visibility into changes that occur. The primary method we will use is running automated diffs.
+This document describes how to use AWS CLI for a big picture understanding of our AWS EC2 environment.  The complexities of managing multiple VPCs demands that our DevOps team has full visibility into ongoing changes that occur. The primary method we will use is running automated diff snapshots.
 
-# The Infrastructure
-
-An EBS (Elastic Block Storage) is a way to persist the state of any modifications you made once booting from a given AMI. In my mind, this is sort of like a diff on the final state of your instance vs the AMI.
-
-## Snapshots vs AMI
-An AMI (Amazon Machine Image) is a full 'disk' capture of an operating system and configuration. When you launch an instance, you launch it from an AMI
-
-Snapshots are used to back up data on EBS (Elastic Block Store) volumes at specific point in time, incrementally. This means only the blocks on the device that have changed after the most recent snapshot are saved.
-
-## Prerequisites
+# Prerequisites
 
 - [Install jq](https://stedolan.github.io/jq/)
 - Install [colordiff](https://github.com/daveewart/colordiff)
 - Set the `STATE_REPO_DIR` environment variable to the location of the state-repo.
 
-# Set Up and Configure AWS CLI
+## Set Up and Configure AWS CLI
 If you do not have AWS CLI installed, check [here](http://docs.aws.amazon.com/cli/latest/userguide/installing.html) for instructions.
 
 After installing AWS CLI, configure it using the AWS configure command
