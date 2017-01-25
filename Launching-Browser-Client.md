@@ -14,15 +14,15 @@ The back end service includes:
 
 ## Quick Start
 
-* Make sure you have at a minimum **Java 7** installed. The default version installed on Mac OSX is Java 6, so install the latest version of Java if you have not done so already.
+* Make sure you have at a minimum **Java 7** installed. The default version installed on Mac OSX is Java 6.  You will need to install the latest version of Java if you have not done so already.
 
-* Make sure you have a local instance of MongoDB running. You should use Version 2 since Mongo 3 is not compatible. Brew will install MongoDB version 3 by default.  Run `brew install mongodb`.
+* Make sure you have a local instance of MongoDB running. You should use Version 2 since using Mongo 3 has encountered problems in QA. Brew will install MongoDB version 3 by default.  Run `brew install mongodb`.
 
 ```sh
 brew install mongodb26
 mongod --config /usr/local/etc/mongod.conf
 ```
-If this is the first time you are running Mongo, create the `onit` db and `onit-rw` user.
+If this is the first time you are running Mongo, create the `service` db and `service-rw` user.
 
 ```
 mongo
@@ -34,7 +34,7 @@ mongo
 >
 ```
 
-If you already have an int-auth-be user that you want to use, you will need to create a local onit record that matches it.
+If you already have an xxx-auth-xx user that you want to use, you will need to create a local services record that matches it.
 ```
 mongo
 > use client
@@ -43,7 +43,7 @@ mongo
   "firstName": "yourFirst",
   "lastName": "yourLast",
   "description": "test",
-  "team": "onIT",
+  "team": "services",
   "role": "dev",
   "isTest": false,
   "businessId": NumberLong(0)
@@ -52,7 +52,7 @@ mongo
 
 ```sh
 $ git clone https://github.xxxxx.vxxxxx.net/xxxx/client.git
-$ cd onit
+$ cd services
 ```
 
 * Use Jenkins to [get your own certs](https://jenkins.xxxx.xxxxx.net:8443/job/buildtools-generate-cert/) for communicating with dev/qa and download them after the build is complete.
@@ -115,7 +115,7 @@ $ sbt
 $ re-start
 ```
 
-If you run into errors where `sbt` is not found, make sure that you download SBT (Scala Build Tool) from http://www.scala-sbt.org/. If you run into issues with MongoDB-CR authentication, this is probably due to you running MongoDB version 3 (or previously running version 3+). You'll need to update your schema.
+If you run into errors where `sbt` is not found, make sure that you download SBT ([Scala Build Tool](http://www.scala-sbt.org)). If you run into issues with MongoDB-CR authentication, this is probably due to you running MongoDB version 3 (or previously running version 3+). You'll need to update your schema.
 
 ```
 // http://stackoverflow.com/questions/29006887/mongodb-cr-authentication-failed
@@ -136,7 +136,7 @@ http://localhost:9000/client/
 ## Initial Setup
 Your first time loading the service/client you will need to disable auth.
 * First, go the the Admin/Managed Constants section and create an entry for business-id.  You can copy the values from dev.
-* Then, find your account under Admin/Accounts and add the Onit/Admin/Super User role.
+* Then, find your account under Admin/Accounts and add the services/Admin/Super User role.
 * Once your account has been saved with the super admin role you can enable auth and restart the xxxx-service
 * Log out and back in again
 * Create a POST request to http://localhost:3000/admin/nav/section/createDefaults in order to generate the default navigation sections
