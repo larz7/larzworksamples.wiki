@@ -1,1 +1,1 @@
-Content displayed here is for work portfolio purposes.
+Content displayed here is for work portfolio purposes. Instructions are intentionally non-functional.
