@@ -82,7 +82,11 @@ diff-commit-all
 
 # Use Cases for awsctl
 
-## Listing all VPCs in an environment
+We use AWS EC2 extensively to host for network traffic, resulting in several VPC nodes to manage.
+
+A virtual private cloud (VPC) is a virtual network with its own IP address range, subnets, route tables, network gateways, and security settings.  This section details how to extract details for all VPCs in our AWS EC2 environment.
+
+## Listing all VPCs
 
 ```
 $ awsctl list vpcs
