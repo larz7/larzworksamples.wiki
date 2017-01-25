@@ -56,34 +56,3 @@ Use the [postman collection](docs/postman.json) to test APIs. You will need:
   8. Use the Bootup API in the Auth folder to complete the startup process.
   9. Make API calls. 
     
-IDE integration
-=========================
-
-Add module plugins to ~/.sbt/plugins. See [global plugins] (http://www.scala-sbt.org/release/docs/Getting-Started/Using-Plugins )
-for additional details. 
-
-ScalaFmt
-=========================
-
-This project uses Scalafmt.  Scalafmt is a tool that:
-* Checks your source files to see if they conform to a set of style rules
-* Reformats your source files to force them into compliance with a set of style rules
-
-If you attempt to merge files that violate these rules, your Travis build will fail with an error that looks like this:
-
-`Exception in thread "main" org.scalafmt.Error$MisformattedFile: /home/travis/build/xxxx/xxxxx/./core/src/main/scala/intelmedia/ws/sdk/lib/drm/DrmManager.scala is mis-formatted`
-
-The style rules are in this file: [.scalafmt.conf](.scalafmt.conf)
-
-There is an optional Intellij plugin.  You can use it to reformat files from within the IDE.  Installation instructions
-can be found [here](https://olafurpg.github.io/scalafmt/#Installation)
-
-To check the format you can use the following alias command:
-
-`sbt checkFormat`
-
-This project has the scalafmt sbt plugin.  You can **reformat all of your code** with a **sbt single command**:
-
-`sbt format`
-
-
