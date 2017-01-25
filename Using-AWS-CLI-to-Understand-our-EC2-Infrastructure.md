@@ -11,7 +11,7 @@ This document describes how to use AWS CLI for a big picture understanding of ou
 ## Set Up and Configure AWS CLI
 If you do not have AWS CLI installed, check [here](http://docs.aws.amazon.com/cli/latest/userguide/installing.html) for instructions.
 
-After installing AWS CLI, configure it using the AWS configure command
+After installing AWS CLI, configure it using the AWS configure command.
 ```
 aws configure
 AWS Access Key ID [None]: AKIAIOSFODNN7EXAMPLE
@@ -21,13 +21,12 @@ Default output format [None]: ENTER
 ```
 
 # State Commands
-State commands are used for script automation processes.
+State commands are used to automate processes that define the state of our EC2 instance.
 
-The top level commands and should be used by automation scripts.
+The top level commands should be used by automation scripts.
 - `init-state` takes a snapshot of the current state and places is within `STATE_REPO_DIR`.
 - `diff-state` takes a new snapshot of the current state and places it within `/tmp` then compares the state to the saved state under `STATE_REPO_DIR`.
 - `commit-state` commits the diffs to git under `STATE_REPO_DIR`.
-
 
 ## aws-state Commands
 ```
@@ -36,7 +35,7 @@ aws-state capture vpc-ffffffff --create # --create is passed the first time only
 aws-state diff vpc-ffffffff
 ```
 
-## Using awsctl to Diff the AWS Environment
+## Diffing the AWS EC2 Environment
 
 Perform the following to take a snapshot and diff the entire environment.
 
