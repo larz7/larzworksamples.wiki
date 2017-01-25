@@ -1,8 +1,7 @@
-<h1 id="travis" data-subheading-of="getting-started">
-  Travis CI
+<h1>
+  Travis CI/CD
 </h1>
-
-Travis CI installation is located at https://travis.null.net.  You will need a valid Github account in order to access it. Travis is intended for doing builds and functional testing: that is, everything should be self-contained to Travis, and it is not a catch-all location for arbitrary automation in the way Jenkins can too frequently be used. Travis is exceedingly simple to use, and to get started you simply need to enable a build for one of your projects.
+Travis is the primary tool used for builds and functional testing. To get started you need to enable a build for one of your projects.
 
 Enabling a build for a repository requires that you have admin rights to the repo. For repositories that you do not own you can access builds and logs but not control the build directly.
 
@@ -41,11 +40,11 @@ cache:
 ```
 
 
-<h1 id="nelson" data-subheading-of="getting-started">
+<h1>
   Nelson
 </h1>
 
-Nelson is any automated deployment orchestration tool for virtual data center administration. 
+Nelson is any automated deployment tool for virtual data center administration. 
 
 <a ref="development"><a>
 
