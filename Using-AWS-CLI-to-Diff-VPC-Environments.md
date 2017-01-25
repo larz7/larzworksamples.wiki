@@ -11,14 +11,13 @@ AMIs (Amazon Machine Images) are not utilized for S3, only EC2. An AMI is an ins
 
 ## Prerequisites
 
-- Setup AWS CLI [as described in the AWS documentation](http://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-set-up.html) or click below for a seven minute video.
-
-<a href="https://youtu.be/FwbavIglhis" target="_blank"><img src="https://i.ytimg.com/vi/dfh--_gXQls/hqdefault.jpg?custom=true&w=168&h=94&stc=true&jpg444=true&jpgq=90&sp=68&sigh=-XiGPVzCFH5G5Ynj341FkrNO9go" width="240" height="180" border="10" /></a>
 - [Install jq](https://stedolan.github.io/jq/)
 - Install [colordiff](https://github.com/daveewart/colordiff)
 - Set the `STATE_REPO_DIR` environment variable to the location of the state-repo.
 
-#Configuring AWS CLI
+# Set Up and Configure AWS CLI
+If you do not have AWS CLI installed, check [here](http://docs.aws.amazon.com/cli/latest/userguide/installing.html) for instructions.
+
 After installing AWS CLI, configure it using the AWS configure command
 
 aws configure
@@ -27,104 +26,7 @@ AWS Secret Access Key [None]: wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
 Default region name [None]: us-west-2
 Default output format [None]: ENTER
 
-## Creating a Shell Script
-Use the script below to copy code to snapshot.sh and set it as cron for automatic timely backup.
 
-!/bin/bash
-
-Volume list file will have volume-id:Volume-name format
-
-VOLUMES_LIST = /var/log/volumes-list
-SNAPSHOT_INFO = /var/log/snapshot_info
-DATE = `date +%Y-%m-%d`
-REGION = "eu-west-1"
-
-Snapshots Retention Period for each volume snapshot
-RETENTION=6
-
-SNAP_CREATION = /var/log/snap_creation
-SNAP_DELETION = /var/log/snap_deletion
-
-EMAIL_LIST = null@xxxxx.com
-
-echo "List of Snapshots Creation Status" > $SNAP_CREATION
-echo "List of Snapshots Deletion Status" > $SNAP_DELETION
-
-Check whether the volumes list file is available or not
-
-if [ -f $VOLUMES_LIST ]; then
-
-## Creating Snapshot for each volume using for loop
-
-for VOL_INFO in `cat $VOLUMES_LIST`
-do
-
-## Getting the Volume ID and Volume Name into the Separate Variables.
-
-VOL_ID = `echo $VOL_INFO | awk -F":" '{print $1}'`
-VOL_NAME = `echo $VOL_INFO | awk -F":" '{print $2}'`
-
-## Creating the Snapshot of the Volumes with Proper Description.
-
-DESCRIPTION = "${VOL_NAME}_${DATE}"
-
-/usr/local/bin/aws ec2 create-snapshot --volume-id $VOL_ID --description "$DESCRIPTION" --region $REGION &>> $SNAP_CREATION
-done
-else
-echo "Volumes list file is not available : $VOLUMES_LIST Exiting." | mail -s "Snapshots Creation Status" $EMAIL_LIST
-exit 1
-fi
-
-echo >> $SNAP_CREATION
-echo >> $SNAP_CREATION
-
-## Deleting Snapshots that are 10 days old.
-
-for VOL_INFO in `cat $VOLUMES_LIST`
-do
-
-## Getting the Volume ID and Volume Name into the Separate Variables.
-
-VOL_ID = `echo $VOL_INFO | awk -F":" '{print $1}'`
-VOL_NAME = `echo $VOL_INFO | awk -F":" '{print $2}'`
-
-## Getting the Snapshot details of each volume.
-
-/usr/local/bin/aws ec2 describe-snapshots --query Snapshots[*].[SnapshotId,VolumeId,Description,StartTime] --output text --filters "Name=status,Values=completed" "Name=volume-id,Values=$VOL_ID" | grep -v "CreateImage" > $SNAPSHOT_INFO
-
-## Snapshots Retention Period Checking
-
-while read SNAP_INFO
-do
-SNAP_ID=`echo $SNAP_INFO | awk '{print $1}'`
-echo $SNAP_ID
-SNAP_DATE=`echo $SNAP_INFO | awk '{print $4}' | awk -F"T" '{print $1}'`
-echo $SNAP_DATE
-
-## Getting the no.of days difference between a snapshot and present day.
-
-RETENTION_DIFF = `echo $(($(($(date -d "$DATE" "+%s") - $(date -d "$SNAP_DATE" "+%s"))) / 86400))`
-echo $RETENTION_DIFF
-
-## Deleting the Snapshots which are older than the Retention Period
-
-if [ $RETENTION -lt $RETENTION_DIFF ];
-then
-/usr/local/bin/aws ec2 delete-snapshot --snapshot-id $SNAP_ID --region $REGION --output text> /tmp/snap_del
-echo DELETING $SNAP_INFO >> $SNAP_DELETION
-fi
-done < $SNAPSHOT_INFO
-done
-
-echo >> $SNAP_DELETION
-
-## Merging the Snap Creation and Deletion Data
-
-cat $SNAP_CREATION $SNAP_DELETION > /var/log/mail_report
-
-## Sending the mail Update
-
-cat /var/log/mail_report | mail -s "Volume Snapshots Status" $EMAIL_LIST
 
 
 # State Commands
