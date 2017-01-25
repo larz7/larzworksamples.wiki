@@ -18,9 +18,9 @@ The settings is specified in Inventory under the CDN kind.  You can look at curr
 
 https://xxxxx-1-0.inventory.svc.oncue.com:8443/v2/artifact/cdn  (Example is for dev env)
 
-### Maestro CDN cache
+### CDN cache
 
-Maestro maintains a cache of CDN settings stored in InventoryService, and refreshes the cache every hour by default.
+The service maintains a cache of CDN settings stored in InventoryService, and refreshes the cache every hour by default.
 You can use service config :xxxxxxx.ws.sdk.device.mobileCDN.cacheRefresh to adjust the refresh frequency.
 
 Refresh is executed by a GET call to:
@@ -33,7 +33,7 @@ Map key can be either "default", "someCarrierID_carrier" or "someDeviceID_device
 
 ### Deciding which CDN tag to use
 
-For mobile apps, during bootup call, Maestro will search for the cdnTag to use in the following order.
+For mobile apps, during bootup call.  The service will search for the cdnTag to use in the following order.
 The mobile deviceid (guci) and the carrier is used in the CDN search.
 
 Custom(deviceid) -> Carrier -> Default -> Maestro default CDN
@@ -53,8 +53,7 @@ OR
 
 `GET /v2/artifact/cdn`
 
-(For /v2/artifact/cdn - The response of this call is cached.  To force refresh of the cache, pass in query string ?refresh=true.
-One use case is to check your CDN settings update just made.)
+(For /v2/artifact/cdn - The response of this call is cached.  To force refresh of the cache, pass in query string ?refresh=true. One use case is to check your CDN settings update just made.)
 
 ### How to update CDN settings in InventoryService
 
@@ -78,14 +77,14 @@ Example to update custom CDN settings:
         {
             "cdnTag": "cdn_test",
             "deviceID": [
-                "4ca6b40a56603f328bda8967ba3cb48b"
+                "xxxxxxxxxxxxxxxxxxxxxxxxxx"
             ]
         },
         {
             "cdnTag": "oncue_prod_mobile_B",
             "deviceID": [
-                "434321412",
-                "43124312"
+                "xxxxxxxx",
+                "xxxxxxxx"
             ]
         }
     ]
