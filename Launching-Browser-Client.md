@@ -12,7 +12,7 @@ The back end service includes:
 * Monitoring of proxied requests to monitor health of workflow services
 * Other miscellaneous back end services required by the `Client`
 
-## Quick Start
+## Prerequisites
 
 * Make sure you have at a minimum **Java 7** installed. The default version installed on Mac OSX is Java 6.  You will need to install the latest version of Java if you have not done so already.
 
@@ -74,7 +74,7 @@ webapp.service {
   auth {
     disabled:"true"
     disableSecureCookies:"true"   # Set to true if you want to access webapp-client via browser using http 
-                                  # rather than https during development
+                                  rather than https during development
                                   
     auto_enabled_emails:["yourfirst.yourlast@xxxx.com"]
   }
