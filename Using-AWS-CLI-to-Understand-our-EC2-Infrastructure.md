@@ -1,10 +1,10 @@
 # AWS CLI
 
-This document describes how to diff our AWS EC2 environment.  The complexities of managing multiple VPCs demands that our DevOps team has full visibility into changes that occur. 
+This document describes how to use AWS CLI to understand our AWS EC2 environment.  The complexities of managing multiple VPCs demands that our DevOps team has full visibility into changes that occur. The oprimary method we will use is running automated diffs.
+
+# The Infrastructure
 
 An EBS (Elastic Block Storage) is a way to persist the state of any modifications you made once booting from a given AMI. In my mind, this is sort of like a diff on the final state of your instance vs the AMI.
-A snapshot is ... well, I'm not sure. I can only assume it is a snapshot of a specific instance, but it is not clear to me how this differs from the state stored in an EBS. How is a snapshot different from creating an EBS AMI from an existing instance?
-A volume is ... it would seem mounted disk space into which an AMI/EBS pair is loaded? I'm not sure on this one either. I can see (from the AWS Console) that you can create a volume from a snapshot, and that you can attach/detach volumes, but it isn't clear to me why or when you would do that.
 
 ## Snapshots vs AMI
 An AMI (Amazon Machine Image) is a full 'disk' capture of an operating system and configuration. When you launch an instance, you launch it from an AMI
