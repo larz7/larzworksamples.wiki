@@ -1,7 +1,7 @@
 <h1>
-  Travis CI/CD
+  Travis CI
 </h1>
-Travis is the primary tool used for builds and functional testing. To get started you need to enable a build for one of your projects.
+Travis is the primary tool used for builds and functional testing within the engineering team. The Travis CI installation is located at [https://travis.null.net](https://travis.null.net).   To get started you will need to enable a build for one of your projects.
 
 Enabling a build for a repository requires that you have admin rights to the repo. For repositories that you do not own you can access builds and logs but not control the build directly.
 
