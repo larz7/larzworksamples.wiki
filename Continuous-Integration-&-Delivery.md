@@ -7,7 +7,7 @@ Enabling a build for a repository requires that you have admin rights to the rep
 
 If you want to enable a build for a repository in your own user-space on github then the <code>travis</code> Github user must be added as <a href="https://help.github.com/articles/adding-collaborators-to-a-personal-repository/">repository collaborator</a>.  Travis supports a wide variety of languages and platforms. If you require a build environment that is customized then create a build container for that purpose.
 
-For most Scala-based projects, the following .travis.yml is all you need to get started. Place this file in the root of your Github repository in a file called `.travis.yml`:
+For most Scala-based projects, the following .travis.yml is all you need to get started. Place this file in the root of your Github repository in a file named `.travis.yml`:
 
 ```
 language: scala
@@ -44,64 +44,46 @@ cache:
   Nelson
 </h1>
 
-Nelson is any automated deployment tool for virtual data center administration. 
+Nelson is an automated deployment tool for virtual data center administration. 
 
 <a ref="development"><a>
 
 ## Locally running with SBT
 
-First, obtain a PAT for Github here: [settings/tokens](https://github.xxxx.xxxx.net/settings/tokens).  When you have it, add it to your `~/.bash_profile`, along with a couple of other values like so:
+First, set up environment vars for docker interaction. Currently this is a username / password combination:
 
 ```
-# obtain the following values from a team lead.
-export NELSON_GITHUB_SECRET=XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-export NELSON_GITHUB_TOKEN=XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-# the value here should be the PAT that you got from Github
-export GITHUB_TOKEN="XXXXXXXXXXXXXXXXXX"
+export NELSON_DOCKER_USERNAME=XXXXXXXXXXXX
+export NELSON_DOCKER_PASSWORD=XXXXXXXXXXXX
+export NELSON_DOCKER_HOST=XXXXXXXXXXXX
 ```
 
-Next, setup environment vars for nomad / docker interaction. Currently this is a username / password combination:
-
-```
-export NELSON_NOMAD_DOCKER_USERNAME=XXXXXXXXXXXX
-export NELSON_NOMAD_DOCKER_PASSWORD=XXXXXXXXXXXX
-export NELSON_NOMAD_DOCKER_HOST=XXXXXXXXXXXX
-```
-
-Next, add a line to your `/etc/hosts` such that you have a `nelson.local` domain pointing to your local loopback interface. This looks like:
+Next, add a line to your `/etc/hosts` so `nelson.local` domain points to your local loopback interface.
 
 ```
 127.0.0.1 nelson.local
 ```
 
-Then you can start the Nelson service with the following command inside your SBT shell:
+Start the Nelson service with the following command inside your SBT shell:
 
 ```
 http/re-start
 ```
 
-With this running, you can now open your browser at [nelson.local:9000](http://nelson.local:9000) and the service should be fully operational.
+Open your browser at [nelson.local:9000](http://nelson.local:9000) and the service should be fully operational.
 
 ## Running tests
 
-To run tests, you must have `promtool` and `overhaul` available on
-your path.  Developers on a Mac may run these scripts to fetch
-`promtool` and `overhaul` and install to `/usr/local/bin`:
+To run tests, you must have `promtool` and `overhaul` available on your path.  Developers on a Mac can run the scripts to fetch `promtool` and `overhaul` and install to `/usr/local/bin`:
 
 ```sh
 ./bin/install-promtool
 ./bin/install-overhaul
 ```
 
-## Locally running the docker image
+## Locally Running the Docker Image
 
-If you're running docker on OSX, its possibly that your boot2docker/docker-machine does not have enough entropy to run the container (as we're using SecureRandom). If this is the case, then you can run the following container to augment the random number generation usign the following:
-
-```
-docker pull harbur/haveged
-docker run --privileged -d harbur/haveged
-```
-Nelson can be started with the following command (assuming you're in the root of the nelson soruce tree):
+Nelson can be started with the following command from the root of the nelson source tree.
 
 ```
 docker run --rm \
@@ -114,7 +96,7 @@ docker run --rm \
   docker.xxxx.xxxxx.com/units/nelson:latest
 ```
 
-Where the `nelson.env` file looks like this (but with valid values, naturally):
+Where the `nelson.env` file looks like this (but with valid values:
 
 ```
 NELSON_SECURITY_BLOB=xxxxxxxxxxxx
@@ -129,13 +111,11 @@ GITHUB_TOKEN=xxxxxxxxxxxx
 
 ## Conventions
 
-There are a few conventions at play within the *Nelson* codebase:
+There are a few conventions in play within the *Nelson* codebase:
 
-* `JSON` responses from the API should use `snake_case`. This is because not all client-side scripting languages (namely, javascript) can handle keys that have dashes, and `camelCase` just reminds me too much of Java.
+* `JSON` responses from the API should use `snake_case`. This is because not all client-side scripting languages (namely, javascript) can handle keys that have dashes, and `camelCase` is unsupported.
 
 * Any functions that are going to be called for user or event actions should reside in the `Nelson` object and have a `NelsonK[A]` return value (where `A` is the type you want to return). Functions in this object are meant to assemble results from various other sub-systems (e.g. `Github` and `Storage`) into something usable by clients of the API.
-
-<a ref="administrivia"><a>
 
 ## Administration
 
@@ -155,7 +135,7 @@ https://HOST/v1/datacenters/us-east-1/namespaces
 
 ### Register a manual deployment
 
-Assuming there is a cassandra service registered with consul as
+Assuming there is a Cassandra service registered as
 cass-websrv--4-8-4--infrastructure and you want to make this available
 to be depended on as cass-websrv@4.8
 
@@ -163,34 +143,7 @@ to be depended on as cass-websrv@4.8
 curl -vL -X POST \
 -H "Content-type: application/json" \
 -H "Cookie:nelson.session=$NELSON_SESSION" \
--d '{ "datacenter": "everyman", "namespace": "devel", "service_type": "dev-xxx-cass-dev", "version": "4.8.4", "hash": "mtq2odqzndc0mg", "description": "shared development cassandra", "port": 9042 }'  https://nelson.xxx.xxxxxn.net/v1/deployments
+-d '{ "datacenter": "everyman", "namespace": "devel", "service_type": "dev-xxx-cass-dev", "version": "4.8.4", "hash": "xxxxxxxxxx", "description": "shared development cassandra", "port": 9042 }'  https://nelson.xxx.xxxxxn.net/v1/deployments
 
 ```
-
-<a ref="documentation"><a>
-
-## Locally testing documentation
-
-There are a couple of options for testing documentation locally. First you need to install [Hugo](https://gohugo.io/), which is a single, native binary and just needs to be present on your `$PATH`.
-
-The most convenient method for viewing documentation locally is to run via SBT using the following command:
-
-```
-sbt docs/previewSite
-```
-
-This will open your default web browser with the documentation site, which is handy for locally viewing the docs. It does however *not* support dynamic reloading of pages when the source changes. Luckily this is supported by Hugo, and can easily be run with a script locally:
-
-```
-cd docs/src/hugo
-hugo server -w -b 127.0.0.1 -p 4000
-```
-
-Hugo will automatically refresh the page when the source files are changed, which can be very helpful when one is iterating on the documentation site over time.
-
-
-
-
-
-
 
