@@ -5,7 +5,7 @@
 - Setup AWS CLI [as described in the AWS documentation](http://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-set-up.html) or click below for an on point seven minute video.
 
 <a href="https://youtu.be/FwbavIglhis" target="_blank"><img src="https://i.ytimg.com/vi/dfh--_gXQls/hqdefault.jpg?custom=true&w=168&h=94&stc=true&jpg444=true&jpgq=90&sp=68&sigh=-XiGPVzCFH5G5Ynj341FkrNO9go" width="240" height="180" border="10" /></a>
-- Install jq
+- [Install jq](https://stedolan.github.io/jq/)
 - Install colordiff
 - Set the `STATE_REPO_DIR` environment variable to the location of the state-repo.
 
@@ -190,7 +190,7 @@ awsctl describe subnets --subnetId subnet-xxxxxx
 ]
 ```
 
-- List route tables by VPC-ID
+## Listing route tables by VPC-ID
 
 ```
 $ awsctl list routetables --vpcId vpc-xxxxxxxx
@@ -201,7 +201,7 @@ vpc-xxxxxxxx	rtb-xxxxxxxx
 vpc-xxxxxxxx	rtb-xxxxxxxx
 ```
 
-- Describe route table by route table ID
+## Describing route table by route table ID
 
 ```
 $ awsctl describe routetables --routeTableId rtb-6b1c6b0f
