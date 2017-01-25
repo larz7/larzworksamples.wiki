@@ -28,5 +28,37 @@ export SBT_OPTS="-Dsbt.override.build.repos=true"
 
 While the system will work for you locally without these two steps, doing so will mean you never need to reach out to the Internet and it will reduce your dependency resolution times.
 
+IDE integration
+=========================
+
+Add module plugins to ~/.sbt/plugins. See [global plugins] (http://www.scala-sbt.org/release/docs/Getting-Started/Using-Plugins )
+for additional details. 
+
+ScalaFmt
+=========================
+
+This project uses Scalafmt.  Scalafmt is a tool that:
+* Checks your source files to see if they conform to a set of style rules
+* Reformats your source files to force them into compliance with a set of style rules
+
+If you attempt to merge files that violate these rules, your Travis build will fail with an error that looks like this:
+
+`Exception in thread "main" org.scalafmt.Error$MisformattedFile: /home/travis/build/xxxx/xxxxx/./core/src/main/scala/intelmedia/ws/sdk/lib/drm/DrmManager.scala is mis-formatted`
+
+The style rules are in this file: [.scalafmt.conf](.scalafmt.conf)
+
+There is an optional Intellij plugin.  You can use it to reformat files from within the IDE.  Installation instructions
+can be found [here](https://olafurpg.github.io/scalafmt/#Installation)
+
+To check the format you can use the following alias command:
+
+`sbt checkFormat`
+
+This project has the scalafmt sbt plugin.  You can **reformat all of your code** with a **sbt single command**:
+
+`sbt format`
+
+
+
 
 
