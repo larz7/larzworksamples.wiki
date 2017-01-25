@@ -43,7 +43,7 @@ Scalafmt is a tool that:
 
 If you attempt to merge files that violate these rules, your Travis build will fail with an error that looks like this:
 
-__Exception in thread "main" org.scalafmt.Error$MisformattedFile: /home/travis/build/xxxx/xxxxx/./core/src/main/scala/intelmedia/ws/sdk/lib/drm/DrmManager.scala is mis-formatted</td> __
+__ Exception in thread "main" org.scalafmt.Error$MisformattedFile: /home/travis/build/xxxx/xxxxx/./core/src/main/scala/intelmedia/ws/sdk/lib/drm/DrmManager.scala is mis-formatted __
 
 The style rules are in this file: [.scalafmt.conf](.scalafmt.conf)
 
