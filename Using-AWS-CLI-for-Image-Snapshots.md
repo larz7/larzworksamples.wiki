@@ -61,9 +61,9 @@ diff-commit-all
 ```
 
 
-### Use Cases for awsctl
+# Use Cases for awsctl
 
-- List all VPCs in an environment
+## List all VPCs in an environment
 
 ```
 $ awsctl list vpcs
@@ -92,7 +92,7 @@ vpc-ffffffff	available	10.xxx.0.0/24
 vpc-ffffffff	available	10.xxx.0.0/16
 ```
 
-- describe a VPC by VPC-ID
+## Describe VPC by VPC-ID
 
 ```
 $ awsctl describe vpcs --vpcId vpc-xxxxxxxx
@@ -123,7 +123,7 @@ $ awsctl describe vpcs --vpcId vpc-xxxxxxxx
   "IsDefault": false
 }
 ```
-- Listing subnets by VPC-ID
+## Listing subnets by VPC-ID
 
 ```
 $ awsctl list subnets --vpcId vpc-6b93160f
@@ -146,15 +146,15 @@ subnet-f8c7358e	vpc-6b93160f	available	10.117.21.0/24	us-east-1b
 subnet-d15a4e88	vpc-6b93160f	available	10.117.32.0/24	us-east-1c
 subnet-f9c7358f	vpc-6b93160f	available	10.117.11.0/24	us-east-1b
 subnet-97595ebc	vpc-6b93160f	available	10.117.20.0/24	us-east-1a
-subnet-ea595ec1	vpc-6b93160f	available	10.117.10.0/24	us-east-1a
-subnet-e6c73590	vpc-6b93160f	available	10.117.71.0/24	us-east-1b
-subnet-dc5a4e85	vpc-6b93160f	available	10.117.62.0/24	us-east-1c
-subnet-db5a4e82	vpc-6b93160f	available	10.117.52.0/24	us-east-1c
+subnet-ffffffff	vpc-ffffffff	available	10.117.10.0/24	us-east-1a
+subnet-ffffffff	vpc-ffffffff	available	10.117.71.0/24	us-east-1b
+subnet-ffffffff	vpc-ffffffff	available	10.117.62.0/24	us-east-1c
+subnet-ffffffff	vpc-ffffffff	available	10.117.52.0/24	us-east-1c
 subnet-ffffffff	vpc-ffffffff	available	10.117.70.0/24	us-east-1a
 subnet-ffffffff	vpc-ffffffff	available	10.117.1.0/24	us-east-1b
 ```
 
-- describe subnets by subnet ID
+## Describe subnets by subnet ID
 
 ```
 awsctl describe subnets --subnetId subnet-xxxxxx
