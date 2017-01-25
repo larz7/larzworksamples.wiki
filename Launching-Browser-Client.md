@@ -115,7 +115,7 @@ $ sbt
 $ re-start
 ```
 
-If you run into errors where `sbt` is not found, make sure that you download SBT ([Scala Build Tool](http://www.scala-sbt.org)). If you run into issues with MongoDB-CR authentication, this is probably due to you running MongoDB version 3 (or previously running version 3+). You'll need to update your schema.
+If you run into errors where `sbt` is not found, make sure that you download SBT ([Scala Build Tool](http://www.scala-sbt.org)). If you run into issues with MongoDB-CR authentication, this is probably due to you running MongoDB version 3. You will need to update your schema.
 
 ```
 // http://stackoverflow.com/questions/29006887/mongodb-cr-authentication-failed
@@ -131,7 +131,7 @@ Point your browser to:
 ```
 http://localhost:9000/client/
 ```
-**Note:** You will need to configure the [maxt-client](http://github.xxx.xxx.net/xxxx/maxt-client) and update the client_app config at [/src/main/resources/application.conf](src/main/resources/application.conf) to point to the right location of the maxt-client build.
+**Note:** You will need to update the client_app config at src/main/resources/application.conf to point to the right location of the maxt-client build.
 
 ## Initial Setup
 Your first time loading the service/client you will need to disable auth.
