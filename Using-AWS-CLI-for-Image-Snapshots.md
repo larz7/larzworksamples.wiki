@@ -1,5 +1,13 @@
 # AWS CLI
 
+<dl>
+  <dt>Definition list</dt>
+  <dd>Is something people use sometimes.</dd>
+
+  <dt>Markdown in HTML</dt>
+  <dd>Does *not* work **very** well. Use HTML <em>tags</em>.</dd>
+</dl>
+
 ## Prerequisites for Setup
 
 - Setup AWS CLI [as described in the AWS documentation](http://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-set-up.html) or click below for an on point seven minute video.
