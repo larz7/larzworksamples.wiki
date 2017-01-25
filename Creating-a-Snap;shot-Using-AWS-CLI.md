@@ -1,8 +1,13 @@
 # AWS CLI
 
+This document describes how to generate a Snapshot (backup) of an AWS S3 instance using the AWS CLI.  This process is necessary to run after each deployment.
+
+## Snapshots vs AMI
+According to AWS, AMIs (Amazon Machine Images) are not utilized for S3, only EC2 instances. An AMI is a essentially a template that contains a software configuration (such as an operating system, an application server, applications). From an AMI, you launch an instance, which is a copy of the AMI running as a virtual server in the cloud. Snapshots are used to  back up data on your EBS (Elastic Block Store) volumes to Amazon S3 by taking point in time snapshots. Snapshots are incremental backups, which means that only the blocks on the device that have changed after your most recent snapshot are saved. When you delete a snapshot, only the data exclusive to that snapshot is removed.
+
 ## Prerequisites
 
-- Setup AWS CLI [as described in the AWS documentation](http://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-set-up.html) or click below for an on point seven minute video.
+- Setup AWS CLI [as described in the AWS documentation](http://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-set-up.html) or click below for a seven minute video.
 
 <a href="https://youtu.be/FwbavIglhis" target="_blank"><img src="https://i.ytimg.com/vi/dfh--_gXQls/hqdefault.jpg?custom=true&w=168&h=94&stc=true&jpg444=true&jpgq=90&sp=68&sigh=-XiGPVzCFH5G5Ynj341FkrNO9go" width="240" height="180" border="10" /></a>
 - [Install jq](https://stedolan.github.io/jq/)
@@ -63,7 +68,7 @@ diff-commit-all
 
 # Use Cases for awsctl
 
-## List all VPCs in an environment
+## Listing all VPCs in an environment
 
 ```
 $ awsctl list vpcs
@@ -129,23 +134,23 @@ $ awsctl describe vpcs --vpcId vpc-xxxxxxxx
 $ awsctl list subnets --vpcId vpc-6b93160f
 SUBNET ID		VPC ID			STATE		CIDR BLOCK		AVAILABILITY-ZONE
 subnet-ffffffff	vpc-ffffffff	available	10.xxxx.00.0/24	us-east-1a
-subnet-ffffffff	vpc-6b93160f	available	10.xxxx.0.0/24	us-east-1a
-subnet-ffffffff	vpc-6b93160f	available	10.xxxx.00.0/24	us-east-1c
-subnet-ffffffff	vpc-6b93160f	available	10.xxxx.00.0/24	us-east-1a
-subnet-ffffffff	vpc-6b93160f	available	10.117.51.0/24	us-east-1b
-subnet-ffffffff	vpc-6b93160f	available	10.117.22.0/24	us-east-1c
-subnet-fcc7358a	vpc-6b93160f	available	10.117.31.0/24	us-east-1b
-subnet-94595ebf	vpc-6b93160f	available	10.117.50.0/24	us-east-1a
-subnet-dd5a4e84	vpc-6b93160f	available	10.117.72.0/24	us-east-1c
-subnet-755a4e2c	vpc-6b93160f	available	10.117.2.0/24	us-east-1c
-subnet-fbc7358d	vpc-6b93160f	available	10.117.61.0/24	us-east-1b
-subnet-de5a4e87	vpc-6b93160f	available	10.117.12.0/24	us-east-1c
-subnet-96595ebd	vpc-6b93160f	available	10.117.60.0/24	us-east-1a
-subnet-fac7358c	vpc-6b93160f	available	10.117.41.0/24	us-east-1b
-subnet-f8c7358e	vpc-6b93160f	available	10.117.21.0/24	us-east-1b
-subnet-d15a4e88	vpc-6b93160f	available	10.117.32.0/24	us-east-1c
-subnet-f9c7358f	vpc-6b93160f	available	10.117.11.0/24	us-east-1b
-subnet-97595ebc	vpc-6b93160f	available	10.117.20.0/24	us-east-1a
+subnet-ffffffff	vpc-ffffffff	available	10.xxxx.0.0/24	us-east-1a
+subnet-ffffffff	vpc-ffffffff	available	10.xxxx.00.0/24	us-east-1c
+subnet-ffffffff	vpc-ffffffff	available	10.xxxx.00.0/24	us-east-1a
+subnet-ffffffff	vpc-ffffffff	available	10.117.51.0/24	us-east-1b
+subnet-ffffffff	vpc-ffffffff	available	10.117.22.0/24	us-east-1c
+subnet-ffffffff	vpc-ffffffff	available	10.117.31.0/24	us-east-1b
+subnet-ffffffff	vpc-ffffffff	available	10.117.50.0/24	us-east-1a
+subnet-ffffffff	vpc-ffffffff	available	10.117.72.0/24	us-east-1c
+subnet-ffffffff	vpc-ffffffff	available	10.117.2.0/24	us-east-1c
+subnet-ffffffff	vpc-ffffffff	available	10.117.61.0/24	us-east-1b
+subnet-ffffffff	vpc-ffffffff	available	10.117.12.0/24	us-east-1c
+subnet-ffffffff	vpc-ffffffff	available	10.117.60.0/24	us-east-1a
+subnet-ffffffff	vpc-ffffffff	available	10.117.41.0/24	us-east-1b
+subnet-ffffffff	vpc-ffffffff	available	10.117.21.0/24	us-east-1b
+subnet-ffffffff	vpc-ffffffff	available	10.117.32.0/24	us-east-1c
+subnet-ffffffff	vpc-ffffffff	available	10.117.11.0/24	us-east-1b
+subnet-ffffffff	vpc-ffffffff	available	10.117.20.0/24	us-east-1a
 subnet-ffffffff	vpc-ffffffff	available	10.117.10.0/24	us-east-1a
 subnet-ffffffff	vpc-ffffffff	available	10.117.71.0/24	us-east-1b
 subnet-ffffffff	vpc-ffffffff	available	10.117.62.0/24	us-east-1c
