@@ -137,26 +137,26 @@ subnet-ffffffff	vpc-ffffffff	available	10.xxxx.00.0/24	us-east-1a
 subnet-ffffffff	vpc-ffffffff	available	10.xxxx.0.0/24	us-east-1a
 subnet-ffffffff	vpc-ffffffff	available	10.xxxx.00.0/24	us-east-1c
 subnet-ffffffff	vpc-ffffffff	available	10.xxxx.00.0/24	us-east-1a
-subnet-ffffffff	vpc-ffffffff	available	10.117.51.0/24	us-east-1b
-subnet-ffffffff	vpc-ffffffff	available	10.117.22.0/24	us-east-1c
-subnet-ffffffff	vpc-ffffffff	available	10.117.31.0/24	us-east-1b
-subnet-ffffffff	vpc-ffffffff	available	10.117.50.0/24	us-east-1a
-subnet-ffffffff	vpc-ffffffff	available	10.117.72.0/24	us-east-1c
-subnet-ffffffff	vpc-ffffffff	available	10.117.2.0/24	us-east-1c
-subnet-ffffffff	vpc-ffffffff	available	10.117.61.0/24	us-east-1b
-subnet-ffffffff	vpc-ffffffff	available	10.117.12.0/24	us-east-1c
-subnet-ffffffff	vpc-ffffffff	available	10.117.60.0/24	us-east-1a
-subnet-ffffffff	vpc-ffffffff	available	10.117.41.0/24	us-east-1b
-subnet-ffffffff	vpc-ffffffff	available	10.117.21.0/24	us-east-1b
-subnet-ffffffff	vpc-ffffffff	available	10.117.32.0/24	us-east-1c
-subnet-ffffffff	vpc-ffffffff	available	10.117.11.0/24	us-east-1b
-subnet-ffffffff	vpc-ffffffff	available	10.117.20.0/24	us-east-1a
-subnet-ffffffff	vpc-ffffffff	available	10.117.10.0/24	us-east-1a
-subnet-ffffffff	vpc-ffffffff	available	10.117.71.0/24	us-east-1b
-subnet-ffffffff	vpc-ffffffff	available	10.117.62.0/24	us-east-1c
-subnet-ffffffff	vpc-ffffffff	available	10.117.52.0/24	us-east-1c
-subnet-ffffffff	vpc-ffffffff	available	10.117.70.0/24	us-east-1a
-subnet-ffffffff	vpc-ffffffff	available	10.117.1.0/24	us-east-1b
+subnet-ffffffff	vpc-ffffffff	available	10.xxxx.00.0/24	us-east-1b
+subnet-ffffffff	vpc-ffffffff	available	10.xxxx.00.0/24	us-east-1c
+subnet-ffffffff	vpc-ffffffff	available	10.xxxx.00.0/24	us-east-1b
+subnet-ffffffff	vpc-ffffffff	available	10.xxxx.00.0/24	us-east-1a
+subnet-ffffffff	vpc-ffffffff	available	10.xxxx.00.0/24	us-east-1c
+subnet-ffffffff	vpc-ffffffff	available	10.xxxx.00.0/24	us-east-1c
+subnet-ffffffff	vpc-ffffffff	available	10.xxxx.00.0/24	us-east-1b
+subnet-ffffffff	vpc-ffffffff	available	10.xxxx.00.0/24	us-east-1c
+subnet-ffffffff	vpc-ffffffff	available	10.xxxx.00.0/24	us-east-1a
+subnet-ffffffff	vpc-ffffffff	available	10.xxxx.00.0/24	us-east-1b
+subnet-ffffffff	vpc-ffffffff	available	10.xxxx.00.0/24	us-east-1b
+subnet-ffffffff	vpc-ffffffff	available	10.xxxx.00.0/24	us-east-1c
+subnet-ffffffff	vpc-ffffffff	available	10.xxxx.00.0/24	us-east-1b
+subnet-ffffffff	vpc-ffffffff	available	10.xxxx.00.0/24	us-east-1a
+subnet-ffffffff	vpc-ffffffff	available	10.xxxx.00.0/24	us-east-1a
+subnet-ffffffff	vpc-ffffffff	available	10.xxxx.00.0/24	us-east-1b
+subnet-ffffffff	vpc-ffffffff	available	10.xxxx.00.0/24	us-east-1c
+subnet-ffffffff	vpc-ffffffff	available	10.xxxx.00.0/24	us-east-1c
+subnet-ffffffff	vpc-ffffffff	available	10.xxxx.00.0/24	us-east-1a
+subnet-ffffffff	vpc-ffffffff	available	10.xxxx.00.0/24	us-east-1b
 ```
 
 ## Describe subnets by subnet ID
