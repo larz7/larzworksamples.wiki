@@ -20,7 +20,7 @@ While the Nexus repositories will work for all projects (resolvers are supplied 
   nexus-ivy-proxy-releases: https://nexus.null.null.net/nexus/content/groups/internal-ivy/, [organization]/[module]/(scala_[scalaVersion]/)(sbt_[sbtVersion]/)[revision]/[type]s/[artifact](-[classifier]).[ext]
 ```
 
-Then, in your `~/.bash_profile` (or `.bashrc` if you're on linux) add the following:
+Then, in your `~/.bash_profile` (or `.bashrc` if you're on Linux) add the following:
 
 ```
 export SBT_OPTS="-Dsbt.override.build.repos=true"
