@@ -1,11 +1,11 @@
-The following instructions apply to the server back end service for the SaaS toolset and browser client app.  Installing the toolkit and client app will enable you to manage the many workflows that power the product.
+The following instructions apply to the server back end service for a SaaS toolset and browser client app.  Installing the toolkit and client app will enable you to manage the many workflows that power the product.
 
 ## Overview
 
 The back end service includes:
 
-* Authentication leveraging int-accounts
-* Proxy system that proxies:
+* Authentication leveraging accounts
+* A proxy system that proxies:
   * Simple proxy for forwarding requests to get around cross-domain restrictions
   * HMAC proxy for forwarding requests to integrations services
   * S2S proxy for managing services through discovery and devadmin
