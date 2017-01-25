@@ -5,7 +5,7 @@ Travis is the primary tool used for builds and functional testing within the eng
 
 Enabling a build for a repository requires that you have admin rights to the repo. For repositories that you do not own you can access builds and logs but not control the build directly.
 
-If you want to enable a build for a repository in your own user-space on github then the <code>travis</code> Github user must be added as <a href="https://help.github.com/articles/adding-collaborators-to-a-personal-repository/">repository collaborator</a>.  Travis supports a wide variety of languages and platforms. If you require a build environment that is customized then create a build container for that purpose.
+If you want to enable a build for a repository in your own user-space on github then the <code>travis</code> Github user must be added as <a href="https://help.github.com/articles/inviting-collaborators-to-a-personal-repository/">repository collaborator</a>.  Travis supports a wide variety of languages and platforms. If you require a build environment that is customized then create a build container for that purpose.
 
 For most Scala-based projects, the following .travis.yml is all you need to get started. Place this file in the root of your Github repository in a file named `.travis.yml`:
 
@@ -44,7 +44,7 @@ cache:
   Nelson
 </h1>
 
-Nelson is an automated deployment tool for virtual data center administration. 
+Nelson is an automated deployment tool that functions within a containerized architecture. 
 
 <a ref="development"><a>
 
@@ -83,7 +83,7 @@ To run tests, you must have `promtool` and `overhaul` available on your path.  D
 
 ## Locally Running the Docker Image
 
-Nelson can be started with the following command from the root of the nelson source tree.
+Nelson can be started with the following command from the root of the Nelson source tree.
 
 ```
 docker run --rm \
