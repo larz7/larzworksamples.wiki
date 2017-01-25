@@ -45,7 +45,7 @@ If you attempt to merge files that violate these rules, your Travis build will f
 
 `Exception in thread "main" org.scalafmt.Error$MisformattedFile: /home/travis/build/xxxx/xxxxx/./core/src/main/scala/intelmedia/ws/sdk/lib/drm/DrmManager.scala is mis-formatted`
 
-The style rules are in this file: [.scalafmt.conf](.scalafmt.conf)
+The style rules are in the .scalafmt.conf file.
 
 There is an optional Intellij plugin.  You can use it to reformat files from within the IDE.  Installation instructions
 can be found [here](https://olafurpg.github.io/scalafmt/#Installation)
