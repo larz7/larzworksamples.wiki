@@ -6,7 +6,7 @@ The back end service includes:
 
 * A proxy system that proxies:
   * Simple proxy for forwarding requests to get around cross-domain restrictions
-  * HMAC proxy for forwarding requests to integrations services
+  * HMAC proxy for forwarding requests to integration services
   * S2S proxy for managing services through discovery and devadmin
 * Monitoring of proxied requests to monitor health of workflow services
 * Other miscellaneous back end services required by the `Client`
@@ -15,7 +15,7 @@ The back end service includes:
 
 * Make sure you have at a minimum **Java 7** installed. The default version installed on Mac OSX is Java 6.  You will need to install the latest version of Java if you have not done so already.
 
-* Make sure you have a local instance of MongoDB running. You should use Version 2 since using Mongo 3 has encountered problems in QA. Brew will install MongoDB version 3 by default.  Run `brew install mongodb`.
+* Make sure you have a local instance of MongoDB running. You should use Version 2 since QA has encountered problems using Mongo 3 . Brew will install MongoDB version 3 by default.  Run `brew install mongodb`.
 
 ```sh
 brew install mongodb26
@@ -83,7 +83,6 @@ Point your browser to:
 ```
 http://localhost:9000/client/
 ```
-**Note:** You will need to update the client_app config at src/main/resources/application.conf to point to the right location of the maxt-client build.
 
 ## Initial Setup
 Your first time loading the service/client you will need to disable auth.
@@ -104,10 +103,15 @@ The proxypass action allows the proxy of requests to other domains.
 
 ## Proxy Config
 
-* The proxy config is cached for a configurable duration via `webapp.service.proxy_configs_cache_duration` (currently 1 hour).
-* The cache is invalidated when a record is added/updated/removed.
-* Cache can also be manually invalidated via GET => /config/cache-reset.  **Caution**: There may be multiple instances of the service running in production.  Manually clearing cache may require invoking this action on the individual instances
+* The proxy config is cached for a configurable duration via `webapp.service.proxy_configs_cache_duration` (currently one hour)
+* The cache is invalidated when a record is added/updated/removed
+* Cache can also be manually invalidated via GET => /config/cache-reset
+
+**Caution**: There may be multiple instances of the service running in production.  Manually clearing cache may require invoking this action on the individual instances
+
 * Proxy config entries are tied to a specific build number
 * When a new build is first run, the proxy config settings from the previous release will be copied
 * When running locally, the "env" configuration value is used to store and obtain your proxy entries.  This enables you to switch between dev and qa easily.
-* The default proxy configs can be loaded into cache manually via GET => /config/load-defaults/[agyo_client_secret]  **Caution**: There may be multiple instances of the service running.  Manually loading the defaults may require invoking this action on the individual instances
+* The default proxy configs can be loaded into cache manually via GET => /config/load-defaults/[filename] 
+
+**Caution**: There may be multiple instances of the service running.  Manually loading the defaults may require invoking this action on the individual instances.
