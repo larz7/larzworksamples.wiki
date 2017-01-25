@@ -31,13 +31,13 @@ While the system will work for you locally without these two steps, doing so wil
 IDE integration
 =========================
 
-Add module plugins to ~/.sbt/plugins. See [global plugins] (http://www.scala-sbt.org/release/docs/Getting-Started/Using-Plugins )
+Add module plugins to ~/.sbt/plugins. See [global plugins] (http://www.scala-sbt.org/release/docs/Using-Plugins.html)
 for additional details. 
 
 ScalaFmt
 =========================
 
-This project uses Scalafmt.  Scalafmt is a tool that:
+Scalafmt is a tool that:
 * Checks your source files to see if they conform to a set of style rules
 * Reformats your source files to force them into compliance with a set of style rules
 
