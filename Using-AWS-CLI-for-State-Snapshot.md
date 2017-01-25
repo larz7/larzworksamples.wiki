@@ -12,7 +12,7 @@
 ## Quick start
 Perform the following to take a snapshot and diff the entire environment.
 
-Clone awsctl project
+Clone the awsctl project
 
 ```
 git clone https://github.xxx.xxxx.net/xxxx/awsctl.git
@@ -24,7 +24,7 @@ Add awsctl to your PATH
 export PATH=$PATH:$PWD/awsctl
 ```
 
-Check out the cloud-state repository
+Clone the cloud-state repository
 
 ```
 git clone https://github.xxx.xxxx.net/xxx/cloud-state.git
@@ -88,19 +88,19 @@ vpc-ffffffff	available	10.xxx.0.0/16
 vpc-ffffffff	available	10.x.x.0/24
 vpc-ffffffff	available	10.xx.xxx.0/24
 vpc-ffffffff	available	10.xxx.0.0/24
-vpc-ffffffff3	available	10.xxx.0.0/16
+vpc-ffffffff	available	10.xxx.0.0/16
 ```
 
 - describe a VPC by VPC-ID
 
 ```
-$ awsctl describe vpcs --vpcId vpc-6b93160f
+$ awsctl describe vpcs --vpcId vpc-xxxxxxxx
 {
-  "VpcId": "vpc-6b93160f",
+  "VpcId": "vpc-xxxxxxxx",
   "InstanceTenancy": "default",
   "Tags": [
     {
-      "Value": "dev-drm-vpc-20151113-VpcsDrmVpc-1XVQOPLAYPM92",
+      "Value": "dev-drm-vpc-xxxxxxxx-xxxxxxxxxxxx-xxxxxxxxxxxxx",
       "Key": "Name"
     },
     {
@@ -108,17 +108,17 @@ $ awsctl describe vpcs --vpcId vpc-6b93160f
       "Key": "aws:cloudformation:logical-id"
     },
     {
-      "Value": "arn:aws:cloudformation:us-east-1:465404450664:stack/dev-drm-vpc-20151113-VpcsDrmVpc-1XVQOPLAYPM92/70260980-8a3c-11e5-ba74-50d5018a1236",
+      "Value": "arn:aws:cloudformation:us-east-1:xxxxxxxxxxxx:stack/dev-drm-vpc-xxxxxxxx-VpcsDrmVpc-xxxxxxxxxx/xxxxxxxxx-xxxx-xxxxx-xxxx-xxxxxxxx",
       "Key": "aws:cloudformation:stack-id"
     },
     {
-      "Value": "dev-drm-vpc-20151113-VpcsDrmVpc-1XVQOPLAYPM92",
+      "Value": "dev-drm-vpc-xxxxxxxx-VpcsDrmVpc-xxxxxxxxxx",
       "Key": "aws:cloudformation:stack-name"
     }
   ],
   "State": "available",
-  "DhcpOptionsId": "dopt-143af371",
-  "CidrBlock": "10.117.0.0/16",
+  "DhcpOptionsId": "dopt-xxxxxxxx",
+  "CidrBlock": "10.xxxx.0.0/16",
   "IsDefault": false
 }
 ```
@@ -127,10 +127,10 @@ $ awsctl describe vpcs --vpcId vpc-6b93160f
 ```
 $ awsctl list subnets --vpcId vpc-6b93160f
 SUBNET ID		VPC ID			STATE		CIDR BLOCK		AVAILABILITY-ZONE
-subnet-90595ebb	vpc-6b93160f	available	10.117.40.0/24	us-east-1a
-subnet-46595e6d	vpc-6b93160f	available	10.117.0.0/24	us-east-1a
-subnet-df5a4e86	vpc-6b93160f	available	10.117.42.0/24	us-east-1c
-subnet-95595ebe	vpc-6b93160f	available	10.117.30.0/24	us-east-1a
+subnet-90595ebb	vpc-6b93160f	available	10.xxxx.00.0/24	us-east-1a
+subnet-46595e6d	vpc-6b93160f	available	10.xxxx.0.0/24	us-east-1a
+subnet-df5a4e86	vpc-6b93160f	available	10.xxxx.00.0/24	us-east-1c
+subnet-95595ebe	vpc-6b93160f	available	10.xxxx.00.0/24	us-east-1a
 subnet-fdc7358b	vpc-6b93160f	available	10.117.51.0/24	us-east-1b
 subnet-da5a4e83	vpc-6b93160f	available	10.117.22.0/24	us-east-1c
 subnet-fcc7358a	vpc-6b93160f	available	10.117.31.0/24	us-east-1b
@@ -156,13 +156,13 @@ subnet-38c7354e	vpc-6b93160f	available	10.117.1.0/24	us-east-1b
 - describe subnets by subnet ID
 
 ```
-awsctl describe subnets --subnetId subnet-94595ebf
+awsctl describe subnets --subnetId subnet-xxxxxx
 [
   {
-    "VpcId": "vpc-6b93160f",
+    "VpcId": "vpc-xxxxxxxx",
     "Tags": [
       {
-        "Value": "arn:aws:cloudformation:us-east-1:465404450664:stack/dev-drm-vpc-20151113-VpcsDrmNetworking-M8OQNELBE87A/d8823170-8a3c-11e5-b408-500150b34cb4",
+        "Value": "arn:aws:cloudformation:us-east-1:465404450664:stack/dev-drm-vpc-xxxxxxxx-VpcsDrmNetworking-xxxxxxx/xxxxxxx-xxxx-xxxxx-xxxx-xxxxxxxxxxx",
         "Key": "aws:cloudformation:stack-id"
       },
       {
@@ -170,20 +170,20 @@ awsctl describe subnets --subnetId subnet-94595ebf
         "Key": "aws:cloudformation:logical-id"
       },
       {
-        "Value": "dev-drm-vpc-20151113-VpcsDrmNetworking-M8OQNELBE87A",
+        "Value": "dev-drm-vpc-xxxxxxxx-VpcsDrmNetworking-xxxxxxxx",
         "Key": "aws:cloudformation:stack-name"
       },
       {
-        "Value": "dev-drm-vpc-20151113-VpcsDrmNetworking-M8OQNELBE87A ztrustee_a",
+        "Value": "dev-drm-vpc-xxxxxxxx-VpcsDrmNetworking-xxxxxxxx ztrustee_a",
         "Key": "Name"
       }
     ],
-    "CidrBlock": "10.117.50.0/24",
+    "CidrBlock": "10.xxxx.xx.0/24",
     "MapPublicIpOnLaunch": false,
     "DefaultForAz": false,
     "State": "available",
     "AvailabilityZone": "us-east-1a",
-    "SubnetId": "subnet-94595ebf",
+    "SubnetId": "subnet-xxxxxxxx",
     "AvailableIpAddressCount": 250
   }
 ]
@@ -192,12 +192,12 @@ awsctl describe subnets --subnetId subnet-94595ebf
 - List route tables by VPC-ID
 
 ```
-$ awsctl list routetables --vpcId vpc-6b93160f
+$ awsctl list routetables --vpcId vpc-xxxxxxxx
 VPC ID		ROUTE-TABLE ID
-vpc-6b93160f	rtb-6b1c6b0f
-vpc-6b93160f	rtb-7b1c6b1f
-vpc-6b93160f	rtb-441c6b20
-vpc-6b93160f	rtb-451c6b21
+vpc-xxxxxxxx	rtb-xxxxxxxx
+vpc-xxxxxxxx	rtb-xxxxxxxx
+vpc-xxxxxxxx	rtb-xxxxxxxx
+vpc-xxxxxxxx	rtb-xxxxxxxx
 ```
 
 - Describe route table by route table ID
@@ -220,7 +220,7 @@ $ awsctl describe routetables --routeTableId rtb-6b1c6b0f
     "Routes": [
       {
         "GatewayId": "local",
-        "DestinationCidrBlock": "10.117.0.0/16",
+        "DestinationCidrBlock": "10.xxx.0.0/16",
         "State": "active",
         "Origin": "CreateRouteTable"
       }
@@ -229,6 +229,6 @@ $ awsctl describe routetables --routeTableId rtb-6b1c6b0f
 ]
 ```
 
-## Other Commands
+## ToDo
 - Describe subnets by VPC-ID. Outputs the Description of all the subnets associated with a VPC-ID.
 - Describe route tables by VPC-ID. Outputs the description of all route tables associated with a VPC-ID.
