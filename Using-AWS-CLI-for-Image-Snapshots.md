@@ -9,7 +9,25 @@
 - Install colordiff
 - Set the `STATE_REPO_DIR` environment variable to the location of the state-repo.
 
-## Quick start
+# Commands
+## State Commands
+The top level commands and should be used by automation scripts.
+- `init-state` takes a snapshot of the current state and places is within `STATE_REPO_DIR`.
+- `diff-state` takes a new snapshot of the current state and places it within `/tmp` then compares the state to the saved state under `STATE_REPO_DIR`.
+- `commit-state` commits the diffs to git under `STATE_REPO_DIR`.
+
+
+## aws-state Commands
+```
+aws-state setup
+aws-state capture vpc-ffffffff --create # --create is passed the first time only
+aws-state diff vpc-ffffffff
+```
+
+## awsctl Commands
+If you plan to use awsctl directly run `awsctl setup` beforehand to cache the entire state of the AWS environment to the `$AWSCTL_HOME/awsctl` directory.
+
+## Instructions
 Perform the following to take a snapshot and diff the entire environment.
 
 Clone the awsctl project
@@ -42,23 +60,6 @@ Run the script
 diff-commit-all
 ```
 
-# Commands
-## State Commands
-Those are the top level commands and should be used by automation scripts.
-- `init-state` takes a snapshot of the current state and places is within `STATE_REPO_DIR`.
-- `diff-state` takes a new snapshot of the current state and places it within `/tmp` then compares the state to the saved state under `STATE_REPO_DIR`.
-- `commit-state` commits the diffs to git under `STATE_REPO_DIR`.
-
-
-## aws-state Commands
-```
-aws-state setup
-aws-state capture vpc-ffffffff --create # --create is passed the first time only
-aws-state diff vpc-ffffffff
-```
-
-## awsctl Commands
-If you plan to use awsctl directly run `awsctl setup` first to cache the entire state of the aws environment to the `$AWSCTL_HOME/awsctl` directory.
 
 ### Use Cases for awsctl
 
@@ -79,7 +80,7 @@ vpc-ffffffff	available	10.xxx.0.0/16
 vpc-ffffffff	available	10.xxx.0.0/16
 vpc-ffffffff	available	10.xxx.0.0/16
 vpc-ffffffff	available	10.xx.xxx.0/24
-vpc-ffffffff9	available	10.xx.0.0/16
+vpc-ffffffff	available	10.xx.0.0/16
 vpc-ffffffff	available	10.0.0.0/16
 vpc-ffffffff	available	10.xxx.0.0/16
 vpc-ffffffff	available	10.x.0.0/16
@@ -122,17 +123,17 @@ $ awsctl describe vpcs --vpcId vpc-xxxxxxxx
   "IsDefault": false
 }
 ```
-- List subnets by VPC-ID
+- Listing subnets by VPC-ID
 
 ```
 $ awsctl list subnets --vpcId vpc-6b93160f
 SUBNET ID		VPC ID			STATE		CIDR BLOCK		AVAILABILITY-ZONE
-subnet-90595ebb	vpc-6b93160f	available	10.xxxx.00.0/24	us-east-1a
-subnet-46595e6d	vpc-6b93160f	available	10.xxxx.0.0/24	us-east-1a
-subnet-df5a4e86	vpc-6b93160f	available	10.xxxx.00.0/24	us-east-1c
-subnet-95595ebe	vpc-6b93160f	available	10.xxxx.00.0/24	us-east-1a
-subnet-fdc7358b	vpc-6b93160f	available	10.117.51.0/24	us-east-1b
-subnet-da5a4e83	vpc-6b93160f	available	10.117.22.0/24	us-east-1c
+subnet-ffffffff	vpc-ffffffff	available	10.xxxx.00.0/24	us-east-1a
+subnet-ffffffff	vpc-6b93160f	available	10.xxxx.0.0/24	us-east-1a
+subnet-ffffffff	vpc-6b93160f	available	10.xxxx.00.0/24	us-east-1c
+subnet-ffffffff	vpc-6b93160f	available	10.xxxx.00.0/24	us-east-1a
+subnet-ffffffff	vpc-6b93160f	available	10.117.51.0/24	us-east-1b
+subnet-ffffffff	vpc-6b93160f	available	10.117.22.0/24	us-east-1c
 subnet-fcc7358a	vpc-6b93160f	available	10.117.31.0/24	us-east-1b
 subnet-94595ebf	vpc-6b93160f	available	10.117.50.0/24	us-east-1a
 subnet-dd5a4e84	vpc-6b93160f	available	10.117.72.0/24	us-east-1c
@@ -149,8 +150,8 @@ subnet-ea595ec1	vpc-6b93160f	available	10.117.10.0/24	us-east-1a
 subnet-e6c73590	vpc-6b93160f	available	10.117.71.0/24	us-east-1b
 subnet-dc5a4e85	vpc-6b93160f	available	10.117.62.0/24	us-east-1c
 subnet-db5a4e82	vpc-6b93160f	available	10.117.52.0/24	us-east-1c
-subnet-eb595ec0	vpc-6b93160f	available	10.117.70.0/24	us-east-1a
-subnet-38c7354e	vpc-6b93160f	available	10.117.1.0/24	us-east-1b
+subnet-ffffffff	vpc-ffffffff	available	10.117.70.0/24	us-east-1a
+subnet-ffffffff	vpc-ffffffff	available	10.117.1.0/24	us-east-1b
 ```
 
 - describe subnets by subnet ID
@@ -229,6 +230,3 @@ $ awsctl describe routetables --routeTableId rtb-6b1c6b0f
 ]
 ```
 
-## ToDo
-- Describe subnets by VPC-ID. Outputs the Description of all the subnets associated with a VPC-ID.
-- Describe route tables by VPC-ID. Outputs the description of all route tables associated with a VPC-ID.
