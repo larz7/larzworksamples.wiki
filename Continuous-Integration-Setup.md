@@ -44,7 +44,7 @@ cache:
   Nelson
 </h1>
 
-Nelson is an automated deployment tool that functions within a containerized architecture. 
+Nelson is an automated deployment tool that functions within a containerized architecture.
 
 <a ref="development"><a>
 
