@@ -6,9 +6,7 @@ Travis CI installation is located at https://travis.null.net.  You will need a v
 
 Enabling a build for a repository requires that you have admin rights to the repo. For repositories that you do not own you can access builds and logs but not control the build directly.
 
-<div class="alert alert-warning" role="alert">
-<strong>Warning:</strong> If you want to enable a build for a repository in your own user-space on github then the <code>travis</code> Github user must be added as <a href="https://help.github.com/articles/adding-collaborators-to-a-personal-repository/">repository collaborator</a>.  Travis supports a wide variety of languages and platforms. If you require a build environment that is customized then create a build container for that purpose.
-</div>
+If you want to enable a build for a repository in your own user-space on github then the <code>travis</code> Github user must be added as <a href="https://help.github.com/articles/adding-collaborators-to-a-personal-repository/">repository collaborator</a>.  Travis supports a wide variety of languages and platforms. If you require a build environment that is customized then create a build container for that purpose.
 
 For most Scala-based projects, the following .travis.yml is all you need to get started. Place this file in the root of your Github repository in a file called `.travis.yml`:
 
@@ -53,10 +51,10 @@ Nelson is any automated deployment orchestration tool for virtual data center ad
 
 ## Locally running with SBT
 
-First, obtain a PAT for Github here: [settings/tokens](https://github.xxxx.xxxx.net/settings/tokens) - once you have this, add it to your `~/.bash_profile`, along with a couple of other values like so:
+First, obtain a PAT for Github here: [settings/tokens](https://github.xxxx.xxxx.net/settings/tokens).  When you have it, add it to your `~/.bash_profile`, along with a couple of other values like so:
 
 ```
-# obtain these values from one of your friendly coworkers
+# obtain the following values from a team lead.
 export NELSON_GITHUB_SECRET=XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 export NELSON_GITHUB_TOKEN=XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 # the value here should be the PAT that you got from Github
@@ -84,8 +82,6 @@ http/re-start
 ```
 
 With this running, you can now open your browser at [nelson.local:9000](http://nelson.local:9000) and the service should be fully operational.
-
-Enjoy!
 
 ## Running tests
 
