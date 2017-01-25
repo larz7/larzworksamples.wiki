@@ -1,11 +1,15 @@
-# AWS Infrastructure
+# AWS CLI
 
-AWS is a large, cavernous infrastructure through which we occupy a small part.  This small part of the greater whole is still very large and unwieldy for us to manage as our technical needs continue to scale.
+This document describes how to diff our AWS EC2 environment.  The complexities of managing multiple VPCs demands that our DevOps team has full visibility into changes that occur. 
 
-This document describes how to generate a Snapshot (backup) of an AWS instance using the AWS CLI.  This process is necessary to run after each deployment.
+An EBS (Elastic Block Storage) is a way to persist the state of any modifications you made once booting from a given AMI. In my mind, this is sort of like a diff on the final state of your instance vs the AMI.
+A snapshot is ... well, I'm not sure. I can only assume it is a snapshot of a specific instance, but it is not clear to me how this differs from the state stored in an EBS. How is a snapshot different from creating an EBS AMI from an existing instance?
+A volume is ... it would seem mounted disk space into which an AMI/EBS pair is loaded? I'm not sure on this one either. I can see (from the AWS Console) that you can create a volume from a snapshot, and that you can attach/detach volumes, but it isn't clear to me why or when you would do that.
 
 ## Snapshots vs AMI
-AMIs (Amazon Machine Images) are not utilized for S3, only EC2. An AMI is an instance that runs as a virtual server within AWS. Snapshots are used to back up data on EBS (Elastic Block Store) volumes on AWS S3 by taking point in time, incremental backups. This means only the blocks on the device that have changed after the most recent snapshot are saved. An AMI captures the entire instance, including metadata.
+An AMI (Amazon Machine Image) is a full 'disk' capture of an operating system and configuration. When you launch an instance, you launch it from an AMI
+
+Snapshots are used to back up data on EBS (Elastic Block Store) volumes at specific point in time, incrementally. This means only the blocks on the device that have changed after the most recent snapshot are saved.
 
 ## Prerequisites
 
