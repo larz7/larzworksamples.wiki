@@ -1,5 +1,5 @@
 <h1 id="build-setup" data-subheading-of="getting-started">
-  Build setup
+  Scala Build setup
 </h2>
 
 The vast majority of builds make use of [Simple Build Tool](http://www.scala-sbt.org/) (SBT) in order to compile, package and release. SBT is comprised of a small launcher application that lives on your local machine which in turn downloads the relevant build system needed to operate on the project at hand. To get SBT set up,  you need to download and install the following shell script:
