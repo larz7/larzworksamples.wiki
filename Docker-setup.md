@@ -28,15 +28,15 @@ Since your Docker setup is maintained inside a VM, you need to configure some en
 eval $(docker-machine env default)
 ```
 
-All images are stored in a private registry (multiple registries in practice), but there is a primary development repository, and in order to configure it you must tell docker how to login to it. Here's an example:
+All images are stored in a private registry (multiple registries in practice), but there is a primary development repository, and in order to configure it you must tell docker how to login to it. The following is an example:
 
 ```
 docker login -u myuser -p mypass -e myemail docker.xxxx.null.net
 ```
 
-This will write a JSON configuration file to `~/.docker/config.json`, which contains the login credentials you just provided, and is a standard docker point of configuration. You can ask a service and infrastructure architect for the credentials that you should use.  (Note: if you received just an email and a token, the token may be the username:password, Base64 encoded.)
+This will write a JSON configuration file to `~/.docker/config.json`, which contains the login credentials you just provided, and is a standard Docker point of configuration.
 
-Verify your installation with the following image pull:
+Verify your installation with the following image pull.
 
 ```
 docker pull docker.xxxx.xxxx.com/units/foundation-alpine-3-2-jdk8
