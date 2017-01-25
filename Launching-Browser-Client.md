@@ -70,53 +70,6 @@ db.mongodb.database = "client"
 db.mongodb.username = "client-rw"
 db.mongodb.password = "dummypass"
 
-webapp.service {
-  auth {
-    disabled:"true"
-    disableSecureCookies:"true"   # Set to true if you want to access webapp-client via browser using http 
-                                  # rather than https during development
-                                  
-    auto_enabled_emails:["yourfirst.yourlast@xxxx.com"]
-  }
-  clip_token: ""
-}
-
-webapp.service {
-  client_app {
-    root:"http/src/main/webapp"
-    folder:"build",
-    versions:"archive"
-  }
-}
-
-location.ws.s2s {
-  defaultServiceTag = "company:dev@enabled"
-  root {
-    location = "https://s2s-xxx.xxx.xxxx.com:8443"
-  }
-  Discovery: {
-    location = "https://s2s-xxx.xxx.xxxx.com:8443"
-  }
-  DevAdmin {
-    spray.can.client.request-timeout = 60 s
-  }
-  certificate {
-    client {
-      publiccert = "/opt/ssl_nonprod/cert_with_chain_internal.pem",
-      pvtkey = "/opt/ssl_nonprod/hsm_key.pem"
-    }
-    ca = "/opt/ssl_nonprod/ca_bundle_internal.pem"
-  }
-}
-``
-
-``sh
-$ sbt
-$ re-start
-``
-
-If you run into errors where `sbt` is not found, make sure that you download SBT ([Scala Build Tool](http://www.scala-sbt.org)). If you run into issues with MongoDB-CR authentication, this is probably due to you running MongoDB version 3. You will need to update your schema.
-
 ```
 // http://stackoverflow.com/questions/29006887/mongodb-cr-authentication-failed
 mongo
