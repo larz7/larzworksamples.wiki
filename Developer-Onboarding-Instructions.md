@@ -1,138 +1,17 @@
-<h1 id="welcome" class="page-header">Welcome</h1>
-
-This site is maintained by the Documentation team and serves as a reference for the entire engineering staff. This site will be updated as details change.
-
-<h2 id="onboarding-new-staff" data-subheading-of="getting-started">
-  Onboarding New Staff
-</h2>
-
-### General Processes
-
-1. Apply for ae new employee badge at least two weeks before the employee start date. You must have a valid VZID in order to apply, and you'll need a portrait photo of the employees face. Once gathered, your executive admin can make the badge application for you. Keep a look out for an approval pending email for the badge, as it will not be processed until that has been completed.
-
-1. Order employee laptop ahead of time and ensure that IT have it the day before the new hire starts. Often HR will not run orientation until 11am, so having the laptop means you can get the employee setup before orientation even begins (making use of the below section about the relevant systems)
-
-### System Access
-
-There are a variety of systems the new hire will require access too, but nearly everything (excluding USP) **can** be done before the start date.
-
-#### AAORS for remote access
-
-AAORs is the IT system that governs if your employee has remote access or not. Visit [the AAOR site](https://isapps.null.net/cvce/Webpages/) from *safari on mac or windows explorer*, then look for AORS menu on the left hand side. Click it and then open the menu item called "Individual Access Request". Enter the new employee VZID and hit continue, following the steps as you go. Once submitted, you will receive (as their manager) an email asking you to approve the request. Go back to the main AORS site and look for Access Request Status, and the receipt number you got on the email. You should then be presented with the option to approve the request or not, and when prompted with a very large table of things to grant access for, you're looking for "Universal ID - Remote Access". Check the box, and complete the form.
-
-### USP for OTP token and SPIN
-
-Visit [usp.xxxx.com](http://usp.xxxx.com/) and have the employee setup their security profile, and SPIN (the 8-digit random number they will use as a part of their auth token). It is important - although quite tedious - that the user sets up their security questions at this time. In order to setup a new OTP device token, go to the right hand link list and choose "Universal Identity Services". Choose the second tab at the bottom called "Device Information", and then hit the "Add New Device" button to setup a new computer or mobile phone. It is recommended that the employee setup their laptop and a company issued phone (if applicable) so that they have some redundancy in OTP provider.
-
-### DevNet access
-
-<div class="alert alert-warning" role="alert">
-  <strong>Note</strong> You must have completed the USP setup and AORS for DevNet setup to actually work for the employee.
-</div>
-
-Visit [jira.xxxx.com](https://jira.xxxxx.com) and file a new NPDAAA access request for DevNet. Fill out all the fields. If doing this before the employee has staretd, they must have a domain account, email and ID already setup and you'll need to do it one or two days before the start date - much more and the admins will deny you. Be sure to file a `DevNet Access` request and have accurate information the first time.
-
-### Slack
-
-File a DOPS ticket on JIRA.
-
-### Github
-
-File a DOPS ticket through JIRA. 
-
-### {jira,confluence}.company.net
-
-Subit a new Atlassian Tools Request under NPDAAA. Specify that you want JIRA and Confluence access and be sure to fill in all the fields. If the employee has not yet started work, be sure to highlight that in the notes and include email address and vzid.
-
-### JIRA
-
-Use your domain login.
-
-<h1 id="meet-the-architects" class="page-header">Meet the Architects</h1>
-
-The architecture team is organized according to several priority areas.
-
-<h3 id="infrastructure-architects" data-subheading-of="meet-the-architects">
-  Service and Infrastructure
-</h3>
-
-For cloud architecture, development processes, and automation regarding the platform, services, your primary points of contact are:
-
-+ [Architect1] (mailto:null@nullvoidnull.net)
-+ [Architect2](mailto:null@nullvoidnull.net)
-
-<h3 id="security-architects" data-subheading-of="meet-the-architects">
-  Security
-</h3>
-
-Security is of course a very cross-cutting concern, covering every level of the stack. If you are not sure what SSL certificates you need, how our hardware-level security works, or you have questions about DRM, contact security arch.
-
-+ [Security](mailto:null@nullvoidnull.net)
-
-<h3 id="data-science-architects" data-subheading-of="meet-the-architects">
-  Data Science
-</h3>
-
-<h3 id="everything-else-architects" data-subheading-of="meet-the-architects">
-  Everything Else
-</h3>
-
-<h1 id="getting-started" class="page-header">
-  Getting Started
-</h1>
-
-The instructions below outlines how to get set up with a development tools.
-
-<h2 id="jira" data-subheading-of="getting-started">
-  JIRA
-</h2>
-
-For project management, the team uses JIRA, which [can be found here]. You can login to JIRA using your domain username and password (the one for your primary computer).
-
-<h2 id="confluence" data-subheading-of="getting-started">
-  Confluence
-</h2>
-
-Many of the teams use Github pages for their documentation efforts, when the target audience is other members of engineering. However, many of the teams also make use of Confluence, which [can be found here].
-
-<h2 id="slack" data-subheading-of="getting-started">
-  Slack
-</h2>
-
-The VZ labs team uses [Slack](https://slack.com) to communicate. Slack is available on all DevNet connected devices (including VPN), or OnRDNet. To obtain access to slack, you need to request access to the Slack admin.
-
-<h2 id="vpn-setup" data-subheading-of="getting-started">
-  VPN setup
-</h2>
-
-All engineering staff should setup the DevNet VPN. You need to configure your Junos client accordingly. Follow these steps:
-
-1. Open Junos Pulse
-2. Go to File -> Connections -> Add
-3. New VPN box will open
-4. Select UAC or SSL-VPN for Type
-5. Enter DevNet for Name
-6. Ever https://vpn.null.com/mac in the Server URL field
-7. Select Add
-8. Select Connect for this new connection
-9. Use same credentials as the standard VPN when connecting
-
-The DevNet VPN does not have any outbound proxies or client configuration. It is essentially a split VPN tunnel that allows VZ traffic through the VPN and internet traffic out of your network connection. Note, not all routes work when connecting to some of the internal systems.
-
-<h2 id="build-setup" data-subheading-of="getting-started">
+<h1 id="build-setup" data-subheading-of="getting-started">
   Build setup
 </h2>
 
-The vast majority of builds make use of [Simple Build Tool](http://www.scala-sbt.org/) (SBT) in order to compile, package and release. SBT is comprised of a small launcher application that lives on your local machine which in turn downloads the relevant build system needed to operate on the project at hand. To get SBT setup, the only thing you need to do is download and install the following shell script:
+The vast majority of builds make use of [Simple Build Tool](http://www.scala-sbt.org/) (SBT) in order to compile, package and release. SBT is comprised of a small launcher application that lives on your local machine which in turn downloads the relevant build system needed to operate on the project at hand. To get SBT set up,  you need to download and install the following shell script:
 
 ```
 mkdir -p ~/bin && \
 curl -o ~/bin/sbt https://raw.githubusercontent.com/xxxx/sbt-extras/master/sbt
 ```
 
-Once you have SBT setup, the first time you use a project it will attempt to download all the dependencies needed to make a successful build. Internally SBT uses Apache Ivy which reaches out to repositories on the internet to retrieve dependencies. Internally, we have a Nexus mirror for dependencies in order to keep build resolution times to a minimum.  This mirror also contains our non-public IP (e.g. we should never publish artifacts to publicly hosted services - unless they are approved for public code release.).
+Once you have SBT set up, the first time you use a project it will attempt to download all the dependencies needed to make a successful build. Internally, SBT uses Apache Ivy which reaches out to repositories on the Internet to retrieve dependencies. Internally, we have a Nexus mirror for dependencies in order to keep build resolution times to a minimum.
 
-While the Nexus repositories will work for all of our projects (resolvers are supplied as a part of our plugin), you will see latency in local resolution times by using the following configuration, and placing it in a `~/.sbt/repositories` file:
+While the Nexus repositories will work for all projects (resolvers are supplied as a part of our plugin), you will see latency in local resolution times by using the following configuration, and placing it in a `~/.sbt/repositories` file:
 
 ```
 [repositories]
