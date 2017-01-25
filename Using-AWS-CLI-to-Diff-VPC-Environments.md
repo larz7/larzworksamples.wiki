@@ -2,8 +2,6 @@
 
 AWS is a large, cavernous infrastructure through which we occupy a small part.  This small part of the greater whole is still very large and unwieldy for us to manage as our technical needs continue to scale.
 
-
-
 This document describes how to generate a Snapshot (backup) of an AWS instance using the AWS CLI.  This process is necessary to run after each deployment.
 
 ## Snapshots vs AMI
@@ -19,15 +17,13 @@ AMIs (Amazon Machine Images) are not utilized for S3, only EC2. An AMI is an ins
 If you do not have AWS CLI installed, check [here](http://docs.aws.amazon.com/cli/latest/userguide/installing.html) for instructions.
 
 After installing AWS CLI, configure it using the AWS configure command
-
+```
 aws configure
 AWS Access Key ID [None]: AKIAIOSFODNN7EXAMPLE
 AWS Secret Access Key [None]: wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
 Default region name [None]: us-west-2
 Default output format [None]: ENTER
-
-
-
+```
 
 # State Commands
 State commands are used for script automation processes.
