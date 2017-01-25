@@ -1,6 +1,6 @@
 # AWS CLI
 
-This document describes how to use AWS CLI to understand our AWS EC2 environment.  The complexities of managing multiple VPCs demands that our DevOps team has full visibility into changes that occur. The oprimary method we will use is running automated diffs.
+This document describes how to use AWS CLI to understand our AWS EC2 environment.  The complexities of managing multiple VPCs demands that our DevOps team has full visibility into changes that occur. The primary method we will use is running automated diffs.
 
 # The Infrastructure
 
