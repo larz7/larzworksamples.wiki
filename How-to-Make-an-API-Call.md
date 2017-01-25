@@ -29,7 +29,7 @@ There are currently 4 modules:
    * `root` top-level module used for aggregation, module folder is "."
    * `http` containing Play app (targeting the hummingbird device), module folder is "http"
    * `core` containing the libraries supporting the web service, module folder is "core"
-   * `testsuite` containing Gatling based integration/perf tests, module folder is "testsuite"
+   * `testsuite` containing [Gatling](http://gatling.io/#/) based integration/perf tests, module folder is "testsuite"
 
 
 Generic operations such as compile or test can be run in the same way from the top level folder (i.e. `sbt compile`).
