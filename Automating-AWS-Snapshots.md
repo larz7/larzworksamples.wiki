@@ -1,12 +1,5 @@
 #Overview
-....
-
-## Follow the steps below for creating and running shell script:
-
-Create a script by the name of snapshot.sh using command below.
-Set it as a cron in crontab.
-Edit Cron File
-crontab -e
+TBD
 
 ## Creating a Shell Script
 Use the script below to copy code to snapshot.sh and set it as cron for automatic timely backup.
