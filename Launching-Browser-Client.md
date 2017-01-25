@@ -4,7 +4,6 @@ The following instructions apply to the server back end service for a SaaS tools
 
 The back end service includes:
 
-* Authentication leveraging accounts
 * A proxy system that proxies:
   * Simple proxy for forwarding requests to get around cross-domain restrictions
   * HMAC proxy for forwarding requests to integrations services
