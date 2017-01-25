@@ -20,7 +20,6 @@
 `qa-e-aws.xxx.xxx.xx`
 
   * Services: Either `@validated` or `@approved`
-  * *NOTE*: `qa-e`is volatile.
 
 Use of multi-module project
 ===========================
@@ -52,7 +51,7 @@ Use the [postman collection](docs/postman.json) to test APIs. You will need:
   5. Define `TestServiceAuthUrl` as TestService's two-way SSL url (ends with port 9443)
   6. Define `deviceId` and enter the deviceId matching your certificate
   7. Use the Authorize API in the Auth folder to authenticate. Make sure to select your device certificate when Chrome prompts.
-  	 Note 1: In the newer Postman app (3.2.16 or maybe later), the cert may not be prompted. Use the browser to browse the `TestServiceoUrl` (port 9443) and select the device cert. Also turn ON the Postman proxy interceptor.
+  	 Note 1: In the newer Postman app (3.2.16 or maybe later), the cert may not be prompted. Use the browser to navigate to `TestServiceoUrl` (port 9443) and select the device cert. Also turn ON the Postman proxy interceptor.
   	 Note 2: If you are testing locally, use the `Local` header Preset. For `Local` header preset, add key-values `im-cname` as `{{deviceId}}` and `X-SSL-ISSUER` as `test`. 
   8. Use the Bootup API in the Auth folder to complete the startup process.
   9. Make API calls. 
