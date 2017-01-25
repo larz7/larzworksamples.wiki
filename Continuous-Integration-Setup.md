@@ -96,7 +96,7 @@ docker run --rm \
   docker.xxxx.xxxxx.com/units/nelson:latest
 ```
 
-Where the `nelson.env` file looks like this (but with valid values:
+The `nelson.env` file looks like this (but with valid values):
 
 ```
 NELSON_SECURITY_BLOB=xxxxxxxxxxxx
