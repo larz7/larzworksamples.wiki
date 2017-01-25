@@ -74,7 +74,7 @@ webapp.service {
   auth {
     disabled:"true"
     disableSecureCookies:"true"   # Set to true if you want to access webapp-client via browser using http 
-                                  rather than https during development
+                                  # rather than https during development
                                   
     auto_enabled_emails:["yourfirst.yourlast@xxxx.com"]
   }
