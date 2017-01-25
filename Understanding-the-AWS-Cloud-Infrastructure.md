@@ -27,43 +27,44 @@ AWS Secret Access Key [None]: wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
 Default region name [None]: us-west-2
 Default output format [None]: ENTER
 
-Creating Shell Script
-Use the script below to copy code to snapshot.sh and set it as cron for automatic timely backup. You can find an explanation of script in comments.
+## Creating a Shell Script
+Use the script below to copy code to snapshot.sh and set it as cron for automatic timely backup.
 
-#!/bin/bash
+!/bin/bash
 
-# Volume list file will have volume-id:Volume-name format
+Volume list file will have volume-id:Volume-name format
 
 VOLUMES_LIST = /var/log/volumes-list
 SNAPSHOT_INFO = /var/log/snapshot_info
 DATE = `date +%Y-%m-%d`
 REGION = "eu-west-1"
 
-# Snapshots Retention Period for each volume snapshot
+Snapshots Retention Period for each volume snapshot
 RETENTION=6
 
 SNAP_CREATION = /var/log/snap_creation
 SNAP_DELETION = /var/log/snap_deletion
 
-EMAIL_LIST = abc@domain.com
+EMAIL_LIST = null@xxxxx.com
 
 echo "List of Snapshots Creation Status" > $SNAP_CREATION
 echo "List of Snapshots Deletion Status" > $SNAP_DELETION
 
-# Check whether the volumes list file is available or not?
+Check whether the volumes list file is available or not
 
 if [ -f $VOLUMES_LIST ]; then
 
-# Creating Snapshot for each volume using for loop
+## Creating Snapshot for each volume using for loop
 
 for VOL_INFO in `cat $VOLUMES_LIST`
 do
-# Getting the Volume ID and Volume Name into the Separate Variables.
+
+## Getting the Volume ID and Volume Name into the Separate Variables.
 
 VOL_ID = `echo $VOL_INFO | awk -F":" '{print $1}'`
 VOL_NAME = `echo $VOL_INFO | awk -F":" '{print $2}'`
 
-# Creating the Snapshot of the Volumes with Proper Description.
+## Creating the Snapshot of the Volumes with Proper Description.
 
 DESCRIPTION = "${VOL_NAME}_${DATE}"
 
@@ -77,21 +78,21 @@ fi
 echo >> $SNAP_CREATION
 echo >> $SNAP_CREATION
 
-# Deleting the Snapshots which are 10 days old.
+## Deleting Snapshots that are 10 days old.
 
 for VOL_INFO in `cat $VOLUMES_LIST`
 do
 
-# Getting the Volume ID and Volume Name into the Separate Variables.
+## Getting the Volume ID and Volume Name into the Separate Variables.
 
 VOL_ID = `echo $VOL_INFO | awk -F":" '{print $1}'`
 VOL_NAME = `echo $VOL_INFO | awk -F":" '{print $2}'`
 
-# Getting the Snapshot details of each volume.
+## Getting the Snapshot details of each volume.
 
 /usr/local/bin/aws ec2 describe-snapshots --query Snapshots[*].[SnapshotId,VolumeId,Description,StartTime] --output text --filters "Name=status,Values=completed" "Name=volume-id,Values=$VOL_ID" | grep -v "CreateImage" > $SNAPSHOT_INFO
 
-# Snapshots Retention Period Checking and if it crosses delete them.
+## Snapshots Retention Period Checking
 
 while read SNAP_INFO
 do
@@ -100,12 +101,12 @@ echo $SNAP_ID
 SNAP_DATE=`echo $SNAP_INFO | awk '{print $4}' | awk -F"T" '{print $1}'`
 echo $SNAP_DATE
 
-# Getting the no.of days difference between a snapshot and present day.
+## Getting the no.of days difference between a snapshot and present day.
 
 RETENTION_DIFF = `echo $(($(($(date -d "$DATE" "+%s") - $(date -d "$SNAP_DATE" "+%s"))) / 86400))`
 echo $RETENTION_DIFF
 
-# Deleting the Snapshots which are older than the Retention Period
+## Deleting the Snapshots which are older than the Retention Period
 
 if [ $RETENTION -lt $RETENTION_DIFF ];
 then
@@ -117,23 +118,18 @@ done
 
 echo >> $SNAP_DELETION
 
-# Merging the Snap Creation and Deletion Data
+## Merging the Snap Creation and Deletion Data
 
 cat $SNAP_CREATION $SNAP_DELETION > /var/log/mail_report
 
-# Sending the mail Update
+## Sending the mail Update
 
 cat /var/log/mail_report | mail -s "Volume Snapshots Status" $EMAIL_LIST
 
-Follow the steps below for creating and running shell script:
 
-Create a script by the name of snapshot.sh using command below.
-Set it as a cron in crontab.
-# Edit Cron File
-crontab -e
+# State Commands
+State commands are used for script automation processes.
 
-# Commands
-## State Commands
 The top level commands and should be used by automation scripts.
 - `init-state` takes a snapshot of the current state and places is within `STATE_REPO_DIR`.
 - `diff-state` takes a new snapshot of the current state and places it within `/tmp` then compares the state to the saved state under `STATE_REPO_DIR`.
@@ -147,10 +143,8 @@ aws-state capture vpc-ffffffff --create # --create is passed the first time only
 aws-state diff vpc-ffffffff
 ```
 
-## awsctl Commands
-If you plan to use awsctl directly run `awsctl setup` beforehand to cache the entire state of the AWS environment to the `$AWSCTL_HOME/awsctl` directory.
+## Using awsctl to Diff the AWS Environment
 
-## Instructions
 Perform the following to take a snapshot and diff the entire environment.
 
 Clone the awsctl project
