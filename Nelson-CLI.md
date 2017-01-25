@@ -1,4 +1,4 @@
-<h1>Nelson-cli</h1>
+<h1>Nelson CLI Administration</h1>
 
 ## Getting Started
 
