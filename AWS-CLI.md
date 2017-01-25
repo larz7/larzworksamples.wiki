@@ -1,12 +1,15 @@
-# AWS State CLI
+# AWS CLI
 
-## Setup
-Before running the commands perform the following.
+## Prerequisites for Setup
 
-- Setup AWS CLIi as described in the AWS documentation
+- Setup AWS CLI as described in the AWS documentation
 - Install jq
 - Install colordiff
 - Set the `STATE_REPO_DIR` environment variable to the location of the state-repo.
+
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=YOUTUBE_VIDEO_ID_HERE
+" target="_blank"><img src="http://img.youtube.com/vi/YOUTUBE_VIDEO_ID_HERE/0.jpg" 
+alt="IMAGE ALT TEXT HERE" width="240" height="180" border="10" /></a>
 
 ## Quick start
 Perform the following to take a snapshot and diff the entire environment.
