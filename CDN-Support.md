@@ -14,9 +14,9 @@ Three types of CDN settings are supported to indicate what CDN tag should be use
 - default
    - the default CDN tag
 
-The settings is specified in Inventory under the CDN kind.  You can look at current settings with a GET call to:
+The settings is specified in Inventory under the CDN type.  You can look at current settings with a GET call to:
 
-https://xxxxx-1-0.inventory.svc.oncue.com:8443/v2/artifact/cdn  (Example is for dev env)
+https://xxxxx-1-0.inventory.svc.xxxx.com:8443/v2/artifact/cdn  (Example is for dev env)
 
 ### CDN cache
 
@@ -33,14 +33,14 @@ Map key can be either "default", "someCarrierID_carrier" or "someDeviceID_device
 
 ### Deciding which CDN tag to use
 
-For mobile apps, during bootup call.  The service will search for the cdnTag to use in the following order.
+For mobile apps, during bootup call. The service will search for the cdnTag to use in the following order.
 The mobile deviceid (guci) and the carrier is used in the CDN search.
 
 Custom(deviceid) -> Carrier -> Default -> Maestro default CDN
 
 If there is a hit in any stage of the search, the cdnTag found will be used and search will not be continued.
 
-Maestro default CDN is the value defined in service config: xxxxx.ws.sdk.device.mobileCDN.default.  If the
+The default CDN is the value defined in service config: xxxxx.ws.sdk.device.mobileCDN.default.  If the
 value is not found, the fall back is to prod_xxxx cdn tag.
 
 ### How to lookup CDN settings in InventoryService
