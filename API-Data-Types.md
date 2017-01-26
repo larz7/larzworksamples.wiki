@@ -1,10 +1,10 @@
-### Version history
-* 1.0: Support for V1 metadata.
+#Overview
+TBD
 
-### Authentication
+## Authentication
 Communication with the web service is encrypted using server SSL. Requests are authenticated via the web service. You will need distinct service credentials for each supported environment.
 
-Be sure to specify the following:
+Be sure to specify the following.
 * Client service
 * Client business (Host, go90, or IPTV)
 * Target environment
@@ -35,17 +35,17 @@ Example 2:
 * Register host (business ID = 0) client.
 * Call create channel API with host client token and business IDs set to go90 (1) and IPTV (2).
 * Request business IDs will be respected and set on the channel.
-* Host clients may read and update the channel, go90 and IPTV clients will be able to read the channel. Attempts by non-host clients to update the channel will result in a `403 FORBIDDEN` response.
+* Host clients may read and update the channel. Attempts by non-host clients to update the channel will result in a `403 FORBIDDEN` response.
 
 
 ### Date and time-related data
-All dates, times, and durations must be expressed using [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) formatting. Specifically:
+All dates, times, and duration must be expressed using [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) formatting. Specifically:
 
 * Durations/periods - PnYnMnDTnHnMnS
 * Dates - YYYY-MM-DD
 * Date/times - YYYY-MM-DDThh:mm:ss.SSSZ
 
-In the Koseki service, periods are distinct from durations (following the [Joda-Time](http://www.joda.org/joda-time/) convention). A duration is an exact measurement of an interval that is not dependent upon a specific chronology. A period is exact only within the context of a specific chronology, such as the Gregorian calendar or ISO 8601. Periods can be used to express inexact intervals such as P1M (1 month); attempting to represent P1M as a duration will cause an error.
+In the service, periods are distinct from duration (following the [Joda-Time](http://www.joda.org/joda-time/) convention). A duration is an exact measurement of an interval that is not dependent upon a specific chronology. A period is exact only within the context of a specific chronology, such as the Gregorian calendar or ISO 8601. Periods can be used to express inexact intervals such as P1M (1 month); attempting to represent P1M as a duration will cause an error.
 
 ## Data Types
 ### <a name="Market"></a>Market
