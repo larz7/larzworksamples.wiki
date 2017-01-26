@@ -1,6 +1,5 @@
-The following instructions apply to the server back end service for a SaaS toolset and browser client app.  Installing the toolkit and client app will enable you to manage the many workflows that power the product.
-
 ## Overview
+The following instructions apply to the server back end service for a SaaS toolset and browser client app.  Installing the toolkit and client app will enable you to manage the many workflows that power the product.
 
 The back end service includes:
 
