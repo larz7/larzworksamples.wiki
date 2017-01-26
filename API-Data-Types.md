@@ -6,7 +6,7 @@ Communication with the web service is encrypted using server SSL. Requests are a
 
 Be sure to specify the following.
 * Client service
-* Client business (Host, go90, or IPTV)
+* Client business
 * Target environment
 * Your team
 * Your manager
