@@ -14,8 +14,8 @@ If you do not have AWS CLI installed, check [here](http://docs.aws.amazon.com/cl
 After installing AWS CLI, configure it using the AWS configure command.
 ```
 aws configure
-AWS Access Key ID [None]: AKIAIOSFODNN7**EXAMPLE**
-AWS Secret Access Key [None]: wJalrXUtnFEMI/K7MDENG/bPxRfiCY**EXAMPLEKEY**
+AWS Access Key ID [None]: AKIAxxxxxxNN7 **EXAMPLE**
+AWS Secret Access Key [None]: wJalxxxxxFEMI/K7MDENG/xxxxxx **EXAMPLEKEY**
 Default region name [None]: us-west-2
 Default output format [None]: ENTER
 ```
