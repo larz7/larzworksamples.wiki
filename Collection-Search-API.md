@@ -1,6 +1,4 @@
-Collection Search API
-=================
-
+##Overview
 Collection Search supports full text search by collection name.
 
 Usage
