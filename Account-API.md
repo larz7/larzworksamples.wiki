@@ -1,5 +1,8 @@
-1. [Get all devices for a given account](#getDevices)
-2. [Get all device names](#getDeviceNames)
+#Overview
+TBD
+
+[insert diagram here]
+
 
 ---
 <a name="getDevices"></a>
