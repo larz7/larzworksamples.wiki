@@ -6,7 +6,7 @@ TBD
 
 ---
 <a name="getDevices"></a>
-### Get all devices for a given account
+#Get all devices for a given account
 
 **Synopsis**: Returns all the devices for a given account. The response consists of a list of device ID and device UUID.
 
@@ -28,7 +28,7 @@ TBD
 
     GET /accounts/devices
 
-##### Get account device response
+## Get account device response
 
 **Example JSON Output**
 
@@ -69,7 +69,7 @@ TBD
     
 ---
 <a name="getDeviceNames"></a>
-### Get all device names
+##Get all device names
 
 **Synopsis**: Returns all taken and available device names for an account
 
