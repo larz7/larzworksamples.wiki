@@ -1,6 +1,6 @@
 # Overview
 
-This document describes how to use AWS CLI for a big picture understanding of our AWS EC2 environment.  The complexities of managing multiple VPCs demands that our DevOps team has full visibility into ongoing changes that occur. The primary method we will use is running automated diff snapshots.  At this time, some processes are automated and other processes are run manually.
+This document describes how to use AWS CLI for a big picture understanding of the DevOps AWS EC2 environment. The complexities of managing multiple VPCs demand that our DevOps team has full visibility into ongoing changes that occur. The primary method we will use is running diff snapshots.  At this time, some snapshot processes are automated and other diff processes are run manually.
 
 # Prerequisites
 
@@ -21,9 +21,10 @@ Default output format [None]: ENTER
 ```
 
 # State Commands
-State commands are used to automate processes that define the state of our EC2 instance.
+State commands are used to automate processes that define the state of an EC2 instance.
 
-The top level commands should be used by automation scripts.
+The following top level commands should be used by automation scripts that are created.
+
 - `init-state` takes a snapshot of the current state and places is within `STATE_REPO_DIR`.
 - `diff-state` takes a new snapshot of the current state and places it within `/tmp` then compares the state to the saved state under `STATE_REPO_DIR`.
 - `commit-state` commits the diffs to git under `STATE_REPO_DIR`.
@@ -72,11 +73,11 @@ diff-commit-all
 
 # Use Cases for awsctl
 
-We use AWS EC2 to host considerable network traffic, resulting in several VPCs to manage.
+We use AWS EC2 to host considerable network traffic.  Within EC2 are several VPCs to manage.
 
 A VPC (Virtual Private Cloud) is a virtual network with its own IP address range, subnets, route tables, network gateways, and security settings.  This section details how to extract details for all VPCs in our AWS EC2 environment.
 
-## Listing all VPCs
+## List all VPCs
 
 ```
 $ awsctl list vpcs
@@ -136,7 +137,7 @@ $ awsctl describe vpcs --vpcId vpc-xxxxxxxx
   "IsDefault": false
 }
 ```
-## Listing subnets by VPC-ID
+## List subnets by VPC-ID
 
 ```
 $ awsctl list subnets --vpcId vpc-6b93160f
@@ -203,7 +204,7 @@ awsctl describe subnets --subnetId subnet-xxxxxx
 ]
 ```
 
-## Listing route tables by VPC-ID
+## List Route Tables by VPC-ID
 
 ```
 $ awsctl list routetables --vpcId vpc-xxxxxxxx
@@ -214,7 +215,7 @@ vpc-xxxxxxxx	rtb-xxxxxxxx
 vpc-xxxxxxxx	rtb-xxxxxxxx
 ```
 
-## Describing route table by route table ID
+## Describe Route Table by Route Table ID
 
 ```
 $ awsctl describe routetables --routeTableId rtb-6b1c6b0f
