@@ -1,4 +1,4 @@
-#Overview
+##Overview
 TBD
 
 [insert diagram here]
@@ -6,7 +6,7 @@ TBD
 
 ---
 <a name="getDevices"></a>
-#Get all devices for a given account
+##Get all devices for a given account
 
 **Synopsis**: Returns all the devices for a given account. The response consists of a list of device ID and device UUID.
 
