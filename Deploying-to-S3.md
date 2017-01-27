@@ -12,7 +12,7 @@ The `ads-dataset-browser` requires:
 
 The following configurations should be supplied:
 
-* `xxxxx.ads.env`: Environment for bucket selection. Defaults to `dev`, other choices: `ixdev`, `ixxqa`, `ixxxprod`
+* `xxxxx.ads.env`: Environment for bucket selection. Defaults to `dev`, other choices: `null`, `xxxxa`, `xxxxxd`
 * `xxxxx.ads.dataset.scheduler.modelEvaluation.enable`: Toggle for enabling report workflows.  Reporting workflow periodically triggers an EMR job that evaluates the efficacy of our models.  This should be set to `true`
 * `xxxxxx.ads.detect.modelEvaluation.jar`: The s3 location of the model evaluation jar (`s3://{imdev,imqa,improd}-dsc-datasetstore/model-evaluator/ads-model-evaluator-assembly-(version).jar`).  This jar must be deployed as part of a seperate deployment (refer to the [ads-model-evaluator repo](http://github-media.sc.xxxxxx.com/xxxxxx/ads-model-evaluator) for deployment information).
 
@@ -20,12 +20,12 @@ In addition to this configuration, the jar specified in config `xxxxxxx.ads.data
 
 ## Deploying ads-model-evaluator-assembly jar to S3
 
-The `ads-model-evaluator-assembly-(version).jar` needs to be uploaded to s3 into the `s3://{imdev,imqa,improd}-dsc-dataset-store/model-evaluator` directory (actual directory depends on the environment this is getting deployed to).
+The `ads-model-evaluator-assembly-(version).jar` needs to be uploaded to s3 into the `s3://{xxxx,null,null}-dsc-dataset-store/model-evaluator` directory (actual directory depends on the environment this is getting deployed to).
 
 The assembly jar can be found in the nexus repo:
 
 ```
-Group: intelmedia.ws.ads-model-evaluator
+Group: xxxxx.ws.ads-model-evaluator
 Artifact: ads-model-evaluator_2.10
 ```
 
@@ -46,7 +46,7 @@ In order to run Logo Detection Trainer locally, please follow these steps:
 
 ### Step 2: Start the sbt interactive console with appropriate args
 
-`$ sbt -Dlogback.configurationFile=~/workspace/ads-dataset-api/conf/logger.xml -xxxxxx.ads.env=imdev console`
+`$ sbt -Dlogback.configurationFile=~/workspace/ads-dataset-api/conf/logger.xml -xxxxxx.ads.env=ixxx console`
 
 ### Step 3: Go into paste mode
 
