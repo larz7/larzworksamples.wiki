@@ -1,6 +1,5 @@
-# Dataset Browser API
-
-A centralized service for viewing, creating, and manipulating instance data.
+## Overview
+The Dataset Browser API is a centralized service for viewing, creating, and manipulating instance data.
 
 This service provides:
 
@@ -11,7 +10,7 @@ This service provides:
 * The ability to view features
 * And much more...
 
-# Table of Contents
+## Usage
 
  - [API](#api)
    - [Model APIs](#post-ad-hoc-model-to-instance)
