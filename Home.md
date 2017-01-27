@@ -2,4 +2,4 @@ This site is intended to provide ane end to end workflow for building, packaging
 
 For now, the docs serve as a supplement to my [main tech docs portfolio](http://larzworksamples.x10host.com).
 
-**In the interest of security and intellectual property, all of the documentation is either superseded, deprecated or fictional.**
+**In the interest of security and intellectual property, all of the documentation is either superseded, deprecated, or fictional.**
