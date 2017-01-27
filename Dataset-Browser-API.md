@@ -8,10 +8,14 @@ This service provides:
 * The ability to view samples
 * The ability to post ad-hoc features
 * The ability to view features
-* And much more...
 
-## Usage
+## Terminology
 
+* *model* - the results of the evaluation of a model against a given asset.
+  * *production model* - a model evaluation was computed through the regular production process.
+  * *ad-hoc model* - a model whose evaluation was computed through any other means than the regular production process.
+
+## Contents
  - [API](#api)
    - [Model APIs](#post-ad-hoc-model-to-instance)
    - [Sample APIs](#list-valid-samples-for-a-range-of-days)
@@ -26,17 +30,7 @@ This service provides:
 * All requests unless otherwise specified, all requests containing json must set the `Content-Type` HTTP header to `application/json` or `text/json`
 * Unless otherwise specified, all timestamps will be in pts90
 
-## Teminology/Concepts
-
-The dataset browser API attempts to abstract much of the details of dataset updates/consumption as possible from the end-user.  However, it behooves the user to have at least some idea as to what he/she is doing.  To avoid confusion, the following section will explicitly state the terminology and other concepts that the dataset browser API uses.
-
-* *model* - the results of the evaluation of a model against a given asset.
-  * *production model* - a model evaluation was computed through the regular production process.
-  * *ad-hoc model* - a model whose evaluation was computed through any other means than the regular production process.
-
-# API
-
-In order to make a request, you should first obtain a certificate, then:
+## Usage
 
 `curl -v --cert=~/.controller.pem:password https://improd-ads-dataset-api-3-0-32.svc.m.infra-host.com:9443/`
 
