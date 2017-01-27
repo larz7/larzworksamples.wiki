@@ -39,7 +39,7 @@ Map key can be either "default", "someCarrierID_carrier" or "someDeviceID_device
 For mobile apps, during bootup call. The service will search for the cdnTag to use in the following order.
 The mobile deviceid (guci) and the carrier is used in the CDN search.
 
-Custom(deviceid) -> Carrier -> Default -> Maestro default CDN
+Custom(deviceid) -> Carrier -> Default -> default CDN
 
 If there is a hit in any stage of the search, the cdnTag found will be used and search will not be continued.
 
@@ -60,8 +60,8 @@ OR
 
 ### How to update CDN settings in InventoryService
 
-To update the CDN settings in InventoryService, you can either create the cdn artifact (if not exist already), or
-just update existing cdn settings.
+To update the CDN settings in InventoryService, you can either create the CDN artifact (if it does not exist already), or
+just update existing CDN settings.
 
 Both update and create will wipe the existing CDN setting for the id (default/carrier/custom) and replace with the new one.
 
