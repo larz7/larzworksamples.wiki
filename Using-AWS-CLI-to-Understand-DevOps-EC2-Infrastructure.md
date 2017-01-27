@@ -1,14 +1,14 @@
-# Overview
+## Overview
 
 This document describes how to use AWS CLI for a big picture understanding of the DevOps AWS EC2 environment. The complexities of managing multiple VPCs demand that our DevOps team have full visibility into ongoing changes that occur. The primary method we will use is running diff snapshots.  At this time, some snapshot processes are automated and other diff processes are run manually.
 
-# Prerequisites
+## Prerequisites
 
 - [Install jq](https://stedolan.github.io/jq/)
 - Install [colordiff](https://github.com/daveewart/colordiff)
 - Set the `STATE_REPO_DIR` environment variable to the location of the state-repo.
 
-## Set Up and Configure AWS CLI
+### Set Up and Configure AWS CLI
 If you do not have AWS CLI installed, check [here](http://docs.aws.amazon.com/cli/latest/userguide/installing.html) for instructions.
 
 After installing AWS CLI, configure it using the AWS configure command.
@@ -20,7 +20,7 @@ Default region name [None]: us-west-2
 Default output format [None]: ENTER
 ```
 
-# State Commands
+## State Commands
 State commands are used to automate processes that define the state of an EC2 instance.
 
 The following top level commands should be used by automation scripts that are created.
@@ -29,14 +29,14 @@ The following top level commands should be used by automation scripts that are c
 - `diff-state` takes a new snapshot of the current state and places it within `/tmp` then compares the state to the saved state under `STATE_REPO_DIR`.
 - `commit-state` commits the diffs to git under `STATE_REPO_DIR`.
 
-## aws-state Commands
+### aws-state Commands
 ```
 aws-state setup
 aws-state capture vpc-ffffffff --create # --create is passed the first time only
 aws-state diff vpc-ffffffff
 ```
 
-## Diffing the AWS EC2 Environment
+### Diffing the AWS EC2 Environment
 
 Perform the following to take a snapshot and diff the entire environment.
 
@@ -71,13 +71,13 @@ diff-commit-all
 ```
 
 
-# Use Cases for awsctl
+## Use Cases for awsctl
 
 We use AWS EC2 to host considerable network traffic.  Within EC2 are several VPCs to manage.
 
 A VPC (Virtual Private Cloud) is a virtual network with its own IP address range, subnets, route tables, network gateways, and security settings.  This section details how to extract details for all VPCs in our AWS EC2 environment.
 
-## List all VPCs
+### List all VPCs
 
 ```
 $ awsctl list vpcs
@@ -106,7 +106,7 @@ vpc-ffffffff	available	10.xxx.0.0/24
 vpc-ffffffff	available	10.xxx.0.0/16
 ```
 
-## Describe VPC by VPC-ID
+### Describe VPC by VPC-ID
 
 ```
 $ awsctl describe vpcs --vpcId vpc-xxxxxxxx
@@ -137,7 +137,7 @@ $ awsctl describe vpcs --vpcId vpc-xxxxxxxx
   "IsDefault": false
 }
 ```
-## List subnets by VPC-ID
+### List subnets by VPC-ID
 
 ```
 $ awsctl list subnets --vpcId vpc-6b93160f
@@ -168,7 +168,7 @@ subnet-ffffffff	vpc-ffffffff	available	10.xxxx.00.0/24	us-east-1a
 subnet-ffffffff	vpc-ffffffff	available	10.xxxx.00.0/24	us-east-1b
 ```
 
-## Describe subnets by subnet ID
+### Describe subnets by subnet ID
 
 ```
 awsctl describe subnets --subnetId subnet-xxxxxx
@@ -204,7 +204,7 @@ awsctl describe subnets --subnetId subnet-xxxxxx
 ]
 ```
 
-## List Route Tables by VPC-ID
+### List Route Tables by VPC-ID
 
 ```
 $ awsctl list routetables --vpcId vpc-xxxxxxxx
