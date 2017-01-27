@@ -1,6 +1,4 @@
-Search Asset API
-=================
-
+##Overview
 Search asset allows to search for assets (airings/vods) data using full text fuzzy search. The /search/asset endpoint supports querying by episode/movie title and filtering by various fields such as title Id, release year, etc.
 
 The results are filtered by rights - linear and VOD packages.
@@ -8,7 +6,7 @@ The results are filtered by rights - linear and VOD packages.
 Usage
 -----
 
-### Rest API calls
+## Rest API calls
 
 
 ````
