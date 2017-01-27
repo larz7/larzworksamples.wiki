@@ -1,3 +1,6 @@
+##Overview
+TBD
+
 ## Mobile CDN
 
 The CDN tag used by mobile app is determined by the CDN settings set in InventoryService.  The setting is
@@ -21,7 +24,7 @@ https://xxxxx-1-0.inventory.svc.xxxx.com:8443/v2/artifact/cdn  (Example is for d
 ### CDN cache
 
 The service maintains a cache of CDN settings stored in InventoryService, and refreshes the cache every hour by default.
-You can use service config :xxxxxxx.ws.sdk.device.mobileCDN.cacheRefresh to adjust the refresh frequency.
+You can use service config :xxxxxxx.xx.sdk.device.mobileCDN.cacheRefresh to adjust the refresh frequency.
 
 Refresh is executed by a GET call to:
 
@@ -40,7 +43,7 @@ Custom(deviceid) -> Carrier -> Default -> Maestro default CDN
 
 If there is a hit in any stage of the search, the cdnTag found will be used and search will not be continued.
 
-The default CDN is the value defined in service config: xxxxx.ws.sdk.device.mobileCDN.default.  If the
+The default CDN is the value defined in service config: xxxxx.xx.sdk.device.mobileCDN.default.  If the
 value is not found, the fall back is to prod_xxxx cdn tag.
 
 ### How to lookup CDN settings in InventoryService
