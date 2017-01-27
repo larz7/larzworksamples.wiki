@@ -3,11 +3,7 @@ Search asset allows to search for assets (airings/vods) data using full text fuz
 
 The results are filtered by rights - linear and VOD packages.
 
-Usage
------
-
 ## Rest API calls
-
 
 ````
 POST      /search/asset
