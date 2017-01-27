@@ -1,10 +1,7 @@
-<h1>
-Overview</h1>
+##Overview
 This document describes the basic setup and configuration requirements to use Travis and Nelson, the primary build and deployment tools used within the engineering team.  
 
-<h1>
-  Travis CI
-</h1>
+##Travis CI
 Travis CI is used for generating builds and functional testing. The Travis CI installation is located at [https://travis.null.net](https://travis.null.net). 
 
 Enabling a build for a GitHub repository requires that you have admin rights to the repo. For repositories that you do not own you can access builds and logs but not control the build directly. If you want to enable a build for a repository not in your own user-space on GitHub then you must be added as a <a href="https://help.github.com/articles/inviting-collaborators-to-a-personal-repository/">repository collaborator</a>.
@@ -41,15 +38,12 @@ cache:
 
 ```
 
-<h1>
-  Nelson
-</h1>
-
+##Nelson
 Nelson is an automated deployment tool that functions within a containerized architecture.
 
 <a ref="development"><a>
 
-## Locally running with SBT
+### Locally running with SBT
 
 First, set up environment vars for docker interaction. Currently this is a username / password combination:
 
@@ -73,7 +67,7 @@ http/re-start
 
 Open your browser at [nelson.local:9000](http://nelson.local:9000) and the service should be fully operational.
 
-## Running tests
+### Running tests
 
 To run tests, you must have `promtool` and `overhaul` available on your path.  Developers on a Mac can run the scripts to fetch `promtool` and `overhaul` and install to `/usr/local/bin`:
 
@@ -82,7 +76,7 @@ To run tests, you must have `promtool` and `overhaul` available on your path.  D
 ./bin/install-overhaul
 ```
 
-## Locally Running the Docker Image
+### Locally Running the Docker Image
 
 Nelson can be started with the following command from the root of the Nelson source tree.
 
@@ -110,7 +104,7 @@ GITHUB_TOKEN=xxxxxxxxxxxx
 
 <a ref="conventions"><a>
 
-## Conventions
+### Conventions
 
 There are a few conventions in play within the *Nelson* codebase:
 
@@ -118,11 +112,11 @@ There are a few conventions in play within the *Nelson* codebase:
 
 * Any functions that are going to be called for user or event actions should reside in the `Nelson` object and have a `NelsonK[A]` return value (where `A` is the type you want to return). Functions in this object are meant to assemble results from various other sub-systems (e.g. `Github` and `Storage`) into something usable by clients of the API.
 
-## Administration
+### Administration
 
 There are a few admin tasks in and around Nelson that are important to understand in order to run the system locally, and operate it in production.
 
-### Create a set of namespaces in a datacenter
+#### Create a set of namespaces in a datacenter
 
 When adding a datacenter to the system, be sure to create appropriate namesapces for that location too. Without this, deployments will fail as there will be no matching namespace to that which was requested.
 
@@ -134,7 +128,7 @@ curl -v -X POST \
 https://HOST/v1/datacenters/us-east-1/namespaces
 ```
 
-### Register a manual deployment
+#### Register a manual deployment
 
 Assuming there is a Cassandra service registered as
 cass-websrv--4-8-4--infrastructure and you want to make this available
