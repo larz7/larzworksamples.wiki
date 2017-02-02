@@ -377,11 +377,11 @@ sense for your environment. The docker command you use to start the system shoul
  -v /path/to/.docker/config.json:/root/.docker/config.json:ro
  -v /etc/localtime:/etc/localtime:ro
  -v /path/to/datacenters.cfg:/opt/application/conf/datacenters.cfg:ro
- oncue/nelson:latest
+ /nelson:latest
 </code></pre>
 
 <div class="alert alert-warning" role="alert">
-At the time of writing, the database is a simple <a href="http://www.h2database.com/">H2</a> file-based datastore. Nelson is intended to be running as a singleton and currently does not support clustering. This is planned for later support, but given the minimal load Nelson is under, this should work in most cases.
+The database is a simple <a href="http://www.h2database.com/">H2</a> file-based datastore. Nelson is intended to be running solo and currently does not support clustering at this time.
 </div>
 
 <p>Nelson requires a set of environment variables to be filled out, and the contents of the aforementioned <code>nelson.env</code> is as follows:</p>
@@ -395,7 +395,7 @@ NELSON_DOMAIN=your.nelson.domain.com
 
 <h3 id="install-authorize" class="linkable">Authorize with Github</h3>
 
-<p><em>Nelson</em> is implemented as a Github OAuth application, and it requires a one-time setup when installing it into your Github organization. If you are not familiar with how to setup a Github application, please see the <a href="https://developer.github.com/guides/basics-of-authentication/">github documentaiton site</a> for details.</p>
+<p><em>Nelson</em> is implemented as a Github OAuth application, and it requires a one-time setup when installing it into your Github organization. If you are not familiar with how to setup a Github application, please see the <a href="https://developer.github.com/guides/basics-of-authentication/">github documentation site</a> for details.</p>
 
 <p><em>Nelson</em> should be registered with the exact domain on which the nelson process runs (take care select the right protocol - http vs https), and the callback URL should be: <code>https://your.nelson.domain.net/auth/exchange</code>. From a networking standpoint, provided Github can see</p>
 
