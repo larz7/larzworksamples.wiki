@@ -16,7 +16,7 @@ first, the building, testing and propagating of containers, and second, the depl
 validation and migration of traffic. Each has distinctly different properties. The following diagram attempts to give a high-level view of the first major part of the workflow; building, testing and propagating of containers.</p>
 
 <div class="clearing">
-  <img src="https://1drv.ms/i/s!AkkII7ayvFaZkWaNAXY2jGICHeLU">
+  <img src="https://github.com/larz7/larzworksamples/blob/master/high-level-workflow.png">
   <small><em>Figure 1.0: workflow overview</em></small>
 </div>
 
