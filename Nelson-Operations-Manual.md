@@ -4,12 +4,12 @@
 
 Nelson is best suited for runtime environments that have a scheduler in place since Nelson exclusively handles application lifecycle and overall deployment orchestration. Nelson can deploy applications to an unlimited number of datacenters.</p>
 
-<h3 id="overview-features">
+<h1 id="overview-features">
   Features
   <a class="anchor" href="#overview-features" aria-hidden="true">
     <span class="glyphicon glyphicon-link" aria-hidden="true"></span>
   </a>
-</h3>
+</h1>
 
 <ul>
 <li>Fully integrated with Github or Github Enterprise</li>
