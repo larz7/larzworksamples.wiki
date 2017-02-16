@@ -1,37 +1,19 @@
 <h1 id="overview" class="page-header">Overview</h1>
 
-<p>Nelson is a open source automated application lifecycle and deployment orchestration tool for a containerized datacenter. Nelson was built on a premise of automating as many aspects to the build and release workflow as possible. Manual promotion to production is also possible through Nelson though a continuous deployment.</p>
+<p>Nelson is a open source automated application lifecycle and deployment orchestration tool for a Dockerized datacenter. Nelson was built on the premise of automating as many aspects to the build and release CI/CD workflow as possible while deploying applications to as many datacenters as needed.<br>
+<p>
+You can utilize Nelson with cluster managers such as <a href="https://www.nomadproject.io/">Nomad</a>, <a href="https://www.docker.com/products/docker-swarm">Swarm</a> and <a href="http://mesos.apache.org/">Apache Mesos</a> (Marathon &amp; Chronos). Nelson is best suited for runtime environments that have a scheduler in place since Nelson exclusively handles application lifecycle and overall deployment orchestration.</p>
 
-Nelson is best suited for runtime environments that have a scheduler in place since Nelson exclusively handles application lifecycle and overall deployment orchestration. Nelson can deploy applications to an unlimited number of datacenters.</p>
-
-<h1 id="overview-features">
-  Features
-  <a class="anchor" href="#overview-features" aria-hidden="true">
-    <span class="glyphicon glyphicon-link" aria-hidden="true"></span>
-  </a>
-</h1>
-
-<ul>
-<li>Fully integrated with Github or Github Enterprise</li>
-<li>Supports multiple cluster managers: <a href="https://www.nomadproject.io/">Hashicorp Nomad</a> and <a href="http://mesos.apache.org/">Apache Mesos</a> (Marathon &amp; Chronos).</li>
-<li>Deploy any arbitrary <a href="https://www.docker.com">Docker</a> container.</li>
-<li>Employes secure introduction for safe distribution of credentials.</li>
-<li>State of the art runtime routing via <a href="https://lyft.github.io/envoy/">Envoy</a>.</li>
-<li>Integrated support for alert definition and propagation via <a href="https://prometheus.io/">Prometheus</a>.</li>
-</ul>
-
-<h3 id="overview-workflow">
+<h1 id="overview-workflow">
   Workflow
   <a class="anchor" href="#overview-workflow" aria-hidden="true">
     <span class="glyphicon glyphicon-link" aria-hidden="true"></span>
   </a>
-</h3>
+</h1>
 
-<p><em>Nelson</em> essentially splits the build-&gt;deploy-&gt;release phases into two major parts:
-firstly, the building, testing and propagating of containers, and secondly, the deployment,
-validation and migration of traffic. These are the two major parts of the system, and each
-has distinctly different properties. The following diagram attempts to give a high-level
-view of the first major part of the workflow; building, testing and propagating of containers.</p>
+<p>Nelson essentially splits the build-&gt;deploy-&gt;release phases into two major parts:
+first, the building, testing and propagating of containers, and second, the deployment,
+validation and migration of traffic. Each has distinctly different properties. The following diagram attempts to give a high-level view of the first major part of the workflow; building, testing and propagating of containers.</p>
 
 <div class="clearing">
   <img src="images/high-level-workflow.png" />
