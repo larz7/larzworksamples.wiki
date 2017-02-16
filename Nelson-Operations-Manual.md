@@ -1,7 +1,6 @@
 <h1 id="overview" class="page-header">Overview</h1>
 
-<p>Nelson aims to be a fully automated deployment orchestration tool for your
-datacenter schudling system. By requiring your runtime environment to have a scheudler, your datacenter systems can focus on utilization, whilst <em>Nelson</em> focuses on application lifecycle and overall deployment orchestration. <em>Nelson</em> can deploy your applications to any number of datacenters, right from your office, and without button-pressing intervention.</p>
+<p>Nelson is a fully automated deployment orchestration tool for a containerized datacenter scheduling system. By requiring your runtime environment to have a scheduler, your datacenter systems can focus on utilization, whilst <em>Nelson</em> focuses on application lifecycle and overall deployment orchestration. <em>Nelson</em> can deploy your applications to any number of datacenters.</p>
 
 <h3 id="overview-philosophy">
   Philosophy
