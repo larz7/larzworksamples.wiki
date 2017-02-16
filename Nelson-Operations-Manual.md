@@ -3,14 +3,15 @@
 <p>Nelson is a open source automated application lifecycle and deployment orchestration tool for a Dockerized datacenter. Nelson was built on the premise of automating as many aspects to the build and release CI/CD workflow as possible while deploying applications to as many datacenters as needed.<br>
 <p>
 You can utilize Nelson with cluster managers such as <a href="https://www.nomadproject.io/">Nomad</a>, <a href="https://www.docker.com/products/docker-swarm">Swarm</a> and <a href="http://mesos.apache.org/">Apache Mesos</a> (Marathon &amp; Chronos). Nelson is best suited for runtime environments that have a scheduler in place since Nelson exclusively handles application lifecycle and overall deployment orchestration.</p>
-
+<p>
+Nelson is agnostic to the programming language your application is built with, or how it is tooled.  For purposes of illustration, this Operations Manual uses Scala as the example language.</op>
 <h1 id="overview-workflow">
   Workflow
   <a class="anchor" href="#overview-workflow" aria-hidden="true">
     <span class="glyphicon glyphicon-link" aria-hidden="true"></span>
   </a>
 </h1>
-
+<p>
 <p>Nelson essentially splits the build-&gt;deploy-&gt;release phases into two major parts:
 first, the building, testing and propagating of containers, and second, the deployment,
 validation and migration of traffic. Each has distinctly different properties. The following diagram attempts to give a high-level view of the first major part of the workflow; building, testing and propagating of containers.</p>
@@ -20,10 +21,10 @@ validation and migration of traffic. Each has distinctly different properties. T
   <small><em>Figure 1.0: workflow overview</em></small>
 </div>
 
-<p>As you can see, there are a range of automated steps at every phase of the build and release pipeline. Nelson ensures that it is fetching most-everything from the tagged Github repository, and only the most minimal element of metadata generated in the resulting release is needed to conduct a deployment. Nelson does not care what language your application is built with, or how it is tooled: as a user you are free to integrate however you like, but we provide some tools to make doing so easy.</p>
+<p>There are a range of automated steps at every phase of the build and release pipeline. Nelson ensures that it is fetching everything from the tagged Github repository.  Only the most minimal element of metadata generated in the resulting release is needed to conduct a deployment.</p>
 
 <div class="alert alert-info" role="alert">
-  <strong>Enhancement</strong> When conducting builds on Travis provide a super-smooth point of integration for users. The metadata Nelson requires is automatically generated and published with each Github Release. If you're working on a project that is not using `sbt` (or indeed, a language other than Scala), you can leverage the Slipway project to create Nelson metadata and produce a Github release, thus triggering the Nelson workflow.
+  <strong>Enhancement</strong> When conducting builds on Travis provide a super-smooth point of integration for users. The metadata Nelson requires is automatically generated and published with each Github Release. If you're working on a project that is not using `sbt` (or a language other than Scala), you can leverage the Slipway project to create Nelson metadata and produce a Github release, thus triggering the Nelson workflow.
 </div>
 
 <h1 id="user-guide" class="page-header">User Guide</h1>
