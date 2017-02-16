@@ -1,12 +1,11 @@
 <h1 id="overview" class="page-header">Overview</h1>
 
-<p>Nelson is a open source automated application lifecycle and deployment orchestration tool for a containerized datacenter. Nelson was built on the philosophy of automating as many aspects to the application lifecycle as possible since manual promotion to production is high-cost; the &ldquo;last-mile&rdquo; of release management usually causes 90% of the friction.
+<p>Nelson is a open source automated application lifecycle and deployment orchestration tool for a containerized datacenter. Nelson was built on the philosophy of automating as many aspects to the application lifecycle as possible since manual promotion to production is high-cost.</p>
 
 Nelson is best suited for runtime environments that have a scheduler in place since Nelson exclusively handles application lifecycle and overall deployment orchestration. Nelson can deploy applications to an unlimited number of datacenters.</p>
 
 
-<ul>
-<li</li>
+
 <li>Support for &ldquo;push to deploy&rdquo; workflows, for those not comfortable with continuous deployment.</li>
 </ul>
 
