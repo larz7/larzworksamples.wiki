@@ -1,13 +1,8 @@
 <h1 id="overview" class="page-header">Overview</h1>
 
-<p>Nelson is a open source automated application lifecycle and deployment orchestration tool for a containerized datacenter. Nelson was built on the philosophy of automating as many aspects to the application lifecycle as possible since manual promotion to production is high-cost.</p>
+<p>Nelson is a open source automated application lifecycle and deployment orchestration tool for a containerized datacenter. Nelson was built on a premise of automating as many aspects to the build and release workflow as possible. Manual promotion to production is also possible through Nelson though a continuous deployment.</p>
 
 Nelson is best suited for runtime environments that have a scheduler in place since Nelson exclusively handles application lifecycle and overall deployment orchestration. Nelson can deploy applications to an unlimited number of datacenters.</p>
-
-
-
-<li>Support for &ldquo;push to deploy&rdquo; workflows, for those not comfortable with continuous deployment.</li>
-</ul>
 
 <h3 id="overview-features">
   Features
@@ -17,8 +12,7 @@ Nelson is best suited for runtime environments that have a scheduler in place si
 </h3>
 
 <ul>
-<li>Fully integrated with Github or Github Enterprise - no additional login to remember.</li>
-<li>Developer-driven, completely automated build+release workflow. Build and deploy steps are revisioned as code.</li>
+<li>Fully integrated with Github or Github Enterprise</li>
 <li>Supports multiple cluster managers: <a href="https://www.nomadproject.io/">Hashicorp Nomad</a> and <a href="http://mesos.apache.org/">Apache Mesos</a> (Marathon &amp; Chronos).</li>
 <li>Deploy any arbitrary <a href="https://www.docker.com">Docker</a> container.</li>
 <li>Employes secure introduction for safe distribution of credentials.</li>
