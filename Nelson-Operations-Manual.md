@@ -4,7 +4,6 @@
 <p>
 You can utilize Nelson with cluster managers such as <a href="https://www.nomadproject.io/">Nomad</a>, <a href="https://www.docker.com/products/docker-swarm">Swarm</a> and <a href="http://mesos.apache.org/">Apache Mesos</a> (Marathon &amp; Chronos). Nelson is best suited for runtime environments that have a scheduler in place since Nelson exclusively handles application lifecycle and overall deployment orchestration.</p>
 <p>
-Nelson is agnostic to the programming language your application is built with, or how it is tooled.  For purposes of illustration, this Operations Manual uses Scala as the example language.</op>
 <h1 id="overview-workflow">
   Workflow
   <a class="anchor" href="#overview-workflow" aria-hidden="true">
@@ -18,13 +17,13 @@ validation and migration of traffic. Each has distinctly different properties. T
 
 <div class="clearing">
   <img src="https://github.com/larz7/larzworksamples/blob/master/high-level-workflow.png">
-  <small><em>Figure 1.0: workflow overview</em></small>
+  <center><small><em>Figure 1.0: workflow overview</em></center></small>
 </div>
 
 <p>There are a range of automated steps at every phase of the build and release pipeline. Nelson ensures that it is fetching everything from the tagged Github repository.  Only the most minimal element of metadata generated in the resulting release is needed to conduct a deployment.</p>
 
 <div class="alert alert-info" role="alert">
-  <strong>Enhancement</strong> When conducting builds on Travis provide a super-smooth point of integration for users. The metadata Nelson requires is automatically generated and published with each Github Release. If you're working on a project that is not using `sbt` (or a language other than Scala), you can leverage the Slipway project to create Nelson metadata and produce a Github release, thus triggering the Nelson workflow.
+ When conducting builds on Travis provides a super-smooth point of integration for users. The metadata Nelson requires is automatically generated and published with each Github Release. If you're working on a project that is not using `sbt` (or a language other than Scala), you can leverage the Slipway project to create Nelson metadata and produce a Github release, thus triggering the Nelson workflow.
 </div>
 
 <h1 id="user-guide" class="page-header">User Guide</h1>
@@ -374,7 +373,7 @@ NELSON_DOMAIN=your.nelson.domain.com
 
 <h2 id="ops-credentials" data-subheading-of="operator-guide">Credentials</h2>
 
-<p>In order to provide user applications with credentials at runtime, a member of the operations staff must provision a backend in <a href="https://www.vaultproject.io/">Vault</a>. This can either by one of the provided secret backends which generate credentials dynamically, or a generic backend for an arbitrary credential blob. Nelson is using the following convention regarding how it resolves credential paths, from a <code>root</code> of your choosing. The following example assumes <code>myorg</code> is the <code>root</code>:</p>
+<p>In order to provide user applications with credentials at runtime, a back end must be provisioned in <a href="https://www.vaultproject.io/">Vault</a>. This can either by one of the provided secret backends which generate credentials dynamically, or a generic backend for an arbitrary credential blob. Nelson is using the following convention regarding how it resolves credential paths, from a <code>root</code> of your choosing. The following example assumes <code>myorg</code> is the <code>root</code>:</p>
 
 <pre><code>myorg/&lt;namespace&gt;/&lt;resource&gt;/creds/&lt;unitName&gt;
 </code></pre>
@@ -387,9 +386,9 @@ NELSON_DOMAIN=your.nelson.domain.com
 <li><code>&lt;unitName&gt;</code>: the name of the unit being deployed, for example <code>howdy-http</code></li>
 </ul>
 
-<p>If a unit does not have access to a resource within a given namespace, the secret will not exist.  All secrets at these paths can be expected to contain fields named <code>username</code> and <code>password</code>.  Extended properties depend on the type of <a href="https://www.vaultproject.io/docs/auth/index.html">auth backend</a> holding the secret, so as an operations team member you have a responsibility to ensure that the credentials you are providing are nessicary, and to engage security team advice if you are not certain about access requirements.</p>
+<p>If a unit does not have access to a resource within a given namespace, the secret will not exist.  All secrets at these paths can be expected to contain fields named <code>username</code> and <code>password</code>.  Extended properties depend on the type of <a href="https://www.vaultproject.io/docs/auth/index.html">auth backend</a> holding the secret, so as an operations team member you have a responsibility to ensure that the credentials you are providing are necessary, and to engage security team advice if you are not certain about access requirements.</p>
 
 <p>In order to obtain the credentials in your container runtime, it is typically expected that users will leverage <a href="https://github.com/hashicorp/consul-template">consul-template</a> to render their credentials. Consul Template has built in support for extracting credentials from Vault, so the amount of user-facing integration work is very minimal.</p>
 
-In addition, the internal Vault has the root path of <code>/code</code>, so be sure to use that prefix if you reference a vault path in your consul-template templates. For example, a full path might be <code>/code/dev/cassandra-4-2/xxxx</code>, or something along those lines. Your operations staff can assist with specific queries you might have.
+The internal Vault has the root path of <code>/code</code>, so be sure to use that prefix if you reference a vault path in your consul-template templates. For example, a full path might be <code>/code/dev/cassandra-4-2/xxxx</code>, or something similar. Your operations staff can assist with specific queries you might have.
 </div>
