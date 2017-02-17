@@ -14,7 +14,7 @@ Nelson deploys as a docker container which can be deployed on bare metal with a 
 
 <h3 id="install-launching" class="linkable">Launching Containers</h3>
 
-<p>The Docker command you use to start the system should look something like this:</p>
+<p>The Docker command you use to start the system is:</p>
 
 <pre><code>docker run --name nelson \
  --log-driver journald \
@@ -40,26 +40,26 @@ NELSON_GITHUB_TOKEN=xxxxxxxxxxxxxxxxxxxxxxxxx
 NELSON_DOMAIN=your.nelson.domain.com
 </code></pre>
 
-<h3 id="install-authorize" class="linkable">Authorize with Github</h3>
+<h3 id="install-authorize" class="linkable">Authorizing with Github</h3>
 
-<p><em>Nelson</em> is implemented as a Github OAuth application, and it requires a one-time setup when installing it into your Github organization. If you are not familiar with how to setup a Github application, please see the <a href="https://developer.github.com/guides/basics-of-authentication/">github documentation site</a> for details.</p>
+<p>Nelson is implemented as a Github OAuth application.  It requires a one-time setup when installing it into your Github organizational repo. If you are not familiar with how to setup a Github application, refer to the <a href="https://developer.github.com/guides/basics-of-authentication/">github documentation site</a> for details.</p>
 
-<p><em>Nelson</em> should be registered with the exact domain on which the nelson process runs (take care select the right protocol - http vs https), and the callback URL should be: <code>https://your.nelson.domain.net/auth/exchange</code>. From a networking standpoint, provided Github can see</p>
+<p>Nelson should be registered with the exact domain on which the nelson process runs (take care select the right protocol - http vs https), and the callback URL should be: <code>https://your.nelson.domain.net/auth/exchange</code>. From a networking standpoint, provided Github can see</p>
 
 <p>Be sure to take the <code>clientId</code> and <code>clientSecret</code> supplied by Github and add them to the nelson configuration mentioned above. This process should work equally well on both <a href="https://github.com">github.com</a> and Github Enterprise.</p>
 
-<h3 id="install-done" class="linkable">Installation Complete</h3>
+<h3 id="install-done" class="linkable">Problems with Installation</h3>
 
-<p>With those steps complete, you should be able to browse to the Nelson URL and login using your Github account. If you encounter problems during this setup process, please check the logs from the <em>Nelson</em> container.</p>
+<p>After completing, you should be able to browse to the Nelson URL and login using your Github account. If you encounter problems during this setup process, check the logs from the <em>Nelson</em> container.</p>
 
-<h2 id="ops-credentials" data-subheading-of="operator-guide">Credentials</h2>
+<h1 id="ops-credentials" data-subheading-of="operator-guide">Credentials</h1>
 
-<p>In order to provide user applications with credentials at runtime, a back end must be provisioned in <a href="https://www.vaultproject.io/">Vault</a>. This can either by one of the provided secret backends which generate credentials dynamically, or a generic backend for an arbitrary credential blob. Nelson is using the following convention regarding how it resolves credential paths, from a <code>root</code> of your choosing. The following example assumes <code>myorg</code> is the <code>root</code>:</p>
+<p>In order to provide user applications with credentials at runtime, a back end must be provisioned in <a href="https://www.vaultproject.io/">Vault</a>. This can either by one of the provided secret back ends which generate credentials dynamically, or a generic backend for an arbitrary credential blob. Nelson is using the following convention regarding how it resolves credential paths, from a <code>root</code> of your choosing. The following example assumes <code>myorg</code> is the <code>root</code>:</p>
 
 <pre><code>myorg/&lt;namespace&gt;/&lt;resource&gt;/creds/&lt;unitName&gt;
 </code></pre>
 
-<p>The variable parts of this path mean something to Nelson:</p>
+<p>The variable parts of this path are relevant to Nelson:</p>
 
 <ul>
 <li><code>&lt;namespace&gt;</code>: one of <code>dev</code>, <code>qa</code>, <code>prod</code>.</li>
