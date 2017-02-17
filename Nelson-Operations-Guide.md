@@ -9,13 +9,12 @@ Nelson deploys as a docker container which can be deployed on bare metal with a 
 <ul>
 <li>8-16GB of RAM</li>
 <li>100GB of disk space (preferably SSDs)</li>
-<li>Ubuntu 15.10 (It is not advised to use Redhat OS for running docker - Debian bases are faster when running Docker)</li>
+<li>Ubuntu 15.10 (We have found Docker runs faster on Debian bases)</li>
 </ul>
 
 <h3 id="install-launching" class="linkable">Launching Containers</h3>
 
-<p>Typically one will be operating Nelson using a systemd unit, but Nelson can be run in any way that makes most
-sense for your environment. The Docker command you use to start the system should look something like this:</p>
+<p>The Docker command you use to start the system should look something like this:</p>
 
 <pre><code>docker run --name nelson \
  --log-driver journald \
