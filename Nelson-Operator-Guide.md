@@ -1,13 +1,10 @@
-<p>Nelson is typically deployed on-premises and should be co-located with network line of sight
-with either github.com or your github enterprise; wherever you are storing your source code.
-<em>Nelson</em> itself deploys as a docker container, so can be deployed pretty much anywhere, regardless of if its on bare metal with a systemd unit, or on a cloud container service such as AWS ECS, GCE, Azure, or Digital Ocean.</p>
+<p>Nelson is intended to be deployed on-premises and should be co-located with your source ode repos; GitHub or GitHub.
 
-<h1 id="install-machine" data-subheading-of="operator-guide">Machine Setup</h1>
+Nelson itself deploys as a docker container, so can be deployed pretty much anywhere, regardless of if its on bare metal with a systemd unit, or on a cloud container service such as AWS ECS, GCE, Azure, or Digital Ocean.</p>
 
-<p>Nelson does not have a huge set of requirements - it is a fairly lightweight process. Most of
-the tasks that <em>Nelson</em> is doing require CPU cycles and memory. With that being said,
-propagating the docker containers from the stage registry to the remote locations can result
-in the docker daemon using a lot of space on disk. With this in mind, the following specs are recommended:</p>
+<h1 id="install-machine" data-subheading-of="operator-guide">Setup</h1>
+
+<p>Nelson is a lightweight process requiring low CPU cycles and memory. However, propagating the docker containers from the stage registry to the remote locations can result in the Docker daemon considerable space on disk. With this in mind, the following specs are recommended:</p>
 
 <ul>
 <li>8-16GB of RAM</li>
