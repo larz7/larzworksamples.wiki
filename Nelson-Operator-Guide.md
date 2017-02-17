@@ -1,12 +1,10 @@
-<h1 id="operator-guide" class="page-header">Operator Guide</h1>
-
-<p><em>Nelson</em> is typically deployed on-premises and should be co-located with network line of sight
+<p>Nelson is typically deployed on-premises and should be co-located with network line of sight
 with either github.com or your github enterprise; wherever you are storing your source code.
-<em>Nelson</em> itself deploys as a docker container, so can be deployed pretty much anywhere, regardless of if its on bare metal with a systemd unit, or on a cloud container service like <a href="https://aws.amazon.com/ecs/">AWS ECS</a> or <a href="https://cloud.google.com/container-engine/">GCE</a>.</p>
+<em>Nelson</em> itself deploys as a docker container, so can be deployed pretty much anywhere, regardless of if its on bare metal with a systemd unit, or on a cloud container service such as AWS ECS, GCE, Azure, or Digital Ocean.</p>
 
-<h2 id="install-machine" data-subheading-of="operator-guide">Machine Setup</h2>
+<h1 id="install-machine" data-subheading-of="operator-guide">Machine Setup</h1>
 
-<p><em>Nelson</em> does not have a huge set of requirements - it is a fairly lightweight process. Most of
+<p>Nelson does not have a huge set of requirements - it is a fairly lightweight process. Most of
 the tasks that <em>Nelson</em> is doing require CPU cycles and memory. With that being said,
 propagating the docker containers from the stage registry to the remote locations can result
 in the docker daemon using a lot of space on disk. With this in mind, the following specs are recommended:</p>
@@ -14,7 +12,7 @@ in the docker daemon using a lot of space on disk. With this in mind, the follow
 <ul>
 <li>8-16GB of RAM</li>
 <li>100GB of disk space (preferably SSDs)</li>
-<li>Ubuntu 15.10 (never use a redhat OS for running docker - debian bases are orders of magnitude faster when running docker)</li>
+<li>Ubuntu 15.10 (It is not advised to use Redhat OS for running docker - Debian bases are faster when running Docker)</li>
 </ul>
 
 <h3 id="install-launching" class="linkable">Launching Containers</h3>
@@ -35,8 +33,7 @@ sense for your environment. The Docker command you use to start the system shoul
 </code></pre>
 
 <div class="alert alert-warning" role="alert">
-The database is a simple <a href="http://www.h2database.com/">H2</a> file-based datastore. Nelson is intended to be running solo and currently does not support clustering at this time.
-</div>
+The database is a simple <a href="http://www.h2database.com/">H2</a> file-based datastore.</div>
 
 <p>Nelson requires a set of environment variables to be filled out, and the contents of the aforementioned <code>nelson.env</code> is as follows:</p>
 
