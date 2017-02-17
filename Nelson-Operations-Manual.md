@@ -2,7 +2,7 @@
 
 <p>Nelson is a open source automated application lifecycle and deployment orchestration tool for a Dockerized datacenter. Nelson was built on the premise of automating as many aspects to the build and release CI/CD workflow as possible while deploying applications to as many datacenters as needed.<br>
 <p>
-You can utilize Nelson with cluster managers such as <a href="https://www.nomadproject.io/">Nomad</a>, <a href="https://www.docker.com/products/docker-swarm">Swarm</a> and <a href="http://mesos.apache.org/">Apache Mesos</a> (Marathon &amp; Chronos). Nelson is best suited for runtime environments that have a scheduler in place since Nelson exclusively handles application lifecycle and overall deployment orchestration.</p>
+You can utilize Nelson with cluster managers such as <a href="https://www.nomadproject.io/">Nomad</a>, <a href="https://www.docker.com/products/docker-swarm">Swarm</a> and <a href="http://mesos.apache.org/">Mesos</a> (Marathon &amp; Chronos). Nelson is best suited for runtime environments that have a scheduler in place since Nelson exclusively handles application lifecycle and overall deployment orchestration.</p>
 <p>
 <h1 id="overview-workflow">
   Workflow
@@ -30,22 +30,22 @@ validation and migration of traffic. Each has distinctly different properties. T
 
 <p>This user guide covers the information that a user should make themselves familiar with to both get started with Nelson, and also get the most out of the system. Certain parts of <em>Nelson</em> have been covered in more detail than would be typical for an entry-level user guide, but this is to make sure users are fully aware of the choices they are making when building out their deployment specification.</p>
 
-<h2 id="user-guide-instalation" data-subheading-of="user-guide">Instalation</h2>
+<h2 id="user-guide-instalation" data-subheading-of="user-guide">Installation</h2>
 
-<p>The primary route for interacting with Nelson is via a command line client, and installing and using the client is super easy. The command line client provides most of the functionaltiy the majority of users would want of Nelson. A future version of Nelson will also have a web-based user experience, which will have more stastical reporting functions and tools for auditing.</p>
+<p>The primary route for interacting with Nelson is via a command line client, and installing and using the client is super easy. The command line client provides most of the functionality the majority of users would want of Nelson. A future version of Nelson will also have a web-based user experience, which will have more statistical reporting functions and tools for auditing.</p>
 
 <p>If you just want to use nelson-cli, then run the following to install it:</p>
 
 <pre><code>curl -GqL https://nelson.xxxx.xxxxx.net/cli | bash
 </code></pre>
 
-<p>This script will download and install the latest version and put it on your <code>$PATH</code>. We do not endorse piping scripts from the wire to <code>bash</code>, and you should read the script before executing the command. It will:</p>
+<p>The following script will download and install the latest version and put it on your <code>$PATH</code>. It is not recommended piping scripts from the wire to <code>bash</code>.  You should read the script before executing the command. It will:</p>
 
 <ol>
-<li>Fetch the latest version from Nexus</li>
+<li>Fetch the latest version </li>
 <li>Verify the SHA1 sum</li>
 <li>Extract the tarball</li>
-<li>Copy nelson to <code>/usr/local/bin/nelson</code></li>
+<li>Copy Nelson to <code>/usr/local/bin/nelson</code></li>
 </ol>
 
 <p>It is safe to rerun this script to keep nelson-cli current. Before getting started, ensure that you have followed these instructions the first time you install:</p>
@@ -56,10 +56,10 @@ validation and migration of traffic. Each has distinctly different properties. T
 <li><code>nelson login nelson.xxxx.xxxxx.net</code>, then you&rsquo;re ready to start using the other commands! If you&rsquo;re running the <em>Nelson</em> service insecurely - without SSL - then you need to pass the <code>--disable-tls</code> flag to the login command.</li>
 </ol>
 
-<p>Then you&rsquo;re ready to use the CLI. The first command you should execute after install is <code>nelson login</code> which allows you to securely interact with the remote <em>Nelson</em> service.</p>
+<p>Then you're ready to use the CLI. The first command you should execute after install is <code>nelson login</code> which allows you to securely interact with the remote Nelson service.</p>
 
 <div class="alert alert-warning" role="alert">
-⛔ Note that currently the Nelson client can only be logged into <strong>one</strong> remote <em>Nelson</em> service at a time.
+⛔ Note that currently the Nelson client can only be logged into <strong>one</strong> remote Nelson service at a time.
 </div>
 
 <h2 id="user-guide-terminology" data-subheading-of="user-guide">Terminology</h2>
