@@ -1,6 +1,6 @@
 <h1 id="overview" class="page-header">Overview</h1>
 
-<p>Nelson is a open source automated application lifecycle and deployment orchestration tool for a Dockerized datacenter. Nelson was built on the premise of automating as many aspects to the build and release CI/CD workflow as possible while deploying applications to as many datacenters as needed.<br>
+<p>Nelson is a open source automated application lifecycle and deployment orchestration tool for a Dockerized datacenter. Nelson was built on with the intention of automating as many aspects to the application deployment workflow as possible.  Nelson is run on a single tenant and can deploying applications to as many datacenters as needed.<br>
 <p>
 You can utilize Nelson with cluster managers such as <a href="https://www.nomadproject.io/">Nomad</a>, <a href="https://www.docker.com/products/docker-swarm">Swarm</a> and <a href="http://mesos.apache.org/">Mesos</a> (Marathon &amp; Chronos). Nelson is best suited for runtime environments that have a scheduler in place since Nelson exclusively handles application lifecycle and overall deployment orchestration.</p>
 <p>
@@ -18,10 +18,7 @@ validation and migration of traffic. Each has distinctly different properties. T
 <div class="clearing">
   <img src="https://github.com/larz7/larzworksamples/blob/master/high-level-workflow.png">
   </div>
+<p>
+You can use any CI/CD build tool with nelson. The metadata Nelson requires is automatically generated and published with each Github release.</p>
 
-<p>There are a range of automated steps at every phase of the build and release pipeline. Nelson ensures that it is fetching everything from the tagged GitHub repository.  Only the most minimal element of metadata generated in the resulting release is needed to conduct a deployment.</p>
-
-<div class="alert alert-info" role="alert">
- When conducting builds on Travis provides a super-smooth point of integration for users. The metadata Nelson requires is automatically generated and published with each Github Release. If you're working on a project that is not using `sbt` (or a language other than Scala), you can leverage the Slipway project to create Nelson metadata and produce a Github release, thus triggering the Nelson workflow.
-</div>
 
