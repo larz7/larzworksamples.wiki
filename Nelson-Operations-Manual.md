@@ -17,10 +17,9 @@ validation and migration of traffic. Each has distinctly different properties. T
 
 <div class="clearing">
   <img src="https://github.com/larz7/larzworksamples/blob/master/high-level-workflow.png">
-  <center><small><em>Figure 1.0: workflow overview</em></center></small>
-</div>
+  </div>
 
-<p>There are a range of automated steps at every phase of the build and release pipeline. Nelson ensures that it is fetching everything from the tagged Github repository.  Only the most minimal element of metadata generated in the resulting release is needed to conduct a deployment.</p>
+<p>There are a range of automated steps at every phase of the build and release pipeline. Nelson ensures that it is fetching everything from the tagged GitHub repository.  Only the most minimal element of metadata generated in the resulting release is needed to conduct a deployment.</p>
 
 <div class="alert alert-info" role="alert">
  When conducting builds on Travis provides a super-smooth point of integration for users. The metadata Nelson requires is automatically generated and published with each Github Release. If you're working on a project that is not using `sbt` (or a language other than Scala), you can leverage the Slipway project to create Nelson metadata and produce a Github release, thus triggering the Nelson workflow.
