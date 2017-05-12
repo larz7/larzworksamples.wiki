@@ -22,8 +22,6 @@ In addition to this configuration, the jar specified in config `xxxxxxx.test.dat
 
 Each .jar needs to be uploaded to s3 into the `s3://{xxxx.null.null}-dsc-dataset-store/test-evaluator` directory (actual directory depends on the environment the package is getting deployed to).
 
-The assembly jar can be found in the Nexus repo:
-
 ```
 Group: xxxxx.ws.xxx-test-evaluator
 Artifact: xxx-test-evaluator_2.10
