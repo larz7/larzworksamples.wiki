@@ -1,11 +1,3 @@
-
-+++
-layout = "single"
-title  = "Reference"
-weight = 1
-menu   = "main"
-+++
-
 <h1 id="api" class="page-header">REST API</h1>
 
 The Nelson service provides a fairly extensive HTTP API. Most endpoints accept and return `application/json` representations.
