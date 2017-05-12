@@ -14,7 +14,7 @@ Nelson deploys as a docker container which can be deployed on bare metal with a 
 
 <h3 id="install-launching" class="linkable">Launching Containers</h3>
 
-<p>The Docker command you use to start the system is:</p>
+<p>The Docker command used to start the system:</p>
 
 <pre><code>docker run --name nelson \
  --log-driver journald \
@@ -31,7 +31,7 @@ Nelson deploys as a docker container which can be deployed on bare metal with a 
 <div class="alert alert-warning" role="alert">
 The database is a simple <a href="http://www.h2database.com/">H2</a> file-based datastore.</div>
 
-<p>Nelson requires a set of environment variables to be filled out, and the contents of the aforementioned <code>nelson.env</code> is as follows:</p>
+<p>Nelson requires a set of environment variables and the contents of the aforementioned <code>nelson.env</code>:</p>
 
 <pre><code>NELSON_SECURITY_BLOB=XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 NELSON_GITHUB_SECRET=xxxxxxxxxxxxxxxxxxxxxxxxx
@@ -42,15 +42,15 @@ NELSON_DOMAIN=your.nelson.domain.com
 
 <h3 id="install-authorize" class="linkable">Authorizing with Github</h3>
 
-<p>Nelson is implemented as a Github OAuth application.  It requires a one-time setup when installing it into your Github organizational repo. If you are not familiar with how to setup a Github application, refer to the <a href="https://developer.github.com/guides/basics-of-authentication/">github documentation site</a> for details.</p>
+<p>Nelson is implemented as a Github OAuth application.  It requires a one time setup when installing it into your Github organizational repo. If you are not familiar with how to setup a Github application, refer to the <a href="https://developer.github.com/guides/basics-of-authentication/">github documentation site</a> for details.</p>
 
-<p>Nelson should be registered with the exact domain on which the nelson process runs (take care select the right protocol - http vs https), and the callback URL should be: <code>https://your.nelson.domain.net/auth/exchange</code>. From a networking standpoint, provided Github can see</p>
+<p>Nelson should be registered with the exact domain on which the Nelson process runs (take care select the right protocol - http vs https), and the callback URL should be: <code>https://your.nelson.domain.net/auth/exchange</code>.</p>
 
-<p>Be sure to take the <code>clientId</code> and <code>clientSecret</code> supplied by Github and add them to the nelson configuration mentioned above. This process should work equally well on both <a href="https://github.com">github.com</a> and Github Enterprise.</p>
+<p>Be sure to take the <code>clientId</code> and <code>clientSecret</code> supplied by GitHub and add them to the nelson configuration mentioned above. This process should work equally well on both <a href="https://github.com">github.com</a> and GitHub Enterprise.</p>
 
 <h3 id="install-done" class="linkable">Problems with Installation</h3>
 
-<p>After completing, you should be able to browse to the Nelson URL and login using your Github account. If you encounter problems during this setup process, check the logs from the <em>Nelson</em> container.</p>
+<p>After completion of the above steps you should be able to browse to the Nelson URL and login using your GitHub account. If you encounter problems during this setup process, check the logs from the <em>Nelson</em> container.</p>
 
 <h1 id="ops-credentials" data-subheading-of="operator-guide">Credentials</h1>
 
