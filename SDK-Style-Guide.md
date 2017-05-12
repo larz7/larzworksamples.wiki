@@ -39,7 +39,7 @@ When inheriting from a parent class, put the parent class on the next line. For 
 	
 ## Naming Style
 ### File Names
-Source files should end with extension `.cpp`. Header files should end with extension `.hpp`. For both header and source files, name the file after the class, and capitalize using camel case. (e.g. Player.cpp, Player.hpp, ExampleClass.cpp)
+Source files should end with extension `.cpp`. Header files should end with extension `.hpp`. For both header and source files, name the file after the class, and capitalize using camel case. (e.g. example.cpp, example.hpp, ExampleClass.cpp)
 
 ### Namespaces
 Namespaces should be all in lowercase (e.g. std, package, utils, etc).
