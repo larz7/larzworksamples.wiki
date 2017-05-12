@@ -38,5 +38,5 @@ This will write a JSON configuration file to `~/.docker/config.json`, which cont
 Verify your installation with the following image pull.
 
 ```
-docker pull docker.xxxx.xxxx.com/units/foundation-alpine-3-2-jdk8
+docker pull docker.xxxx.xxxx.com/xxxxx/build-name-3-2-jdk8
 ```
