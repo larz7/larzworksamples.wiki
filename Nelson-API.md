@@ -1,6 +1,6 @@
 <h1 id="api" class="page-header">REST API</h1>
 
-The Nelson service provides a fairly extensive HTTP API. Most endpoints accept and return `application/json` representations.
+The Nelson service provides an extensive HTTP API. Most endpoints accept and return `application/json` representations.
 
 <h2 id="api-overview" data-subheading-of="api">Overview</h2>
 
