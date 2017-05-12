@@ -1202,7 +1202,7 @@ But the following additional options are also availabe. Note that the `--disable
 
 <h2 id="cli-datacenter" data-subheading-of="cli">Datacenter Operations</h2>
 
-The *Nelson* service would have been configured by your system administrator for use with one or more datacenters. These datacenters are your deployment targets.
+The Nelson service would have been configured by your system administrator for use with one or more datacenters. These datacenters are your deployment targets.
 
 ```
 # list the available nelson datacenters
@@ -1215,17 +1215,17 @@ The *Nelson* service would have been configured by your system administrator for
 λ nelson dcs list
 ```
 
-Notice how the resulting list enumerates the namespaces available in that datacenter. In the event multiple namespaces are available, they will be collapsed into a comma-delimited list.
+Note how the resulting list enumerates the namespaces available in that datacenter. In the event multiple namespaces are available, they will be collapsed into a comma-delimited list.
 
 <h2 id="cli-unit" data-subheading-of="cli">Unit Operations</h2>
 
-As a `unit` in *Nelson* parlance is a logical concept, the client allows you to query the *Nelson* instance for units, regardless of the stack they are a part of.
+As a `unit` in Nelson parlance is a logical concept, the client allows you to query the Nelson instance for units, regardless of the stack they are a part of.
 
 <h3 id="cli-unit-listing" class="linkable">
   Listing
 </h3>
 
-This is typically very useful when building out (or upgrading) your own unit that depends on another unit, and you need to know what versions are currently available, or in a given state. Here's an example:
+This is typically very useful when building out (or upgrading) your own unit that depends on another unit, and you need to know what versions are currently available, or in a given state. The following is an example:
 
 ```
 λ nelson units list --namespaces dev --datacenters us-west-2
@@ -1343,7 +1343,7 @@ The `stack list` subcommand also comes with a variety of switches and options, f
       <td><code>-d</code></td>
       <td>No</td>
       <td><code>*</code></td>
-      <td>Specify the one or more datacenters you're interested. It is excepted that users would typically not have to specify this switch, as usually users care about overall availability, not the presence of a given datacenter.</td>
+      <td>Specify the one or more datacenters you're interested in. It is expected that users would typically not have to specify this switch, as usually users care about overall availability, not the presence of a given datacenter.</td>
     </tr>
     <tr>
       <td><code>--statuses</code></td>
@@ -1381,7 +1381,7 @@ These options can be combined or ommitted in a variety of ways:
   Inspection
 </h3>
 
-If you know the GUID of the stack you're interested in, you can actually get a much more detailed view of it, by using the `inspect` command. Here's an example:
+If you know the GUID of the stack you're interested in, you can get a much more detailed view of it, by using the `inspect` command. The following is an example:
 
 ```
 λ nelson stacks inspect ec695f081fbd
@@ -1409,13 +1409,13 @@ If you know the GUID of the stack you're interested in, you can actually get a m
   pending    2016-07-14T15:39:52.018Z
 ```
 
-As you can see, this is significantly more information than the listing table. Whilst the stack information gets you mostly what you knew from the listing table, the dependencies section shows you both who this stack depends on, and also which other stacks depend on this stack (cool!). The Status History section shows a summary of the descrete steps the deployment went through, and the times between each step.
+As you can see, this is significantly more information than the listing table. Whilst the stack information gets you mostly what you knew from the listing table, the dependencies section shows you both who this stack depends on, and also which other stacks depend on this stack. The Status History section shows a summary of the discrete steps the deployment went through and the times between each step.
 
 <h3 id="cli-stacks-logs" class="linkable">
   Logs
 </h3>
 
-During deployment, it is frequently useful to see exactly what *Nelson* was doing when it executed the deployment workflow. For this, we provide the logs command:
+During deployment, it is frequently useful to see exactly what Nelson was doing when it executed the deployment workflow. For this, we provide the logs command.
 
 ```
 λ nelson stacks logs f81c7a504bf6
@@ -1433,13 +1433,13 @@ During deployment, it is frequently useful to see exactly what *Nelson* was doin
 2016-12-20T23:21:28.518Z: ======> workflow completed <======
 ```
 
-The logs indicate exactly what *Nelson* executed, and any internal errors that happened whilst deployment will also appear in the log.
+The logs indicate exactly what Nelson executed, and any internal errors that happened during deployment will also appear in the log.
 
 <h3 id="cli-stacks-runtime" class="linkable">
   Runtime
 </h3>
 
-Nelson can tell you about what it has logically done, and about its internal state. Whilst this is most frequently useful, during debuggign you might want to know the *actual* status of something in the runtime you asked *Nelson* to deploy your application too. In this case, the `runtime` command becomes useful, as it will fetch information from the scheudler and from consul as to the **current** state of your application.
+Nelson can tell you about what it has logically done, and about its internal state. While this is most frequently useful, during debugging you might want to know the *actual* status of something in the runtime you asked Nelson to deploy your application too. In this case, the `runtime` command becomes useful, as it will fetch information from the scheudler and from consul as to the **current** state of your application.
 
 ```
 λ ./bin/nelson stacks runtime f81c7a504bf6
@@ -1464,7 +1464,7 @@ In the event you have multiple instances deployed (this example only has one), y
   Redeployment
 </h3>
 
-There are occasions where you might want to try re-deploying a stack: for example, if your stack was idle for a long time and Nelson cleaned it up, as per the policy, or when the workflow had an error during deployment that was no fault of the user. These are both legit cases for re-deploying a stack, so the CLI supports it as a first-class stack operation. Redeployment will *cause a brand new deployment* of the same release version. Here's an example:
+There are occasions where you might want to try re-deploying a stack: for example, if your stack was idle for a long time and Nelson cleaned it up, as per the policy, or when the workflow had an error during deployment that was no fault of the user. These are both legit cases for re-deploying a stack, so the CLI supports it as a first-class stack operation. Redeployment will *cause a brand new deployment* of the same release version. The following is an example:
 
 ```
 λ nelson stacks redeploy ec695f081fbd
@@ -1495,7 +1495,7 @@ The `-k4` tells the `sort` command to order the output by the forth column. This
   Filtering Tables
 </h3>
 
-Sometimes you might want to just find a very specifiy line in a larger table (perhaps to see if something was terminated, for example). Whilst `grep` will work just fine, it is often useful to retain the headers for each column so you know what you're looking at. This can easily be achived with `awk`:
+Sometimes you might want to just find a specific line in a larger table (perhaps to see if something was terminated, for example). Whilst `grep` will work just fine, it is often useful to retain the headers for each column so you know what you're looking at. This can easily be achived with `awk`:
 
 ```
 λ nelson units list -ns dev -d us-west-2 | awk 'NR==1 || /batch/'
