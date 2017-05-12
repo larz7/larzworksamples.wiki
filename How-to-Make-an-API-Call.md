@@ -1,9 +1,9 @@
-##Using Postman
-[Postman](https://www.getpostman.com) is the primary tool used within Engineering to test APIs.  Perform the following steps to get started using Postman.
+## Using Postman
+[Postman](https://www.getpostman.com) is an excellent tool to test APIs.  Perform the following steps to get started using Postman.
 
-  1. Device certs. Import the certificates into your keychain using the `.p12` file. If you need to re-create the `.p12` file, use the following command: `openssl pkcs12 -export -out certificate.p12 -inkey 0000183D_Cert2_key.pem -in 0000183D_Cert2.pem`, then run `open certificate.p12` and the KeyChain Utility will start the import process
+  1. Device certs. Import the certificates into your keychain using the `.p12` file. If you need to re-create the `.p12` file, use the following command: `openssl pkcs12 -export -out certificate.p12 -inkey 0000xxxx_Cert2_key.pem -in 0000183D_Cert2.pem`, then run `open certificate.p12` and the KeyChain Utility will start the import process
   2. Import the `postman.json` collection into Postman
-  3. Create an environment (say `dev` or `qa` or `local`)
+  3. Create an environment (e.g. `dev` or `qa` or `local`)
   4. Define `test1Url` as TestService's one-way SSL url (ends with port 9444)
   5. Define `TestServiceAuthUrl` as TestService's two-way SSL url (ends with port 9443)
   6. Define `deviceId` and enter the deviceId matching your certificate
