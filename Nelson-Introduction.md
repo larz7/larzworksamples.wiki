@@ -19,6 +19,6 @@ validation and migration of traffic. Each has distinctly different properties. T
   <img src="https://github.com/larz7/larzworksamples/blob/master/high-level-workflow.png">
   </div>
 <p>
-You can use any CI/CD build tool with nelson. The metadata Nelson requires is automatically generated and published with each Github release.</p>
+You can use any CI/CD build tool with Nelson. The metadata Nelson requires is automatically generated and published with each Github release.</p>
 
 
