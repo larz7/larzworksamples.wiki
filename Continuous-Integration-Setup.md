@@ -38,14 +38,14 @@ cache:
 
 ```
 
-##Nelson
-Nelson is an automated deployment tool that functions within a containerized architecture.
+## Nelson
+Nelson is an automated deployment tool that functions within a containerized architecture. See Nelson docs for reference.
 
 <a ref="development"><a>
 
 ### Locally running with SBT
 
-First, set up environment vars for docker interaction. Currently this is a username / password combination:
+First, set up environment vars for Docker interaction. Currently this is a username / password combination:
 
 ```
 export NELSON_DOCKER_USERNAME=XXXXXXXXXXXX
