@@ -1,7 +1,7 @@
-##Overview
+## Overview
 This document describes the basic setup and configuration requirements to use Travis and Nelson, the primary build and deployment tools used within the engineering team.  
 
-##Travis CI
+## Travis CI
 Travis CI is used for generating builds and functional testing. The Travis CI installation is located at [https://travis.null.net](https://travis.null.net). 
 
 Enabling a build for a GitHub repository requires that you have admin rights to the repo. For repositories that you do not own you can access builds and logs but not control the build directly. If you want to enable a build for a repository not in your own user-space on GitHub then you must be added as a <a href="https://help.github.com/articles/inviting-collaborators-to-a-personal-repository/">repository collaborator</a>.
