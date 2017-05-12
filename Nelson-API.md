@@ -51,7 +51,7 @@ POST /auth/github
   User Agents
 </h3>
 
-Nelson restricts the `User-Agent` of callers, so every request sent to Nelson must supply a `User-Agent`. The server configuration details a set of banned user-agent strings, which is used as a mechinism to force clients to upgrade over time.
+Nelson restricts the `User-Agent` of callers, so every request sent to Nelson must supply a `User-Agent`. The server configuration details a set of banned user-agent strings, which is used as a mechanism to force clients to upgrade over time.
 
 The following is an example.
 
@@ -765,9 +765,9 @@ GET /v1/repos/:org/:repo/releases
 [
   {
     "timestamp": "2016-06-28T20:01:40.091Z",
-    "release_url": "https://nelson-beta.oncue.verizon.net/v1/releases/990",
+    "release_url": "https://nelson-beta.xxxxx.net/v1/releases/990",
     "slug": "iptv/howdy",
-    "github_html_url": "https://github.oncue.verizon.net/iptv/howdy/releases/tag/0.38.131",
+    "github_html_url": "https://github.xxxxx.net/iptv/howdy/releases/tag/0.38.131",
     "version": "0.38.131",
     "id": 990,
     "deployments": [
@@ -776,7 +776,7 @@ GET /v1/repos/:org/:repo/releases
         "timestamp": "2016-06-28T20:02:26.810Z",
         "description": "provides the server component of the 'howdy' demo",
         "unit_id": 2,
-        "deployment_url": "https://nelson-beta.oncue.verizon.net/v1/deployments/2aa6e4c0295d",
+        "deployment_url": "https://nelson-beta.xxxxx.net/v1/deployments/2aa6e4c0295d",
         "hash": "i5hbv0bd",
         "id": 3,
         "status": "deploying",
@@ -788,7 +788,7 @@ GET /v1/repos/:org/:repo/releases
         "timestamp": "2016-06-28T20:01:40.370Z",
         "description": "example batch job\n",
         "unit_id": 3,
-        "deployment_url": "https://nelson-beta.oncue.verizon.net/v1/deployments/5555d15b54a4",
+        "deployment_url": "https://nelson-beta.xxxxx.net/v1/deployments/5555d15b54a4",
         "hash": "o6sbrepj",
         "id": 2,
         "status": "deploying",
@@ -1157,14 +1157,14 @@ Who are you currently logged in as and to which server? Just ask! This is useful
 
 ```
 λ nelson whoami
-===>> Currently logged in as Timothy Perrett @ https://nelson.oncue.verizon.net
+===>> Currently logged in as xxxxxxx @ https://nelson.xxxxxx.net
 ```
 
 <h3 id="cli-system-cleanup" class="linkable">
   Cleanup Policies
 </h3>
 
-When you need to know what cleanup policies are availabe on this instance of *Nelson*, run the following:
+When you need to know what cleanup policies are available on this instance of Nelson, run the following:
 
 ```
 λ nelson system cleanup-policies
@@ -1829,8 +1829,8 @@ The following is a simple example that configure both email and slack notificati
 notificiations:
   email:
     recipients:
-      - greg@one.verizon.com
-      - tim@one.verizon.com
+      - xxxx@one.xxxxxx.com
+      - xxxxx@one.xxxxxx.com
   slack:
     channels:
       - infrastructure
@@ -1919,9 +1919,9 @@ For most units to be useful, it is very common to require another sub-system to 
     - ref: inventory@1.4
 ```
 
-The unit name of the dependency can typically be disocvered using the *Nelson* CLI command `nelson units list`, which will display the logical dependencies available in the specified datacenter. If you declare a dependency on a system, it **must** exist in every namespace you are attempting to deploy into; in the event this is not the case, *Nelson* will fail to validate your manifest definition.
+The unit name of the dependency can typically be discovered using the *Nelson* CLI command `nelson units list`, which will display the logical dependencies available in the specified datacenter. If you declare a dependency on a system, it **must** exist in every namespace you are attempting to deploy into; in the event this is not the case, *Nelson* will fail to validate your manifest definition.
 
-Having multiple dependencies is common: typically a service or job might depend on a datastore, message queue or another service. Once declared in *Nelson* as a dependency, the appropraite [Lighthouse](https://github.oncue.verizon.net/pages/iptv/lighthouse/) data will also be pushed to the datacenter, which enables the user to dynamically resolve their dependencies within whatever datacenter the application was deployed into. Please see the [Lighthouse documentaiton](https://github.oncue.verizon.net/pages/iptv/lighthouse/) for more information on how to leverage runtime discovery of dependencies.
+Having multiple dependencies is common: typically a service or job might depend on a datastore, message queue or another service. Once declared in Nelson as a dependency, the appropriate [Lighthouse](https://github.xxxxxxx.net/pages/iptv/lighthouse/) data will also be pushed to the datacenter, which enables the user to dynamically resolve their dependencies within whatever datacenter the application was deployed into. Please see the [Lighthouse documentation](https://github.xxxxxxx.net/pages/xxxxx/lighthouse/) for more information on how to leverage runtime discovery of dependencies.
 
 <h3 id="manifest-unit-resources" class="linkable">
   Resources
@@ -1947,7 +1947,7 @@ provisioning is needed (i.e. S3).
       description: image storage
 ```
 
-All resources must define a uri associated with it. Because a uri can be different between namespaces it is defined under the plans stanze. A use case for this is using a different bucket between qa and dev.
+All resources must define a URI associated with it. Because a URI can be different between namespaces it is defined under the plans stanze. A use case for this is using a different bucket between qa and dev.
 
 ```
 plans:
@@ -2014,15 +2014,15 @@ plans:
     schedule: "*/30 * * * *"
 ```
 
-The more powerful cron expression is typically useful when you require a job to run at a specific point in the day, perhaps to match a business scheudle or similar.
+The more powerful cron expression is typically useful when you require a job to run at a specific point in the day, perhaps to match a business schedule or similar.
 
 <h3 id="manifest-unit-workflows" class="linkable">
   Workflows
 </h3>
 
-Workflows are a core concept in *Nelson*: they represent the sequence of actions that should be conducted for a single deployment `unit`. Whilst users cannot define their own workflows in an arbitrary fashion, each and every `unit` has the chance to reference an alternitive workflow by its name. However, at the time of this writting there is only a single workflow (referenced as `magnetar`) for all `units`. The `magnetar` workflow first replicates the the required container to the target datacenter, and then attempts to launch the `unit` using the datacenters pre-configured scheduler. Broadly speaking this should be sufficient for the majority of deployable units.
+Workflows are a core concept in *Nelson*: they represent the sequence of actions that should be conducted for a single deployment `unit`. Whilst users cannot define their own workflows in an arbitrary fashion, each and every `unit` has the chance to reference an alternative workflow by its name. However, at the time of this writing there is only a single workflow (referenced as `magnetar`) for all `units`. The `magnetar` workflow first replicates the the required container to the target datacenter, and then attempts to launch the `unit` using the datacenters pre-configured scheduler. Broadly speaking this should be sufficient for the majority of deployable units.
 
-If users require a specilized workflow, please contact the *Nelson* team to discuss your requirements.
+If users require a specialized workflow, please contact the *Nelson* team to discuss your requirements.
 
 <h3 id="manifest-unit-expiration-policies" class="linkable">
   Expiration Policies
@@ -2065,13 +2065,13 @@ Nelson does not support manual cleanup, by design. All deployed stacks exist on 
 
 Alerting is defined per unit, and then deployed for each stack that is created for that unit. *Nelson* is not tied to a particular alerting system, and as with the integrations with the cluster managers, *Nelson* can support integration with multiple monitoring and alerting backends. At the time of writing, *Nelson* only supports [Prometheus](https://prometheus.io/) as a first-class citizen. This is a popular monitoring and alerting tool, with good throughput performance that should scale for the majority of use cases.
 
-From a design perspective, *Nelson* is decoupled from the actual runtime, and is not in the "hot path" for alerting. Instead, *Nelson* acts as a facilitator (like all good captins) and will write out the specified alerting rules to keys in the Consul for the datacenter in question. In turn, it is expected that the operators have setup [consul-template](https://github.com/hashicorp/consul-template) (or similar) to respond to the update of the relevant keys, and write out the appropriate configuration file. In this way, Nelson delegates the actual communication / implementation of how the rules are ingested to datacenter operations.
+From a design perspective, *Nelson* is decoupled from the actual runtime, and is not in the "hot path" for alerting. Instead, Nelson acts as a facilitator and will write out the specified alerting rules to keys in the Consul for the datacenter in question. In turn, it is expected that the operators have setup [consul-template](https://github.com/hashicorp/consul-template) (or similar) to respond to the update of the relevant keys, and write out the appropriate configuration file. In this way, Nelson delegates the actual communication / implementation of how the rules are ingested to datacenter operations.
 
 The following conventions are observed when dealing with alerts:
 
 1. Alerts are always defined for a particular unit.
 1. All alerts are applied to the unit in any namespace, except those specified by opt-outs in the plan.
-1. Notification rules must reference pre-existing notification groups, which are typically confiured by your systems administrator, based on organisational requirements.
+1. Notification rules must reference pre-existing notification groups, which are typically configured by your systems administrator, based on organizational requirements.
 
 Let's consider an example, that expands on the earlier explanations of the unit syntax:
 
@@ -2100,15 +2100,15 @@ units:
             expression: "avg(rate(rpc_durations_microseconds_count[5m])) by (job, service)"
 ```
 
-The observant reader will notice the `alerting.prometheus` dictionary that has been added. When using the support for Prometheus, *Nelson* allows you to specify the native Prometheus alert definition syntax inline with the rest of your manifest. You can use any valid Prometheus alert syntax, and the alert definitions will be automatically validated using the Prometheus binary before being accepted by *Nelson*.
+The observant reader will notice the `alerting.prometheus` dictionary that has been added. When using the support for Prometheus, Nelson allows you to specify the native Prometheus alert definition syntax inline with the rest of your manifest. You can use any valid Prometheus alert syntax, and the alert definitions will be automatically validated using the Prometheus binary before being accepted by *Nelson*.
 
-Whilst the alerting support directly exposes an underlying integration to the user-facing manifest API, we made the choice to expose the complete power of the underlying alerting system, simply because the use cases for montiroing are extremely varied, and having *Nelson* attempt to "translate" arbitrary syntax for a third-party monitoring system seem tedious and low value. We're happy with this trade off overall as organization change their monitoring infrastructure infrequently, so whilst its a "moving target" over time, it is slow moving.
+Whilst the alerting support directly exposes an underlying integration to the user-facing manifest API, we made the choice to expose the complete power of the underlying alerting system, simply because the use cases for monitoring are extremely varied, and having *Nelson* attempt to "translate" arbitrary syntax for a third-party monitoring system seem tedious and low value. We're happy with this trade off overall as organization change their monitoring infrastructure infrequently, so whilst its a "moving target" over time, it is slow moving.
 
 <h4 id="manifest-unit-alerting-syntax">
   Alert Syntax
 </h4>
 
-Upon first glace, the alert block in the manifest can seem confusing. Thankfully, there are only three sections a user needs to care about. The table below outlines the alert definitions.
+The alert block in the manifest can seem confusing. Thankfully, there are only three sections a user needs to care about. The table below outlines the alert definitions.
 
 <table class="table">
   <thead>
