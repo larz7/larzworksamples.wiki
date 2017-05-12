@@ -1,6 +1,14 @@
+
++++
+layout = "single"
+title  = "Reference"
+weight = 1
+menu   = "main"
++++
+
 <h1 id="api" class="page-header">REST API</h1>
 
-The Nelson service provides an extensive HTTP API. Most endpoints accept and return `application/json` representations.
+The Nelson service provides a fairly extensive HTTP API. Most endpoints accept and return `application/json` representations.
 
 <h2 id="api-overview" data-subheading-of="api">Overview</h2>
 
@@ -119,7 +127,7 @@ Nelson endpoints attempt to be good HTTP citizens and return appropriate 4xx sta
   <li><a href="#api-audit-list">List Events</a></li>
 </ol>
 
-List all the audit events, matching the query paramaters (if supplied).
+List all the audit events, matching the query parameters (if supplied).
 
 <h3 id="api-audit-list" class="linkable">
   List Events
@@ -151,7 +159,7 @@ GET /v1/audit
       <td><code>limit</code></td>
       <td><code>int</code></td>
       <td>No</td>
-      <td>The maximum number of events to retrun in a given response</td>
+      <td>The maximum number of events to return in a given response</td>
     </tr>
     <tr>
       <td><code>offset</code></td>
@@ -278,7 +286,7 @@ POST /v1/datacenters/:dcname/namespaces
 
 <h5>Response</h5>
 
-Succsessful completeion of this operation yeilds a `200` with empty response body.
+Successful completion of this operation yields a `200` with empty response body.
 
 <h2 id="api-lbs" data-subheading-of="api">Load Balancers</h2>
 
@@ -293,7 +301,7 @@ Succsessful completeion of this operation yeilds a `200` with empty response bod
   List Load Balancers
 </h3>
 
-Listing the available loadbalancers in a given namespace displays all the associated routes for that load balancers, and optionally (depending on the load balancer backend in use), the externally accessible URL.
+Listing the available load balancers in a given namespace displays all the associated routes for that load balancers, and optionally (depending on the load balancer backend in use), the externally accessible URL.
 
 ```
 GET /v1/loadbalancers
@@ -377,7 +385,7 @@ POST /v1/loadbalancers
 
 ##### Response
 
-Succsessful completeion of this operation yeilds a `200` with empty response body.
+Successful completion of this operation yields a `200` with empty response body.
 
 <h3 id="api-lbs-down" class="linkable">
   Destroy Load Balancer
@@ -393,7 +401,7 @@ DELETE /v1/loadbalancers/:guid
 
 ##### Response
 
-Succsessful completeion of this operation yeilds a `200` with empty response body.
+Successful completion of this operation yields a `200` with empty response body.
 
 <h2 id="api-misc" data-subheading-of="api">Misc</h2>
 
@@ -472,7 +480,7 @@ POST /v1/lint
   Lint Template
 </h3>
 
-The service can verify if a supplied Consul template will render or not in the container.  A template is uploaded with the name of its unit and a set of resources.  The template is rendered with a vault token appropriate to the unit and resources, along with all the `NELSON_` environment variables.  If the template renders successfully, a successful status is returned.  If the template can't be rendered, the errors are displayed so the developer can fix them before deploying the unit.
+The service can verify if a supplied Consul template will render or not in the container.  A template is uploaded with the name of its unit and a set of resources.  The template is rendered with a vault token appropriate to the unit and resources, along with all the `NELSON_` environment variables. If the template renders successfully, a successful status is returned.  If the template can't be rendered, the errors are displayed so the developer can fix them before deploying the unit.
 
 ```
 POST /v1/validate-template
@@ -538,7 +546,7 @@ On failure, a 400 with `details` and `message`:
   List Cleanup Policies
 </h3>
 
-List the available cleanup policies availalbe in this instance of Nelson
+List the available cleanup policies available in this instance of Nelson
 
 ```
 GET /v1/cleanup-policies
@@ -549,7 +557,7 @@ GET /v1/cleanup-policies
 ```
 [
   {
-    "description": "retains forever, or until someone manutally decommisions",
+    "description": "retains forever, or until someone manually decommissions",
     "policy": "retain-always"
   },
   ...
@@ -560,7 +568,7 @@ GET /v1/cleanup-policies
 
 Services for comparing the list of routable services that are registered in Nelson with those that are actively running within the runtime environment for all data centers, managed by the scheduler.  For running units that aren't registered in Nelson, we also track such services that are either manual deployments or otherwise not expected to be nelson-aware.
 
-Reconciliation runs as an asynchronous background task which executes at a cadence specified by the `reconciliation.cadence` key in the Nelson configuration.  When reconciliation occurs, conflicts are gathered and stored in memory, for later reference with no further action being taken.  As such, this functionality is currently provided for monitoring/troubleshooting.  Once programatically-actionable classes of conflicts have been identified, the automating reconciliation for these cases will be considered.
+Reconciliation runs as an asynchronous background task which executes at a cadence specified by the `reconciliation.cadence` key in the Nelson configuration.  When reconciliation occurs, conflicts are gathered and stored in memory, for later reference with no further action being taken.  As such, this functionality is currently provided for monitoring/troubleshooting.  Once programmatically-actionable classes of conflicts have been identified, the automating reconciliation for these cases will be considered.
 
 ```
 GET /v1/reconciliation
@@ -765,9 +773,9 @@ GET /v1/repos/:org/:repo/releases
 [
   {
     "timestamp": "2016-06-28T20:01:40.091Z",
-    "release_url": "https://nelson-beta.xxxxx.net/v1/releases/990",
-    "slug": "iptv/howdy",
-    "github_html_url": "https://github.xxxxx.net/iptv/howdy/releases/tag/0.38.131",
+    "release_url": "https://nelson-beta.xxxx.net/v1/releases/990",
+    "slug": "xxxxx/howdy",
+    "github_html_url": "https://github.xxxxxx.net/xxxxx/howdy/releases/tag/0.38.131",
     "version": "0.38.131",
     "id": 990,
     "deployments": [
@@ -776,7 +784,7 @@ GET /v1/repos/:org/:repo/releases
         "timestamp": "2016-06-28T20:02:26.810Z",
         "description": "provides the server component of the 'howdy' demo",
         "unit_id": 2,
-        "deployment_url": "https://nelson-beta.xxxxx.net/v1/deployments/2aa6e4c0295d",
+        "deployment_url": "https://nelson-beta.xxxxxx.net/v1/deployments/2aa6e4c0295d",
         "hash": "i5hbv0bd",
         "id": 3,
         "status": "deploying",
@@ -788,7 +796,7 @@ GET /v1/repos/:org/:repo/releases
         "timestamp": "2016-06-28T20:01:40.370Z",
         "description": "example batch job\n",
         "unit_id": 3,
-        "deployment_url": "https://nelson-beta.xxxxx.net/v1/deployments/5555d15b54a4",
+        "deployment_url": "https://nelson-beta.xxxxxx.net/v1/deployments/5555d15b54a4",
         "hash": "o6sbrepj",
         "id": 2,
         "status": "deploying",
@@ -1044,7 +1052,7 @@ POST /v1/deployments
   Redeploy
 </h3>
 
-Sometimes it is nessicary to redeploy an exist stack. In this event, simply `POST` an empty body to the following API:
+Sometimes it is necessary to redeploy an exist stack. In this event, simply `POST` an empty body to the following API:
 
 ```
 POST /v1/deployments/:guid/redeploy
@@ -1054,7 +1062,7 @@ POST /v1/deployments/:guid/redeploy
   Redeploy
 </h3>
 
-Sometimes it is nessicary to reverse and in progress traffic shift. In this event, simply `POST` an empty body to the following API:
+Sometimes it is necessary to reverse and in progress traffic shift. In this event, simply `POST` an empty body to the following API:
 
 ```
 POST /v1/deployments/:guid/trafficshift/reverse
@@ -1065,7 +1073,7 @@ POST /v1/deployments/:guid/trafficshift/reverse
   Inspect Logs
 </h3>
 
-Collect the entire log of workflow execution as Nelson processed it, for a given stack deployment. The workflow log allows the caller to see exactly what Nelson did on the users behalf, without requiring access to the Nelson server. The response includes every log line, and an `offset` that allows the caller to only recieve a subset of the log output.
+Collect the entire log of workflow execution as Nelson processed it, for a given stack deployment. The workflow log allows the caller to see exactly what Nelson did on the users behalf, without requiring access to the Nelson server. The response includes every log line, and an `offset` that allows the caller to only receive a subset of the log output.
 
 ```
 GET /v1/deployments/:guid/logs
@@ -1143,7 +1151,7 @@ POST /listener
 
 <h1 id="cli" class="page-header">Command Line</h1>
 
-For instalation instructions, see the [user guide](index.html#user-guide) section. This reference covers the set of operations supplied by the CLI.
+For installation instructions, see the [user guide](index.html#user-guide) section. This reference covers the set of operations supplied by the CLI.
 
 <h2 id="cli-system" data-subheading-of="cli">System Operations</h2>
 
@@ -1157,19 +1165,19 @@ Who are you currently logged in as and to which server? Just ask! This is useful
 
 ```
 λ nelson whoami
-===>> Currently logged in as xxxxxxx @ https://nelson.xxxxxx.net
+===>> Currently logged in as xxxxxx @ https://nelson.xxxxxx.net
 ```
 
 <h3 id="cli-system-cleanup" class="linkable">
   Cleanup Policies
 </h3>
 
-When you need to know what cleanup policies are available on this instance of Nelson, run the following:
+When you need to know what cleanup policies are available on this instance of *Nelson*, run the following:
 
 ```
 λ nelson system cleanup-policies
 POLICY                     DESCRIPTION
-retain-always              retains forever, or until someone manutally decommisions
+retain-always              retains forever, or until someone manually decommissions
 retain-latest              retains the latest version
 retain-active              retains all active versions; active is an incoming dependency
 retain-latest-two-feature  retains the latest two feature versions, i.e. 2.3.X and 2.2.X
@@ -1180,7 +1188,7 @@ retain-latest-two-major    retains the latest two major versions, i.e. 2.X.X and
   Login
 </h3>
 
-When logging into *Nelson*, there are a variety of options and ways in which to use the command line. Generally speaking, it is recomended that the Github PAT that you setup during the installation is set to the environment variables `GITHUB_TOKEN`, but if you dont want to do that, supplying it explicitly is also supported. Typical usage would look like this:
+When logging into *Nelson*, there are a variety of options and ways in which to use the command line. Generally speaking, it is recommended that the Github PAT that you setup during the installation is set to the environment variables `GITHUB_TOKEN`, but if you don't want to do that, supplying it explicitly is also supported. Typical usage would look like this:
 
 ```
 # read token from environment variable GITHUB_TOKEN, but supply explicit host
@@ -1273,19 +1281,19 @@ The `unit list` subcommand comes with a variety of switches and options, for you
   </tbody>
 </table>
 
-These options can be combined or ommitted in a variety of ways:
+These options can be combined or committed in a variety of ways:
 
 ```
 # show the units deployed in a given datacenter
 λ nelson units list --namespaces dev --datacenters us-west-2
 
-# show the units availabe in several datacenters
+# show the units available in several datacenters
 λ nelson units list -ns dev --datacenters us-west-2,us-west-1
 
-# show the units availabe in all datacenters for a given namespace
+# show the units available in all datacenters for a given namespace
 λ nelson units list --namespaces dev
 
-# show the units availabe in all datacenters for a given namespace and status
+# show the units available in all datacenters for a given namespace and status
 λ nelson units list --namespaces dev --statuses deploying,active,deprecated
 
 # show the units that have been terminated by nelson in a given namespace
@@ -1304,7 +1312,7 @@ If you know the GUID of the unit you're interested in, you can actually get a mu
 
 <h2 id="cli-stacks" data-subheading-of="cli">Stack Operations</h2>
 
-The primary operation most users will want the CLI for is to find a stack that was recently deployed. With this in mind there are a variety of opertions available for stacks.
+The primary operation most users will want the CLI for is to find a stack that was recently deployed. With this in mind there are a variety of operations available for stacks.
 
 <h3 id="cli-stacks-listing" class="linkable">
   Listing
@@ -1357,7 +1365,7 @@ The `stack list` subcommand also comes with a variety of switches and options, f
   </tbody>
 </table>
 
-These options can be combined or ommitted in a variety of ways:
+These options can be combined or committed in a variety of ways:
 
 ```
 # show the stacks deployed in a given datacenter
@@ -1366,10 +1374,10 @@ These options can be combined or ommitted in a variety of ways:
 # show the stacks availabe in several datacenters
 λ nelson stacks list --namespaces dev --datacenters us-west-2,us-west-1
 
-# show the stacks availabe in all datacenters for a given namespace
+# show the stacks available in all datacenters for a given namespace
 λ nelson stacks list --namespaces dev
 
-# show the stacks availabe in all datacenters for a given namespace and status
+# show the stacks available in all datacenters for a given namespace and status
 λ nelson stacks list --namespaces dev --statuses deploying,ready,deprecated
 
 # show the stacks that have been terminated by nelson in a given namespace
@@ -1439,7 +1447,7 @@ The logs indicate exactly what Nelson executed, and any internal errors that hap
   Runtime
 </h3>
 
-Nelson can tell you about what it has logically done, and about its internal state. While this is most frequently useful, during debugging you might want to know the *actual* status of something in the runtime you asked Nelson to deploy your application too. In this case, the `runtime` command becomes useful, as it will fetch information from the scheudler and from consul as to the **current** state of your application.
+Nelson can tell you about what it has logically done, and about its internal state. While this is most frequently useful, during debugging you might want to know the *actual* status of something in the runtime you asked Nelson to deploy your application too. In this case, the `runtime` command becomes useful, as it will fetch information from the scheduler and from consul as to the **current** state of your application.
 
 ```
 λ ./bin/nelson stacks runtime f81c7a504bf6
@@ -1495,7 +1503,7 @@ The `-k4` tells the `sort` command to order the output by the forth column. This
   Filtering Tables
 </h3>
 
-Sometimes you might want to just find a specific line in a larger table (perhaps to see if something was terminated, for example). Whilst `grep` will work just fine, it is often useful to retain the headers for each column so you know what you're looking at. This can easily be achived with `awk`:
+Sometimes you might want to just find a specific line in a larger table (perhaps to see if something was terminated, for example). Whilst `grep` will work just fine, it is often useful to retain the headers for each column so you know what you're looking at. This can easily be achieved with `awk`:
 
 ```
 λ nelson units list -ns dev -d us-west-2 | awk 'NR==1 || /batch/'
@@ -1506,11 +1514,11 @@ Sometimes you might want to just find a specific line in a larger table (perhaps
 
 <h1 id="manifest" class="page-header">Manifest Settings</h1>
 
-The manifest is the primary method to control paramaters about your deployment: what it should be called, how big it should be, where it should be deployed too etc etc.
+The manifest is the primary method to control parameters about your deployment: what it should be called, how big it should be, where it should be deployed too etc etc.
 
 <h2 id="datacenters" data-subheading-of="manifest">Datacenters</h2>
 
-Given that not all resources may be avalible in all datacenters, *Nelson* understands that you may at times want to be picky about which particular datacenters you deploy your *units* into. With this in mind, *Nelson* supplies the ability to whitelist and blacklist certain datacenters.
+Given that not all resources may be available in all datacenters, *Nelson* understands that you may at times want to be picky about which particular datacenters you deploy your *units* into. With this in mind, *Nelson* supplies the ability to whitelist and blacklist certain datacenters.
 
 ```
 datacenters:
@@ -1519,7 +1527,7 @@ datacenters:
     - redding
 ```
 
-In this example, using `only` forms a whitelist. This would only deploy to our ficticious `portland` and `redding` datacenters.
+In this example, using `only` forms a whitelist. This would only deploy to our fictitious `portland` and `redding` datacenters.
 
 ```
 datacenters:
@@ -1531,7 +1539,7 @@ Using the `except` keyword forms a blacklist, meaning that this deployment would
 
 <h2 id="manifest-namespaces" data-subheading-of="manifest">Load Balancers</h2>
 
-Load balacners are another top-level manifest decleration. For an overview of the LB functionaltiy, see the [usage guide](index.html#user-guide-lbs). LBs are first declared logically, with the following block:
+Load balancers are another top-level manifest declaration. For an overview of the LB functionality, see the [usage guide](index.html#user-guide-lbs). LBs are first declared logically, with the following block:
 
 ```
 loadbalancers:
@@ -1560,22 +1568,22 @@ Depending on the backend in use (e.g. AWS), various fields in the `plan` will be
 Namespaces represent virtual "worlds" within the shared computing cluster. From a manifest specification perspective, there are a few interesting things that *Namespaces* enable.
 
 <h3 id="manifest-namespace-sequencing" class="linkable">
-  Commiting
+  Committing
 </h3>
 
-During a release event each unit will only be deployed into the default namespace (this is usually `dev`). After the initial release the unit can be deployed into other namespaces by "commiting" it. This is done via the Nelson API which is documented above, or using the `nelson unit commit`.
+During a release event each unit will only be deployed into the default namespace (this is usually `dev`). After the initial release the unit can be deployed into other namespaces by "committing" it. This is done via the Nelson API which is documented above, or using the `nelson unit commit`.
 
-In an ideal world, whatever system you use for testing or validation, the user would integrate with the Nelson API so that applications can be automatically commited from namespace to namespace.
+In an ideal world, whatever system you use for testing or validation, the user would integrate with the Nelson API so that applications can be automatically committed from namespace to namespace.
 
 <h2 id="manifest-plans" data-subheading-of="manifest">Plans</h2>
 
-When deploying a unit in a given namespace, it is highly probable that the `unit` may require different resource capacity in each target namespace. For example, a unit in the `dev` namespace is unlikely to need the same resources that the same service in a high-scale `production` namespace would need. This is where plans come in, they define resource requirements, contstraints, and environment variables.
+When deploying a unit in a given namespace, it is highly probable that the `unit` may require different resource capacity in each target namespace. For example, a unit in the `dev` namespace is unlikely to need the same resources that the same service in a high-scale `production` namespace would need. This is where plans come in, they define resource requirements, constraints, and environment variables.
 
 <h3 id="manifest-plan-specification" class="linkable">
   Plan Specification
 </h3>
 
-Plans define resource requirements, contstraints, and environment variables, and are applied to units in a given namespace. Take the following example:
+Plans define resource requirements, constraints, and environment variables, and are applied to units in a given namespace. Take the following example:
 
 ```
 plans:
@@ -1611,7 +1619,7 @@ As a quick note the `memory` field is expressed in megabytes, and the `cpu` fiel
   Deployment Matrix
 </h3>
 
-In order to provide experimention with different deployment configurations Nelson allows a unit to reference multiple plans for a single namespace. Think of it as a deployment matrix with the form: units x plans. Use cases range from providing different environment variables (for S3 paths) to cpu / memory requirements. In the example below, the unit `foobar` will be deployed twice in the dev namespace, once with `dev-plan-a` and once with `dev-plan-b`.
+In order to provide experimenting with different deployment configurations Nelson allows a unit to reference multiple plans for a single namespace. Think of it as a deployment matrix with the form: units x plans. Use cases range from providing different environment variables (for S3 paths) to cpu / memory requirements. In the example below, the unit `foobar` will be deployed twice in the dev namespace, once with `dev-plan-a` and once with `dev-plan-b`.
 
 ```
 plans:
@@ -1640,7 +1648,7 @@ namespaces:
   Environment Variables
 </h3>
 
-Given that every unit is deployed as a container, it is highly likley that configuration may need to be tweaked for deployment into each environment. For example, in the `dev` namespace, you might want a `DEBUG` logging level, but in the `production` namespace you might want only want `ERROR` level logging. To give a concrete example, lets consider the popular logging library [Logback](http://logback.qos.ch/), and a configuration snippet:
+Given that every unit is deployed as a container, it is highly likely that configuration may need to be tweaked for deployment into each environment. For example, in the `dev` namespace, you might want a `DEBUG` logging level, but in the `production` namespace you might want only want `ERROR` level logging. To give a concrete example, lets consider the popular logging library [Logback](http://logback.qos.ch/), and a configuration snippet:
 
 ```
 <?xml version="1.0" encoding="UTF-8"?>
@@ -1649,7 +1657,7 @@ Given that every unit is deployed as a container, it is highly likley that confi
 </included>
 ```
 
-In order to customise this log level on a per-namespace basis, one only needs to specify the environment variables in the unit specification of the namespace. Here's an example:
+In order to customize this log level on a per-namespace basis, one only needs to specify the environment variables in the unit specification of the namespace. Here's an example:
 
 ```
 plans:
@@ -1665,7 +1673,7 @@ namespaces:
           - dev-plan
 ```
 
-The `.nelson.yml` allows you to specify a dictionary of environment variables, so you can add as many as your application needs. **Never, ever add credentials using this mechinism**. Credentials or otherwise secret information should not be checked into your source repository in plain text. For information on credential handling, see [the credentials section of the user guide](index.html#user-guide-credentials).
+The `.nelson.yml` allows you to specify a dictionary of environment variables, so you can add as many as your application needs. **Never, ever add credentials using this mechanism**. Credentials or otherwise secret information should not be checked into your source repository in plain text. For information on credential handling, see [the credentials section of the user guide](index.html#user-guide-credentials).
 
 <h3 id="manifest-plan-health-checks" class="linkable">
   Scaling
@@ -1682,7 +1690,7 @@ plans:
       desired: 1
 ```
 
-At the time of writing *Nelson* does not support auto-scalling. Instead, *Neslon* relies on "overprovisioned" applications and cost savings in a converged infrastructure where the scheudling sub-systems know how to handle over-subscription.
+At the time of writing *Nelson* does not support auto-scaling. Instead, Nelson relies on "overprovisioned" applications and cost savings in a converged infrastructure where the scheduling sub-systems know how to handle over-subscription.
 
 <h3 id="manifest-plan-health-checks" class="linkable">
   Health Checks
@@ -1717,7 +1725,7 @@ namespaces:
        - dev-plan
 ```
 
-In this example, foobar service's `default` port will have an http health check that queries the path `/v1/status` every 2 seconds in the dev namespace. Below is an explaination of each field in the `health_checks` stanza:
+In this example, foobar service's `default` port will have an http health check that queries the path `/v1/status` every 2 seconds in the dev namespace. Below is an explanation of each field in the `health_checks` stanza:
 
 <table class="table table-striped">
   <thead>
@@ -1826,26 +1834,26 @@ The following is a simple example that configure both email and slack notificati
 
 
 ```
-notificiations:
+notifications:
   email:
     recipients:
-      - xxxx@one.xxxxxx.com
-      - xxxxx@one.xxxxxx.com
+      - xxxx@xxxx.xxxxxx.com
+      - xxxx@xxxx.xxxx.com
   slack:
     channels:
-      - infrastructure
-      - devops
+      - xxxxx
+      - xxxx
 ```
 
 <h2 id="units" data-subheading-of="manifest">Units</h2>
 
-A "unit" is a generic, atomic item of work that Nelson will attempt to push through one of its workflows (more on workflows later). Any given Unit represents something that can be deployed as a container, but that has distinct paramaters and requirements.
+A "unit" is a generic, atomic item of work that Nelson will attempt to push through one of its workflows (more on workflows later). Any given Unit represents something that can be deployed as a container, but that has distinct parameters and requirements.
 
 <h3 id="manifest-unit-ports" class="linkable">
   Ports
 </h3>
 
-Units can be run either as a long-running process (service) or periodically (job). While services are meant to be long running processes, jobs are either something that needs to be run on a re-occouring schedule, or something that needs to be run once and forgotten about. Jobs are essentially the opposite of long-lived services; they are inherently short-lived, batch-style workloads.
+Units can be run either as a long-running process (service) or periodically (job). While services are meant to be long running processes, jobs are either something that needs to be run on a re-occurring schedule, or something that needs to be run once and forgotten about. Jobs are essentially the opposite of long-lived services; they are inherently short-lived, batch-style workloads.
 
 Units that are meant to be long running typically expose a TCP port. A minimal example of a unit that exposes a port would be:
 
@@ -1856,7 +1864,7 @@ Units that are meant to be long running typically expose a TCP port. A minimal e
     - default->8080/http
 ```
 
-This represents a single service, that exposes HTTP on port `8080`. When declaring ports, the primary application port that is used for routing application traffic must be referred to as `default`. You can happily expose multiple ports, but only the `default` port will be used for automatic routing within the wider system. Any subsystem that wishes to use a non-default port can happily do so, but must handle any associated concerns. For example, one might expose a `monitoring` port that a specilized scheudler could call to collect metrics.
+This represents a single service, that exposes HTTP on port `8080`. When declaring ports, the primary application port that is used for routing application traffic must be referred to as `default`. You can happily expose multiple ports, but only the `default` port will be used for automatic routing within the wider system. Any subsystem that wishes to use a non-default port can happily do so, but must handle any associated concerns. For example, one might expose a `monitoring` port that a specialized scheduler could call to collect metrics.
 
 For completeness, here's a more complete example of a service unit that can be used in your `.nelson.yml`:
 
@@ -1908,7 +1916,7 @@ It's fairly straight forward syntactically, but lets clarify some of the semanti
   Dependencies
 </h3>
 
-For most units to be useful, it is very common to require another sub-system to successfully operate, and *Nelson* encodes this concept as `dependencies`. Dependencies need to be declared in the unit defintion as a logical requirement:
+For most units to be useful, it is very common to require another sub-system to successfully operate, and *Nelson* encodes this concept as `dependencies`. Dependencies need to be declared in the unit definition as a logical requirement:
 
 ```
 - name: foobar-service
@@ -1919,15 +1927,15 @@ For most units to be useful, it is very common to require another sub-system to 
     - ref: inventory@1.4
 ```
 
-The unit name of the dependency can typically be discovered using the *Nelson* CLI command `nelson units list`, which will display the logical dependencies available in the specified datacenter. If you declare a dependency on a system, it **must** exist in every namespace you are attempting to deploy into; in the event this is not the case, *Nelson* will fail to validate your manifest definition.
+The unit name of the dependency can typically be discovered using the Nelson CLI command `nelson units list`, which will display the logical dependencies available in the specified datacenter. If you declare a dependency on a system, it **must** exist in every namespace you are attempting to deploy into; in the event this is not the case, *Nelson* will fail to validate your manifest definition.
 
-Having multiple dependencies is common: typically a service or job might depend on a datastore, message queue or another service. Once declared in Nelson as a dependency, the appropriate [Lighthouse](https://github.xxxxxxx.net/pages/iptv/lighthouse/) data will also be pushed to the datacenter, which enables the user to dynamically resolve their dependencies within whatever datacenter the application was deployed into. Please see the [Lighthouse documentation](https://github.xxxxxxx.net/pages/xxxxx/lighthouse/) for more information on how to leverage runtime discovery of dependencies.
+Having multiple dependencies is common: typically a service or job might depend on a datastore, message queue or another service. Once declared in *Nelson* as a dependency, the appropriate [Lighthouse](https://github.xxxxxxx.net/pages/xxxx/lighthouse/) data will also be pushed to the datacenter, which enables the user to dynamically resolve their dependencies within whatever datacenter the application was deployed into. Please see the [Lighthouse documentation](https://github.xxxxxxx.net/pages/xxxxx/lighthouse/) for more information on how to leverage runtime discovery of dependencies.
 
 <h3 id="manifest-unit-resources" class="linkable">
   Resources
 </h3>
 
-In addition to depending on internal elements like databases and message queues, any given units can also depend on external services (such as Amazon S3, Google search etc) and are declared under the resources stanza. What makes `resources` different to `dependencies` is that they are explicitly global to the caller. Regardless of where you visit [google.com](https://www.google.com) from, you always access the same service from the callers perspective - the fact that [google.com](https://www.google.com) is globally distributed and co-located in many edge datacetners is entirely opaque.
+In addition to depending on internal elements like databases and message queues, any given units can also depend on external services (such as Amazon S3, Google search etc) and are declared under the resources stanza. What makes `resources` different to `dependencies` is that they are explicitly global to the caller. Regardless of where you visit [google.com](https://www.google.com) from, you always access the same service from the callers perspective - the fact that [google.com](https://www.google.com) is globally distributed and co-located in many edge datacenters is entirely opaque.
 
 <div class="alert alert-warning" role="alert">
   It is critical that as a user, you only leverage the <code>resources</code> block for external services. If the feature is abused for internal runtime systems, multi-region and data-locality will simply not work, and system QoS cannot be ensured.
@@ -1947,7 +1955,7 @@ provisioning is needed (i.e. S3).
       description: image storage
 ```
 
-All resources must define a URI associated with it. Because a URI can be different between namespaces it is defined under the plans stanze. A use case for this is using a different bucket between qa and dev.
+All resources must define a uri associated with it. Because a uri can be different between namespaces it is defined under the plans stanze. A use case for this is using a different bucket between qa and dev.
 
 ```
 plans:
@@ -2052,7 +2060,7 @@ Nelson manages the entire deployment lifecycle including cleanup. Deployment cle
     </tr>
     <tr>
       <td><code>retain-latest-two-feature</code></td>
-      <td>Ratin latest two feature is an alternative policy for jobs. It retains the latest two feature versions, i.e. 2.3.X and 2.2.X</td>
+      <td>Retain latest two feature is an alternative policy for jobs. It retains the latest two feature versions, i.e. 2.3.X and 2.2.X</td>
     </tr>
   </tbody>
 </table>
@@ -2063,7 +2071,7 @@ Nelson does not support manual cleanup, by design. All deployed stacks exist on 
   Alerting
 </h3>
 
-Alerting is defined per unit, and then deployed for each stack that is created for that unit. *Nelson* is not tied to a particular alerting system, and as with the integrations with the cluster managers, *Nelson* can support integration with multiple monitoring and alerting backends. At the time of writing, *Nelson* only supports [Prometheus](https://prometheus.io/) as a first-class citizen. This is a popular monitoring and alerting tool, with good throughput performance that should scale for the majority of use cases.
+Alerting is defined per unit, and then deployed for each stack that is created for that unit. Nelson is not tied to a particular alerting system, and as with the integrations with the cluster managers, Nelson can support integration with multiple monitoring and alerting backends. At the time of writing, Nelson only supports [Prometheus](https://prometheus.io/) as a first-class citizen. This is a popular monitoring and alerting tool, with good throughput performance that should scale for the majority of use cases.
 
 From a design perspective, *Nelson* is decoupled from the actual runtime, and is not in the "hot path" for alerting. Instead, Nelson acts as a facilitator and will write out the specified alerting rules to keys in the Consul for the datacenter in question. In turn, it is expected that the operators have setup [consul-template](https://github.com/hashicorp/consul-template) (or similar) to respond to the update of the relevant keys, and write out the appropriate configuration file. In this way, Nelson delegates the actual communication / implementation of how the rules are ingested to datacenter operations.
 
@@ -2108,7 +2116,7 @@ Whilst the alerting support directly exposes an underlying integration to the us
   Alert Syntax
 </h4>
 
-The alert block in the manifest can seem confusing. Thankfully, there are only three sections a user needs to care about. The table below outlines the alert definitions.
+Upon first glace, the alert block in the manifest can seem confusing. Thankfully, there are only three sections a user needs to care about. The table below outlines the alert definitions.
 
 <table class="table">
   <thead>
