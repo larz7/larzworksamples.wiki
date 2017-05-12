@@ -1,5 +1,5 @@
 ## Using Postman
-[Postman](https://www.getpostman.com) is an excellent tool to test APIs.  Perform the following steps to get started using Postman.
+[Postman](https://www.getpostman.com) is an excellent tool to test API calls.  Perform the following steps to get started using Postman.
 
   1. Device certs. Import the certificates into your keychain using the `.p12` file. If you need to re-create the `.p12` file, use the following command: `openssl pkcs12 -export -out certificate.p12 -inkey 0000xxxx_Cert2_key.pem -in 0000183D_Cert2.pem`, then run `open certificate.p12` and the KeyChain Utility will start the import process
   2. Import the `postman.json` collection into Postman
