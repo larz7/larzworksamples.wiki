@@ -621,9 +621,7 @@ Use this entry point to list creatives
 
 * **Sample Call:**
 
-  http://ads-ingestion:9000/transcodejobs/list?pageOffset=0&pageSize=100
-
-* **Notes:**
+  http://servername:9000/transcodejobs/list?pageOffset=0&pageSize=100
 
   ## Pagination Notes
 
@@ -631,11 +629,11 @@ Use this entry point to list creatives
   lastToken is more efficient than pageOffset if you're scrolling through pages
   sequentially.  You get 'lastToken' from the previously fetched page set.
 
-  Constraints:
+  ### Constraints
 
   transcodeState, blacklisted, path, and constraints are optional parameters that you
   can use to narrow the scope of the data returned.
 
-  Sorting:
+  ### Sorting
 
   sortBy and sortOrder are used to specify the sort order of the result set.
