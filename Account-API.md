@@ -1,5 +1,5 @@
-##Overview
-TBD
+## Overview
+The Account API details how the Account service retrieves user account information and passes the details to other web services.
 
 [insert diagram here]
 
