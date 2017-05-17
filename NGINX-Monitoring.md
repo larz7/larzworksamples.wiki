@@ -8,7 +8,7 @@ Note, this doc is only relevant to the NGINX commercial version (NGINX Plus) whi
 
 Use a layered approach to monitoring, starting from the application layer and moving down through process, server, hosting provider, external services, and user activity.  By monitoring the metrics listed here, we will get good coverage for both active and incipient problems.
 
-### 1.  Requests Per Second (RPS)
+### Requests Per Second (RPS)
 
 The essential job of NGINX is to serve content to client devices.  That content is delivered in response to requests from those clients, so it makes sense that the first metric we care about is **requests per second** - the rate at which NGINX is doing its job. 
 
@@ -19,22 +19,20 @@ Drops in RPS, on the other hand, can be signs of network connectivity issues or 
 Whatever the cause - significant changes in RPS are events you'll want to know about and investigate further.
 
   * **Monitor** requests per second (RPS) by sampling requests from [`ngx_http_stub_status_module`](http://nginx.org/en/docs/http/ngx_http_stub_status_module.html).
-  * **Set an alert** if RPS crosses a threshold based your traffic pattern.  We generally recommend a [historical threshold](how-to-set-alerts.md#historical-threshold) for cyclical metrics like RPS, but your needs may vary.  See [How to Set Alerts](how-to-set-alerts.md) for details on finding the right value.  It's best to set two alerts: one for abnormally high traffic, and one for abnormally low traffic.
+  * **Set an alert** if RPS crosses a threshold based your traffic pattern.  If a historical threshold is not set for cyclical metrics like RPS, set it up. It's best to set two alerts: one for abnormally high traffic, and one for abnormally low traffic.
 
-### 2.  Response Time
+### Response Time
 
 Response time measures how quickly requests are being handled - one of the primary indicators of application performance.
 
-  * **Monitor** response time by adding the [`$request_time`](an-in-depth-guide-to-nginx-metrics#request_time) variable to your nginx log configuration.  This measures the elapsed time for nginx to receive the full client request, process the request, and transmit the response.
-  * **Set an alert** if response time exceeds a fixed threshold that makes sense for your application.  Pick a baseline based on your site's observed performance, and fine-tune as needed.  Response time can fluctuate with changes in the pattern of requests to your site, so you may need to use a fairly loose threshold.  For additional coverage, if your monitoring tool supports it, you might consider adding alerts on median response time, 99th percentile response time, or response time for specific pages.
+  * **Monitor** response time by adding the '$request_time` variable to NGINX log configuration.  This measures the elapsed time for NGINX to receive the full client request, process the request, and transmit the response.
+  * **Set an alert** if response time exceeds a fixed threshold that makes sense for the application.  Select a baseline based on the site's observed performance, and fine tune as needed.  Response time can fluctuate with changes in the pattern of requests to your site, so you may need to use a fairly loose threshold.  For additional coverage, consider adding alerts on median response time, 99th percentile response time, or response time for specific pages.
 
-### 3.  Active Connections
+### Active Connections
 
-There is a (configurable) hard limit on the total number of [connections](an-in-depth-guide-to-nginx-metrics.md#connections) that nginx can handle.  It's important to know that limit and alert before the limit is reached.
+There is a configurable hard limit on the total number of connections that NGINX can handle. The limit is equal to the number of [`worker_connections`](http://nginx.org/en/docs/ngx_core_module.html#worker_connections) * [`worker_processes`](http://nginx.org/en/docs/ngx_core_module.html#worker_processes) in a NGINX configuration.  Once the limit is reached, connections will be dropped and users will see errors.  Note that this limit includes all connections (from clients and to upstream servers).
 
-The limit is equal to the # of [`worker_connections`](http://nginx.org/en/docs/ngx_core_module.html#worker_connections) * [`worker_processes`](http://nginx.org/en/docs/ngx_core_module.html#worker_processes) in your nginx configuration.  Once the limit is reached, connections will be dropped and users will see errors.  Note that this limit includes all connections (from clients and to upstream servers).
-
-  * **Monitor** active connections by reading [`Active connections`](an-in-depth-guide-to-nginx-metrics.md#active_connections) from [`ngx_http_stub_status_module`](http://nginx.org/en/docs/http/ngx_http_stub_status_module.html).
+  * **Monitor** active connections by reading `Active connections`from [`ngx_http_stub_status_module`](http://nginx.org/en/docs/http/ngx_http_stub_status_module.html).
   * **Set an alert** as your active connections approach the maximum connection limit.  We recommend setting the alert to 70% of the limit to give yourself room to adjust without setting off false positives.
   * **Monitor** both connections accepted and connections handled by reading [`accepts`](an-in-depth-guide-to-nginx-metrics.md#accepts) and [`handled`](an-in-depth-guide-to-nginx-metrics.md#handled) respectively from [`ngx_http_stub_status_module`](http://nginx.org/en/docs/http/ngx_http_stub_status_module.html).  Under normal circumstances, these should be equal.
   * **Set an alert** if [`handled`](an-in-depth-guide-to-nginx-metrics.md#handled) falls below [`accepts`](an-in-depth-guide-to-nginx-metrics.md#accepts) - this means that nginx is dropping connections before completion and is an indication that a resource limit has been reached.
