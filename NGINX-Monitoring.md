@@ -25,7 +25,7 @@ Whatever the cause - significant changes in RPS are events you'll want to know a
 
 Response time measures how quickly requests are being handled - one of the primary indicators of application performance.
 
-  * **Monitor** response time by adding the ['$request_time`] variable to NGINX log configuration.  This measures the elapsed time for NGINX to receive the full client request, process the request, and transmit the response.
+  * **Monitor** response time by adding the `'$request_time`` variable to NGINX log configuration.  This measures the elapsed time for NGINX to receive the full client request, process the request, and transmit the response.
   * **Set an alert** if response time exceeds a fixed threshold that makes sense for the application.  Select a baseline based on the site's observed performance, and fine tune as needed.  Response time can fluctuate with changes in the pattern of requests to your site, so you may need to use a fairly loose threshold.  For additional coverage, consider adding alerts on median response time, 99th percentile response time, or response time for specific pages.
 
 ### Active Connections
