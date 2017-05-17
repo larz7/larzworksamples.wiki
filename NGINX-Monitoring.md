@@ -25,7 +25,7 @@ Whatever the cause - significant changes in RPS are events you'll want to know a
 
 Response time measures how quickly requests are being handled - one of the primary indicators of application performance.
 
-  * **Monitor** response time by adding the > '$request_time` variable to NGINX log configuration.  This measures the elapsed time for NGINX to receive the full client request, process the request, and transmit the response.
+  * **Monitor** response time by adding the `$request_time` variable to NGINX log configuration.  This measures the elapsed time for NGINX to receive the full client request, process the request, and transmit the response.
   * **Set an alert** if response time exceeds a fixed threshold that makes sense for the application.  Select a baseline based on the site's observed performance, and fine tune as needed.  Response time can fluctuate with changes in the pattern of requests to your site, so you may need to use a fairly loose threshold.  For additional coverage, consider adding alerts on median response time, 99th percentile response time, or response time for specific pages.
 
 ### Active Connections
@@ -45,15 +45,15 @@ NGINX accepts connections very quickly, but in extremely high-traffic situations
   * **Monitor** the output of `netstat -s` for "SYNs to LISTEN sockets dropped” and "times the listen queue of a socket overflowed" values.
   * **Set an alert** if a backlog queue begins to form.  
 
-The connection queue size can be increased by modifying the `somaxconn` and `tcp_max_syn_backlog` kernel variables.  Details of those are beyond the scope of this article, but [this kernel.org documentaion](https://www.kernel.org/doc/Documentation/networking/ip-sysctl.txt) contains more information. 
+The connection queue size can be increased by modifying the `somaxconn` and `tcp_max_syn_backlog` kernel variables.  Details of those are beyond the scope of this article. [This kernel.org documentaion](https://www.kernel.org/doc/Documentation/networking/ip-sysctl.txt) contains more information. 
 
 ### Response Codes
 
 NGINX logs the [HTTP response code](http://en.wikipedia.org/wiki/List_of_HTTP_status_codes) returned for each request, and this can be a rich source of information about the health of both NGINX and your upstream servers. 
 
   * **Monitor** the NGINX access logs for the relative distribution of 2xx/3xx/4xx/5xx response codes.  Use this distribution to determine the typical fraction of 4xx and 5xx responses served by your site.
-  * **Set an alert** if the fraction of 5xx responses rises above a fixed threshold.  The appropriate threshold is very depending on the nature of your site, so you'll have to look at historical data to set an appropriate threshold.  Use the techniques in [How to Set Alerts](how-to-set-alerts.md); in particular: start with a relatively tight threshold, adjust the threshold if there are too many false alarms, and consider adding a grace period to ignore brief spikes.
-  * **Set an alert** if the fraction of 4xx responses rises above a fixed threshold.  In theory, a 4xx response is the user's fault, not the fault of your server.  However, if users are suddenly requesting missing pages, there's a good chance it's due to something you've done (or at least something you'd like to know about.)
+  * **Set an alert** if the fraction of 5xx responses rises above a fixed threshold.  The appropriate threshold is very depending on the nature of your site, so you'll have to look at historical data to set an appropriate threshold.  Start with a relatively tight threshold, adjust the threshold if there are too many false alarms, and consider adding a grace period to ignore brief spikes.
+  * **Set an alert** if the fraction of 4xx responses rises above a fixed threshold.
 
 ### Process Open File Handles
 
