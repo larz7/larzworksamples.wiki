@@ -1,6 +1,3 @@
-## Overview
-TBD
-
 ## Prerequisites
 Each package requires:
 
