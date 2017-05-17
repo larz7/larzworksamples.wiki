@@ -1,4 +1,4 @@
-## NGINX Monitoring
+## Overview
 
 NGINX is an open-source HTTP and reverse proxy server with high concurrency, high performance, and low memory usage. The following best practices are intended for DevOps teams monitoring a production NGINX deployment. The overall intent is to enable DevOps to detect problems more quickly, spot incipient / slow-burn issues before they become full-scale outages.
 
@@ -25,7 +25,7 @@ Whatever the cause - significant changes in RPS are events you'll want to know a
 
 Response time measures how quickly requests are being handled - one of the primary indicators of application performance.
 
-  * **Monitor** response time by adding the '$request_time` variable to NGINX log configuration.  This measures the elapsed time for NGINX to receive the full client request, process the request, and transmit the response.
+  * **Monitor** response time by adding the ['$request_time`] variable to NGINX log configuration.  This measures the elapsed time for NGINX to receive the full client request, process the request, and transmit the response.
   * **Set an alert** if response time exceeds a fixed threshold that makes sense for the application.  Select a baseline based on the site's observed performance, and fine tune as needed.  Response time can fluctuate with changes in the pattern of requests to your site, so you may need to use a fairly loose threshold.  For additional coverage, consider adding alerts on median response time, 99th percentile response time, or response time for specific pages.
 
 ### Active Connections
@@ -37,9 +37,9 @@ There is a configurable hard limit on the total number of connections that NGINX
   * **Monitor** both connections accepted and connections handled by reading [`accepts`](an-in-depth-guide-to-nginx-metrics.md#accepts) and [`handled`](an-in-depth-guide-to-nginx-metrics.md#handled) respectively from [`ngx_http_stub_status_module`](http://nginx.org/en/docs/http/ngx_http_stub_status_module.html).  Under normal circumstances, these should be equal.
   * **Set an alert** if [`handled`](an-in-depth-guide-to-nginx-metrics.md#handled) falls below [`accepts`](an-in-depth-guide-to-nginx-metrics.md#accepts) - this means that nginx is dropping connections before completion and is an indication that a resource limit has been reached.
 
-### 4.  Connection Backlog Queue
+### Connection Backlog Queue
 
-Nginx accepts connections very quickly, but in extremely high-traffic situations, a connection backlog can still happen at the system level (which is a distinct bottleneck from the application-level connection handling described in #3 above.)  When this occurs, new connections will be refused.
+NGINX accepts connections very quickly, but in extremely high-traffic situations, a connection backlog can still happen at the system level (which is a distinct bottleneck from the application-level connection handling described in #3 above.)  When this occurs, new connections will be refused.
 
   * **Monitor** the syslog for backlog-related error messages
   * **Monitor** the output of `netstat -s` for "SYNs to LISTEN sockets dropped” and "times the listen queue of a socket overflowed" values.
@@ -47,17 +47,17 @@ Nginx accepts connections very quickly, but in extremely high-traffic situations
 
 The connection queue size can be increased by modifying the `somaxconn` and `tcp_max_syn_backlog` kernel variables.  Details of those are beyond the scope of this article, but [this kernel.org documentaion](https://www.kernel.org/doc/Documentation/networking/ip-sysctl.txt) contains more information. 
 
-### 5.  Response Codes
+### Response Codes
 
-Nginx logs the [HTTP response code](http://en.wikipedia.org/wiki/List_of_HTTP_status_codes) returned for each request, and this can be a rich source of information about the health of both nginx and your upstream servers. 
+NGINX logs the [HTTP response code](http://en.wikipedia.org/wiki/List_of_HTTP_status_codes) returned for each request, and this can be a rich source of information about the health of both NGINX and your upstream servers. 
 
-  * **Monitor** the nginx access logs for the relative distribution of 2xx/3xx/4xx/5xx response codes.  Use this distribution to determine the typical fraction of 4xx and 5xx responses served by your site.
+  * **Monitor** the NGINX access logs for the relative distribution of 2xx/3xx/4xx/5xx response codes.  Use this distribution to determine the typical fraction of 4xx and 5xx responses served by your site.
   * **Set an alert** if the fraction of 5xx responses rises above a fixed threshold.  The appropriate threshold is very depending on the nature of your site, so you'll have to look at historical data to set an appropriate threshold.  Use the techniques in [How to Set Alerts](how-to-set-alerts.md); in particular: start with a relatively tight threshold, adjust the threshold if there are too many false alarms, and consider adding a grace period to ignore brief spikes.
   * **Set an alert** if the fraction of 4xx responses rises above a fixed threshold.  In theory, a 4xx response is the user's fault, not the fault of your server.  However, if users are suddenly requesting missing pages, there's a good chance it's due to something you've done (or at least something you'd like to know about.)
 
-### 6.  Process Open File Handles
+### Process Open File Handles
 
-Nginx uses a system [file descriptor](http://en.wikipedia.org/wiki/File_descriptor) for each connection it handles - one for each client and one for each upstream connection.  The number of simultaneous connections, therefore, cannot exceed the system's limit on open files.  When there are no more file handles available, nginx drop new connection requests.  
+NGINX uses a system [file descriptor](http://en.wikipedia.org/wiki/File_descriptor) for each connection it handles - one for each client and one for each upstream connection.  The number of simultaneous connections, therefore, cannot exceed the system's limit on open files.  When there are no more file handles available, nginx drop new connection requests.  
 
 The maximum number of open files can is defined in several places:
 
@@ -74,7 +74,7 @@ A note on increasing the limit:  If you change the system / user / process limit
 
 ### 7.  Process State
 
-Nginx spawns multiple OS processes - a master process and a separate process for each worker.  If you've enabled caching, there's an additional process for that too...("You get a process!  And you get a process!  And YOU get a process!")  It's critical to keep an eye on these processes and make sure they stay healthy.
+NGINX spawns multiple OS processes - a master process and a separate process for each worker.  If you've enabled caching, there's an additional process for that too...("You get a process!  And you get a process!  And YOU get a process!")  It's critical to keep an eye on these processes and make sure they stay healthy.
 
   * **Monitor** the uptime for each process through a process monitoring agent.  Uptime should be continuously-increasing so long as the process is active.
   * **Monitor** each process' status.  Possible states vary according to UNIX flavor, but generally are one of `Running`, `Sleeping`, `Idle`, `Defunct`/`Zombie`, or `Stopped`/`Exited`.
@@ -84,7 +84,7 @@ Nginx spawns multiple OS processes - a master process and a separate process for
 
 Complete server monitoring is topic beyond the scope of this guide, but we'll cover a few key high-level metrics.
 
-First, the big simple picture - you want to monitor each box's status.  Whether you're running nginx on dedicated hardware or a cloud-based VPS, your hosting provider will likely provide you with an overall status indication.
+First, the big simple picture - you want to monitor each box's status.  Whether running NGINX on dedicated hardware or a cloud-based VPS, your hosting provider will likely provide you with an overall status indication.
 
   * **Monitor** Server status.
   * **Set an alert** when the server leaves the "running" state.
@@ -109,9 +109,9 @@ Most servers are not constrained by network bandwidth, but if you do happen to o
 
 ### 11.  Server Disk Space
 
-Running out of disk space is a common source of "mystery" system failures.  Logs can grow rapidly during periods of high usage (or DDoS attacks) and if they eat up all available space, chaos can ensue.
+Running out of disk space is a common source of mystery system failures.  Logs can grow rapidly during periods of high usage (or DDoS attacks) and if they eat up all available space, chaos can ensue.
 
-  * **Monitor** available disk space.  If your system has multiple disks, it's particularly important to monitor partitions that contain logs, caches, or other mutable data.
+  * **Monitor** available disk space.  If a system has multiple disks, it's particularly important to monitor partitions that contain logs, caches, or other mutable data.
   * **Set an alert** if free space falls below a fixed threshold.  This can be a good place to use [escalating notifications](how-to-set-alerts.md#notification).  A reasonable rule of thumb is to generate a low-urgency alert (e.g. email message) when the disk is 70% full, and a high-urgency alert (e.g. SMS) when the disk is 90% full.
 
 ### 12.  Hosting Provider status.
@@ -147,7 +147,7 @@ We recommend monitoring static pages (that only nginx responds to) as well as dy
   * **Monitor** key pages for 2xx (successful) or 3xx (redirect) responses.  This should be done with an external HTML / ping service that contacts your nginx server.
   * **Set an alert** if response codes change or are otherwise not as-expected.  If possible, also use a substring test to verify that the response includes the correct content.
   * **Monitor** the request rate for key pages on your site, by looking for those pages in the nginx request log.
-  * **Set an alert** if request volume drops significantly.  You'll probably want to use a running average to smooth out spikes in user activity; the smaller your site, the more volatile traffic will be.  As a starting point, you might alert if the average request rate over the last 10 minutes, is 40% lower than the average over the preceeding 10 minutes.
+  * **Set an alert** if request volume drops significantly.  Use a running average to smooth out spikes in user activity. The smaller the site, the more volatile traffic will be.  As a starting point, alert if the average request rate over the last 10 minutes, is 40% lower than the average over the preceding 10 minutes.
 
 ## Lower-Level Alerts & Duplication
 
