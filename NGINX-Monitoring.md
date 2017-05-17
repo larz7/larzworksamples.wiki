@@ -1,32 +1,24 @@
 ## NGINX Monitoring
 
-NGINX is an open-source HTTP and reverse proxy server with high concurrency, high performance, and low memory usage. The following best practices are intended for monitoring a production NGINX deployment.  Note, the following is only relevant to the NGINX commercial version (NGINX Plus) which offers load balancing, session persistence, advanced management, and finer-grained monitoring metrics.  The intent is to enable DevOps to detect problems more quickly, spot incipient / slow-burn issues before they become full-scale outages.
+NGINX is an open-source HTTP and reverse proxy server with high concurrency, high performance, and low memory usage. The following best practices are intended for DevOps teams monitoring a production NGINX deployment. The overall intent is to enable DevOps to detect problems more quickly, spot incipient / slow-burn issues before they become full-scale outages.
 
-## Background Material
+Note, this doc is only relevant to the NGINX commercial version (NGINX Plus) which offers load balancing, session persistence, advanced management, and finer-grained monitoring metrics.  
 
-This guide can be read as-is and is designed to provide quick, actionable recommendations and best practices.
+## Essentials
 
-If you want to dig deeper, take a spin through [Zen and the Art of System Monitoring](zen-and-the-art-of-system-monitoring.md).  It will give you a systematic framework for thinking about system monitoring.
-
-Next, read [How to Set Alerts](how-to-set-alerts.md) to get a deeper understanding of how to build intelligent alerts and set notification thresholds properly.  The primary goal here is to minimize false alarms without missing real incidents.
-
-Finally, take a look at our [In-Depth Guide to NGINX Metrics](an-in-depth-guide-to-nginx-metrics.md).  Think of that as an addendum / appendix to this guide.  It examines the complete list of available nginx metrics, what exactly they measure, and what exactly they mean.
-
-## The 15 Essential Nginx Metrics to Monitor
-
-We recommend a [layered approach](zen-and-the-art-of-system-monitoring.md#layers) to monitoring, starting from the application layer and moving down through process, server, hosting provider, external services, and user activity.  By monitoring the metrics listed here, you'll get good coverage for both active and incipient problems with your nginx site.
+Use a layered approach to monitoring, starting from the application layer and moving down through process, server, hosting provider, external services, and user activity.  By monitoring the metrics listed here, we will get good coverage for both active and incipient problems.
 
 ### 1.  Requests Per Second (RPS)
 
-The essential job of nginx is to serve content to client devices.  That content is delivered in response to requests from those clients, so it makes sense that the first metric we care about is **requests per second** - the rate at which nginx is doing its job. 
+The essential job of NGINX is to serve content to client devices.  That content is delivered in response to requests from those clients, so it makes sense that the first metric we care about is **requests per second** - the rate at which NGINX is doing its job. 
 
-Spikes in RPS can indicate benign events (increased customer activity) or malignant ones (a DDoS attack).  A spike can also be connected to errors from upstream servers -- if nginx is load balancing a set of servers and those servers go down, nginx will return errors very quickly.  
+Spikes in RPS can indicate benign events (increased customer activity) or malignant ones (a DDoS attack).  A spike can also be connected to errors from upstream servers -- if NGINX is load balancing a set of servers and those servers go down, NGINX will return errors very quickly.  
 
 Drops in RPS, on the other hand, can be signs of network connectivity issues or saturation of an essential system resource like CPU or RAM.
 
 Whatever the cause - significant changes in RPS are events you'll want to know about and investigate further.
 
-  * **Monitor** requests per second (RPS) by sampling [`requests`](an-in-depth-guide-to-nginx-metrics.md#requests) from [`ngx_http_stub_status_module`](http://nginx.org/en/docs/http/ngx_http_stub_status_module.html).
+  * **Monitor** requests per second (RPS) by sampling requests from [`ngx_http_stub_status_module`](http://nginx.org/en/docs/http/ngx_http_stub_status_module.html).
   * **Set an alert** if RPS crosses a threshold based your traffic pattern.  We generally recommend a [historical threshold](how-to-set-alerts.md#historical-threshold) for cyclical metrics like RPS, but your needs may vary.  See [How to Set Alerts](how-to-set-alerts.md) for details on finding the right value.  It's best to set two alerts: one for abnormally high traffic, and one for abnormally low traffic.
 
 ### 2.  Response Time
