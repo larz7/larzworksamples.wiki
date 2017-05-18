@@ -7,7 +7,7 @@ The following are a few examples of my work at Verizon Media Services, including
 
 ![](https://github.com/larz7/larzworksamples/blob/master/images/e2.png)
 
-![](https://github.com/larz7/larzworksamples/blob/master/images/e5.png)
+![](https://github.com/larz7/larzworksamples/blob/master/images/e4.png)
 
 ![](https://github.com/larz7/larzworksamples/blob/master/images/e6.png)
 
