@@ -1,6 +1,6 @@
 ## Overview
 
-The following are standard uses for MemSQL Ops scripts in a software development environment. including installation.
+The following are standard uses for MemSQL scripts in a DevOps environment.
 
 ## Install DBs
 
