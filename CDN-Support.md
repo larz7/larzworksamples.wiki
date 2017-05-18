@@ -84,7 +84,7 @@ Example to update custom CDN settings:
             ]
         },
         {
-            "cdnTag": "oncue_prod_mobile_B",
+            "cdnTag": "xxxx_prod_mobile_B",
             "deviceID": [
                 "xxxxxxxx",
                 "xxxxxxxx"
