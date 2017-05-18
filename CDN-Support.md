@@ -103,13 +103,13 @@ Example to update carrier CDN settings:
     "id": "carrier",
     "metadata": [
         {
-            "cdnTag": "cdn_vz",
+            "cdnTag": "cdn_xxx",
             "carrier": [
                 "vz"
             ]
         },
         {
-            "cdnTag": "cdn_non_vz",
+            "cdnTag": "cdn_non_xxx",
             "carrier": [
                 "tmobile",
                 "att"
