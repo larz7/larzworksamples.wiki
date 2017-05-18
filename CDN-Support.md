@@ -46,7 +46,7 @@ If there is a hit in any stage of the search, the cdnTag found will be used and 
 The default CDN is the value defined in service config: xxxxx.xx.sdk.device.mobileCDN.default.  If the
 value is not found, the fall back is to prod_xxxx cdn tag.
 
-### How to lookup CDN settings in InventoryService
+### How to look up CDN settings in InventoryService
 
 To lookup current CDN settings, do a GET call to InventoryService:
 
