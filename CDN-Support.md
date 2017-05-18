@@ -105,14 +105,14 @@ Example to update carrier CDN settings:
         {
             "cdnTag": "cdn_xxx",
             "carrier": [
-                "vz"
+                "xxxxx"
             ]
         },
         {
             "cdnTag": "cdn_non_xxx",
             "carrier": [
-                "tmobile",
-                "att"
+                "xxxx",
+                "xxx"
             ]
         }
     ]
