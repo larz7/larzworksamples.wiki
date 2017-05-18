@@ -69,8 +69,8 @@ db.mongodb.username = "client-rw"
 db.mongodb.password = "dummypass"
 
 ```
-// http://stackoverflow.com/questions/29006887/mongodb-cr-authentication-failed
-mongo
+If you receive [authentication failed](// http://stackoverflow.com/questions/29006887/mongodb-cr-authentication-failed), try the following.
+
 use admin
 db.system.users.remove({})    <== removing all users
 db.system.version.remove({}) <== removing current version
