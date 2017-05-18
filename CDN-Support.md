@@ -17,7 +17,7 @@ Three types of CDN settings are supported to indicate what CDN tag should be use
 - default
    - the default CDN tag
 
-The settings is specified in Inventory under the CDN type.  You can look at current settings with a GET call to:
+The settings is specified in Inventory under the CDN type.  You can look at current settings through a GET call to:
 
 https://xxxxx-1-0.inventory.xxx.xxxx.com:8443/v2/artifact/cdn  (Example is for dev env)
 
