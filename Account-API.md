@@ -1,9 +1,6 @@
 ## Overview
 The Account API details how the Account service retrieves user account information and passes the details to other web services.
 
-[insert diagram here]
-
-
 ---
 <a name="getDevices"></a>
 ##Get all devices for a given account
