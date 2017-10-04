@@ -1,4 +1,4 @@
-## Overview
+## Overview of Intended Functionality
 IPTV will be transitioning to Alexa as speech recognition technology.  Alexa enables users to input voice commands from remote module to the Set Top Box (STB), replacing the legacy voice command system in use currently.  
 
 There are three distinct use case scenarios for the Alexa voice command system.
@@ -9,7 +9,22 @@ There are three distinct use case scenarios for the Alexa voice command system.
 
 Content searches use asset metadata to retrieve results.  For example, title, actors, plot synopsis, recommendations, etc.
 
-## Voice Commands
+## Alexa Companion App
+The Alexa Companion App is a free mobile App for iOS, Android and Fire Tablet that will serve as a link between the Amazon Alexa device (such as Echo) and the STB.<br>
+
+<img src="https://8tz2iw-dm2306.files.1drv.com/y4mb7kPf1tVA5a8GfpOf43MFUgN1ud_I-fwCShzuLrEZF8usMCns2TkM_7Ql15S20xJlaH5oNFrNJy0NuZgWM0zEtil-ooOAvUlFxdzcnroo8xU0JnRwc1mOlvAw6HALczSMXUIU1kEJwIluot-h8F5nzBoVt_56hxRT4OXBz45r8XNbK57OZn-wIbT02vLJXhzKU507SI_jeWM9qGVvYau7Q?width=1503&height=519&cropmode=none">
+
+Maestro is an orchestration layer that enables client apps (set-top box, mobile devices and the FiOS website) to interact the back end services.   Apps make calls into Maestro to perform various actions such as setup calls - bootup, auth, user preferences, account and device management. Maestro orchestrates all search and playback related APIs and provides client apps with the metadata about the content.
+Maestro receives all traffic from the client apps and invokes various downstream services to perform required operations. Each incoming request is modified to meet the needs of the downstream services and similarly, outgoing data is adjusted based on the client needs. Maestro thus decouples the apps from the back end services permitting each of them to function independently.
+## Video Skills Proxy 
+The Video Skill ecosystem consists of the following.
+*  **Customers** interacting with the Alexa device and the video services.
+* The **Video Skill API** is a schema containing the voice commands and converts them to directives (JSON messages) that are sent to Verizon voice skill
+*  AWS Lambda: A compute service offered by AWS that hosts the video skill code
+- Verizon Voice skill: this service is hosted in the AWS lambda. it received the messages from video skill API and sends them to VZ Services using the accessToken provided during authentication flow.
+## Integration
+
+### Voice Commands
 For a proof of concept, the search system is configured to function using the following voice commands.
 
 “_Tune to channel x_” (real-time)<br>
@@ -24,21 +39,13 @@ For a proof of concept, the search system is configured to function using the fo
 
 If functionality is not available for a given scenario (such as attempting to use fast forward during a live broadcast) the system response will be "_Functionality not available for this type of programming._" 
 
-## Alexa Companion App
-The Alexa Companion App is a free mobile App for iOS, Android and Fire Tablet that will serve as a link between the Amazon Alexa device (such as Echo) and the STB.<br>
-
-<img src="https://8tz2iw-dm2306.files.1drv.com/y4mb7kPf1tVA5a8GfpOf43MFUgN1ud_I-fwCShzuLrEZF8usMCns2TkM_7Ql15S20xJlaH5oNFrNJy0NuZgWM0zEtil-ooOAvUlFxdzcnroo8xU0JnRwc1mOlvAw6HALczSMXUIU1kEJwIluot-h8F5nzBoVt_56hxRT4OXBz45r8XNbK57OZn-wIbT02vLJXhzKU507SI_jeWM9qGVvYau7Q?width=1503&height=519&cropmode=none">
-
-Maestro is an orchestration layer that enables client apps (set-top box, mobile devices and the FiOS website) to interact the back end services.   Apps make calls into Maestro to perform various actions such as setup calls - bootup, auth, user preferences, account and device management. Maestro orchestrates all search and playback related APIs and provides client apps with the metadata about the content.
-Maestro receives all traffic from the client apps and invokes various downstream services to perform required operations. Each incoming request is modified to meet the needs of the downstream services and similarly, outgoing data is adjusted based on the client needs. Maestro thus decouples the apps from the back end services permitting each of them to function independently.
-## Integration
 
 The snapshot below shows the configuration page for the custom skills added by any third party developer.
 <img src="https://9tz2iw-dm2306.files.1drv.com/y4mSb8Ka_WNRDQ8eX2K-tfnqh-yZdPXNpTTyTytblkuGO-mbJtijyuWtiWGMxyHdWaT6HAWOBVpzIDL59WJMOo2u3ZOwCoVJTmvUWWv1bdu51aY9XIr2wyaf40OS5xVHTQ9QCifXQV3hMkjJFqhWpGMCr4WjJ9OsEut2sE3NNtlRak-6uY1AWibX7IuL8QhB_xo9Md--97MhAXx8OgTb_MiPA?width=806&height=1079&cropmode=none">
 
 * The **Authorization URL** is used by the Alexa Companion App to request the authorization code from the AuthServer.
-* The Redirect URLs are used by the AuthServer to redirect the user after a successful SSO login along with the authorization code.
-* The Access Token URI and the authorization code is used by Alexa Cloud to retrieve the access token and refresh token. 
+* The **Redirect URLs** are used by the AuthServer to redirect the user after a successful SSO login along with the authorization code.
+* The **Access Token URI** and the authorization code is used by Alexa Cloud to retrieve the access token and refresh token. 
 
 ### Auth Server
-ThAuthServer is used to provide authentication service (accessToken) for Alexa companion app/ Alexa Video Skill Service to communicate with the VZ services with the which in turn can communicate with the STB. It also provides the DB service for keeping track of the pairing between an Alexa device and an STB for each account.
+The AuthServer is used to provide authentication service (accessToken) for Alexa companion app/ Alexa Video Skill Service to communicate with the VZ services with the which in turn can communicate with the STB. It also provides the DB service for keeping track of the pairing between an Alexa device and an STB for each account.
