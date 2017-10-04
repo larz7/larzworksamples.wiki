@@ -1,12 +1,15 @@
-##Overview
-IPTV will be transitioning to Alexa as speech recognition technology.  Alexa enables users to input voice commands from remote module to the Set Top Box (STB), replacing the legacy voice command system in use currently.  There are three distinct use case scenarios for the Alexa voice command system.
+## Overview
+IPTV will be transitioning to Alexa as speech recognition technology.  Alexa enables users to input voice commands from remote module to the Set Top Box (STB), replacing the legacy voice command system in use currently.  
+
+There are three distinct use case scenarios for the Alexa voice command system.
 
 1. Functionality during real-time programming
 2. "Trick" functionality for Video On Demand (VOD)
 3. Searching across content (aka "assets")
 
-Content searches use asset metadata to retrieve results.  For example, title, actors, plot synopsis, recommendations, etc.)
+Content searches use asset metadata to retrieve results.  For example, title, actors, plot synopsis, recommendations, etc.
 
+## Voice Commands
 For a proof of concept, the search system is configured to function using the following voice commands.
 
 “_Tune to channel x_” (real-time)
