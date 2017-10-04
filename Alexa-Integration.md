@@ -66,6 +66,5 @@ Alexa expects events to be sent via AWS SNS framework. We are expected to create
 |----------|:-------------:|------:|
 | POWER_ON |  This event describes the device waking from an off or low power state, or an application launching. This event signals a customer's intent to use the device or service. | One time at event occurrence |
 | IN_USE |   This event describes discrete customer activity that can be considered active use. Remote control usage, a Channel Navigation, an Application Launched, Video Playback started, Transport Controls used, etc. These events should NOT be passive, like ‘video is playing’.   |   Once when state changes and once every 5 minutes if continued. |
-| IS_PLAYING
-(playing, paused) |This event describes that video playback is currently underway. This event at a minimum should include the IS_PLAYING flag, and optionally the state of the player (playing, paused). |    Once when state changes and every 30 minutes while player is active. |
-| POWER_OFF |    centered   |  One time at event occurrence |
+| IS_PLAYING (playing, paused) |This event describes that video playback is currently underway. This event at a minimum should include the IS_PLAYING flag, and optionally the state of the player (playing, paused). |    Once when state changes and every 30 minutes while player is active. |
+| POWER_OFF |    This event describes the device powering off/entering low power mode or application exit. This event signals a customer's intent to stop using the device or service. This is critical to releasing platform focus on Video devices and return to standard 'music' mode.   |  One time at event occurrence |
