@@ -27,7 +27,7 @@ If functionality is not available for a given scenario (such as attempting to us
 ## Alexa Companion App
 The Alexa Companion App is a free mobile App for iOS, Android and Fire Tablet that will serve as a link between the Amazon Alexa device (such as Echo) and the STB.<br>
 
-![](https://1drv.ms/i/s!AkkII7ayvFaZlHjvlRWOj2HxopZb)
+<img src="https://8tz2iw-dm2306.files.1drv.com/y4mb7kPf1tVA5a8GfpOf43MFUgN1ud_I-fwCShzuLrEZF8usMCns2TkM_7Ql15S20xJlaH5oNFrNJy0NuZgWM0zEtil-ooOAvUlFxdzcnroo8xU0JnRwc1mOlvAw6HALczSMXUIU1kEJwIluot-h8F5nzBoVt_56hxRT4OXBz45r8XNbK57OZn-wIbT02vLJXhzKU507SI_jeWM9qGVvYau7Q?width=1503&height=519&cropmode=none">
 
 Maestro is an orchestration layer that enables client apps (set-top box, mobile devices and the FiOS website) to interact the back end services.   Apps make calls into Maestro to perform various actions such as setup calls - bootup, auth, user preferences, account and device management. Maestro orchestrates all search and playback related APIs and provides client apps with the metadata about the content.
 Maestro receives all traffic from the client apps and invokes various downstream services to perform required operations. Each incoming request is modified to meet the needs of the downstream services and similarly, outgoing data is adjusted based on the client needs. Maestro thus decouples the apps from the back end services permitting each of them to function independently.
