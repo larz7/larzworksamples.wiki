@@ -15,7 +15,7 @@ The Video Skill ecosystem consists of the following.
 *  **Customers** interacting with the Alexa device and the video services.
 * The **Video Skill API** is a schema containing the [voice commands](https://github.com/larz7/larzworksamples/wiki/Alexa-Integration#voice-commands) and converts them to directives (JSON messages) that are sent to the Voice Skill Service.
 *  **AWS Lambda** is a cloud compute service offered by AWS that hosts the Video Skill Service code.
-* The **Voice Skill Service ** receives messages from the Video Skill API and sends them to Video Services using the accessToken provided during authentication flow.
+* The **Voice Skill Service** receives messages from the Video Skill API and sends them to Video Services using the accessToken provided during authentication flow.
 
 ### Voice Commands
 There are three distinct use case scenarios for the Alexa voice command system.
@@ -60,7 +60,9 @@ Alexa Cloud expects certain device state related information to be made aware of
 * Events inform Video which of potentially multiple services should get the request by knowing which is actively in use. This is critical for a predictable experience for customers, where their video requests are routed to the service they are currently using (they can always ask explicitly for another skill)
 * In the future, events will allow customers to select on screen items with voice. For example “show me popular comedies” could display a list of results which are sent to Alexa via a LIST_ACTIVE event. A customer voice selection would then choose from on screen items instead of the broad catalog.
 
-Alexa expects events to be sent via AWS SNS framework. We are expected to create a SNS topic and publish events from all Alexa capable STB's to this topic.
+Alexa expects events to be sent via the AWS SNS framework. We are expected to create a SNS topic and publish events from all Alexa capable STBs to this topic.
+
+### SNS Event Messages
 
 | Command   |     Description     |  Timing |
 |----------|-------------|------|
@@ -68,3 +70,6 @@ Alexa expects events to be sent via AWS SNS framework. We are expected to create
 | IN_USE |   This event describes discrete customer activity that can be considered active use. Remote control usage, a Channel Navigation, an Application Launched, Video Playback started, Transport Controls used, etc. These events should NOT be passive, like ‘video is playing’.   |   Once when state changes and once every 5 minutes if continued. |
 | IS_PLAYING (playing, paused) |This event describes that video playback is currently underway. This event at a minimum should include the IS_PLAYING flag, and optionally the state of the player (playing, paused). |    Once when state changes and every 30 minutes while player is active. |
 | POWER_OFF |    This event describes the device powering off/entering low power mode or application exit. This event signals a customer's intent to stop using the device or service. This is critical to releasing platform focus on Video devices and return to standard 'music' mode.   |  One time at event occurrence |
+
+### SNS Event API
+<ing src="https://99z2iw-dm2306.files.1drv.com/y4m_Tp9ykOT1ij7Fxo_qd5WwzMcH0qhT5U2UeMlSBT7EOZIqN57Zhjj1JvfL8wdOOw42XQhZR7cIolKO8O-vdVUcqdOmKEb9EnIcepFj6NrjQnZiYrFVomOuTJslOcx3IoDqDfWlPvGfKy-NDfNYuVWbV-ROZQs6zR0XsV5covQ_0-hrIR6yXzfmpj1VKNWomBcicqjNNbZ8rk6kJwQmMKISQ?width=469&height=168&cropmode=none">
