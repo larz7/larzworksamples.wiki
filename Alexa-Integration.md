@@ -18,6 +18,12 @@ The Video Skill ecosystem consists of the following.
 * The **Voice Skill Service ** receives messages from the Video Skill API and sends them to Video Services using the accessToken provided during authentication flow.
 
 ### Voice Commands
+There are three distinct use case scenarios for the Alexa voice command system.
+
+1. Functionality during real-time programming
+2. Trick functionality for Video On Demand (VOD)
+3. Searching across content (aka "assets")
+
 For a proof of concept, the search system is configured to function using the following voice commands.
 
 “_Tune to channel x_” (real-time)<br>
@@ -30,13 +36,7 @@ For a proof of concept, the search system is configured to function using the fo
 “_increase volume_” (real-time, VOD)<br>
 "_search for..._" (content search)<br>
 
-There are three distinct use case scenarios for the Alexa voice command system.
-
-1. Functionality during real-time programming
-2. "Trick" functionality for Video On Demand (VOD)
-3. Searching across content (aka "assets")
-
-Content searches use asset metadata to retrieve results.  For example, title, actors, plot synopsis, recommendations, etc.
+Note: content searches use asset metadata to retrieve results.  For example, title, actors, plot synopsis, recommendations, etc.
 
 If functionality is not available for a given scenario (such as attempting to use fast forward during a live broadcast) the system response will be "_Functionality not available for this type of programming._" 
 
@@ -55,7 +55,7 @@ The AuthServer is used to provide authentication service (accessToken) for Alexa
 ### Eventing
 Alexa Cloud expects certain device state related information to be made aware of in the form of "Events" for the following reasons:
 
-* Events helps identify that the customer is using video devices/services, which allows us to bias ambiguous customer requests towards video (and away from music). E.g, ‘play Frozen’ could be the soundtrack or the movie. With events, it will resolve to the movie.
+* Events help verify the customer is using Video Services, which allows us to bias ambiguous customer requests towards video (and away from music). E.g, ‘play Frozen’ could be the soundtrack or the movie. With events, it will resolve to the movie.
 * Events inform Alexa’s platform to route transport commands through to Video services, rather than taking action on the Alexa device itself. While your video service/device is active, ‘Alexa pause’ will send the request to you instead of the Echo device.
 * Events inform Video which of potentially multiple services should get the request by knowing which is actively in use. This is critical for a predictable experience for customers, where their video requests are routed to the service they are currently using (they can always ask explicitly for another skill)
 * In the future, events will allow customers to select on screen items with voice. For example “show me popular comedies” could display a list of results which are sent to Alexa via a LIST_ACTIVE event. A customer voice selection would then choose from on screen items instead of the broad catalog.
