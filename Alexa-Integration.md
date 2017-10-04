@@ -1,7 +1,5 @@
 ##### Table of Contents  
-[Headers](#headers)  
-[Emphasis](#emphasis)  
-...snip...    
+[Overview of Functionality](## Overview of Functionality)  
 <a name="headers"/>
 
 ## Overview of Functionality
