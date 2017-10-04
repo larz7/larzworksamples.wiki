@@ -31,3 +31,6 @@ The Alexa Companion App is a free mobile App for iOS, Android and Fire Tablet th
 
 Maestro is an orchestration layer that enables client apps (set-top box, mobile devices and the FiOS website) to interact the back end services.   Apps make calls into Maestro to perform various actions such as setup calls - bootup, auth, user preferences, account and device management. Maestro orchestrates all search and playback related APIs and provides client apps with the metadata about the content.
 Maestro receives all traffic from the client apps and invokes various downstream services to perform required operations. Each incoming request is modified to meet the needs of the downstream services and similarly, outgoing data is adjusted based on the client needs. Maestro thus decouples the apps from the back end services permitting each of them to function independently.
+## Integration
+
+<img src="https://9tz2iw-dm2306.files.1drv.com/y4mSb8Ka_WNRDQ8eX2K-tfnqh-yZdPXNpTTyTytblkuGO-mbJtijyuWtiWGMxyHdWaT6HAWOBVpzIDL59WJMOo2u3ZOwCoVJTmvUWWv1bdu51aY9XIr2wyaf40OS5xVHTQ9QCifXQV3hMkjJFqhWpGMCr4WjJ9OsEut2sE3NNtlRak-6uY1AWibX7IuL8QhB_xo9Md--97MhAXx8OgTb_MiPA?width=806&height=1079&cropmode=none">
