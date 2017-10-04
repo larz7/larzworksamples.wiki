@@ -12,7 +12,7 @@ Content searches use asset metadata to retrieve results.  For example, title, ac
 ## Voice Commands
 For a proof of concept, the search system is configured to function using the following voice commands.
 
-“_Tune to channel x_” (real-time)
+“_Tune to channel x_” (real-time)<br>
 “_pause_”
 “_play_”
 “_rewind x second or minutes_" (VOD)
