@@ -16,31 +16,31 @@ The Alexa Companion App is a free mobile App for iOS, Android and Fire Tablet th
 
 Maestro is an orchestration layer that enables client apps (set-top box, mobile devices and the FiOS website) to interact the back end services.   Apps make calls into Maestro to perform various actions such as setup calls - bootup, auth, user preferences, account and device management. Maestro orchestrates all search and playback related APIs and provides client apps with the metadata about the content.
 Maestro receives all traffic from the client apps and invokes various downstream services to perform required operations. Each incoming request is modified to meet the needs of the downstream services and similarly, outgoing data is adjusted based on the client needs. Maestro thus decouples the apps from the back end services permitting each of them to function independently.
+
 ## Video Skills Proxy 
 The Video Skill ecosystem consists of the following.
 *  **Customers** interacting with the Alexa device and the video services.
-* The **Video Skill API** is a schema containing the voice commands and converts them to directives (JSON messages) that are sent to Verizon voice skill
-*  AWS Lambda: A compute service offered by AWS that hosts the video skill code
-- Verizon Voice skill: this service is hosted in the AWS lambda. it received the messages from video skill API and sends them to VZ Services using the accessToken provided during authentication flow.
-## Integration
+* The **Video Skill API** is a schema containing the [voice commands](https://github.com/larz7/larzworksamples/wiki/Alexa-Integration#voice-commands) and converts them to directives (JSON messages) that are sent to the Voice Skill Service.
+*  **AWS Lambda** is a cloud compute service offered by AWS that hosts the Video Skill Service code.
+* The **Voice Skill Service ** receives messages from the Video Skill API and sends them to Video Services using the accessToken provided during authentication flow.
 
 ### Voice Commands
 For a proof of concept, the search system is configured to function using the following voice commands.
 
 “_Tune to channel x_” (real-time)<br>
-“_pause_”
-“_play_”
-“_rewind x second or minutes_" (VOD)
-“_fast forward x second or minutes_" (VOD)
-“_mute audio_” (real-time, VOD)
-“_lower volume_” (real-time, VOD)
-“_increase volume_” (real-time, VOD)
-"_search for..._" (content search)
+“_pause_”<br>
+“_play_”<br>
+“_rewind x second or minutes_" (VOD)<br>
+“_fast forward x second or minutes_" (VOD)<br>
+“_mute audio_” (real-time, VOD)<br>
+“_lower volume_” (real-time, VOD)<br>
+“_increase volume_” (real-time, VOD)<br>
+"_search for..._" (content search)<br>
 
 If functionality is not available for a given scenario (such as attempting to use fast forward during a live broadcast) the system response will be "_Functionality not available for this type of programming._" 
 
-
-The snapshot below shows the configuration page for the custom skills added by any third party developer.
+## Integration
+The snapshot below shows the configuration page for the custom skills added by a third party developer.
 <img src="https://9tz2iw-dm2306.files.1drv.com/y4mSb8Ka_WNRDQ8eX2K-tfnqh-yZdPXNpTTyTytblkuGO-mbJtijyuWtiWGMxyHdWaT6HAWOBVpzIDL59WJMOo2u3ZOwCoVJTmvUWWv1bdu51aY9XIr2wyaf40OS5xVHTQ9QCifXQV3hMkjJFqhWpGMCr4WjJ9OsEut2sE3NNtlRak-6uY1AWibX7IuL8QhB_xo9Md--97MhAXx8OgTb_MiPA?width=806&height=1079&cropmode=none">
 
 * The **Authorization URL** is used by the Alexa Companion App to request the authorization code from the AuthServer.
