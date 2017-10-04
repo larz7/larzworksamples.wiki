@@ -55,14 +55,15 @@ The AuthServer is used to provide authentication service (accessToken) for Alexa
 ### Eventing
 Alexa Cloud expects certain device state related information to be made aware of in the form of "Events" for the following reasons:
 
-* Events help verify the customer is using Video Services, which allows us to bias ambiguous customer requests towards video (and away from music). E.g, ‘play Frozen’ could be the soundtrack or the movie. With events, it will resolve to the movie.
-* Events inform Alexa’s platform to route transport commands through to Video services, rather than taking action on the Alexa device itself. While your video service/device is active, ‘Alexa pause’ will send the request to you instead of the Echo device.
+* Events help verify the customer is using Video Services, which allows us to bias ambiguous customer requests towards video (and away from music). For example, ‘play Star Wars’ could be the soundtrack or the movie. With events, it will resolve to the movie.
+* Events inform the Alexa platform to route transport commands through to Video services, rather than taking action on the Alexa device itself. While your video service/device is active, ‘Alexa pause’ will send the request to you instead of the Echo device.
 * Events inform Video which of potentially multiple services should get the request by knowing which is actively in use. This is critical for a predictable experience for customers, where their video requests are routed to the service they are currently using (they can always ask explicitly for another skill)
-* In the future, events will allow customers to select on screen items with voice. For example “show me popular comedies” could display a list of results which are sent to Alexa via a LIST_ACTIVE event. A customer voice selection would then choose from on screen items instead of the broad catalog.
-
-Alexa expects events to be sent via the AWS SNS framework. We are expected to create a SNS topic and publish events from all Alexa capable STBs to this topic.
+* In the future, events will allow customers to select on screen items with voice. For example, “_show me popular comedies_” could display a list of results which are sent to Alexa via a LIST_ACTIVE event. A customer voice selection would then choose from on screen items instead of the broad catalog.
 
 ### SNS Event Messages
+Amazon Simple Notification Service (Amazon SNS) is a web service that enables applications, end-users, and devices to instantly send and receive notifications from the cloud.  Amazon Simple Notification Service (SNS) is a flexible, fully managed pub/sub messaging and mobile notifications service for coordinating the delivery of messages to subscribing endpoints and clients. With SNS you can fan-out messages to a large number of subscribers, including distributed systems and services, and mobile devices.
+
+Alexa expects events to be sent via the AWS SNS framework. We are expected to create a SNS topic and publish events from all Alexa capable STBs to this topic.
 
 | Command   |     Description     |  Timing |
 |----------|-------------|------|
@@ -72,4 +73,8 @@ Alexa expects events to be sent via the AWS SNS framework. We are expected to cr
 | POWER_OFF |    This event describes the device powering off/entering low power mode or application exit. This event signals a customer's intent to stop using the device or service. This is critical to releasing platform focus on Video devices and return to standard 'music' mode.   |  One time at event occurrence |
 
 ### SNS Event API
+Following is the format expected of the SNS message.
+
+The endpointId below is base64 encoded version of  {"skillId":"amzn1.ask.skill.6846bb3a-108c-4947-a3c2-02c3ff605e36","stage":"development"} followed by the actual endpointId of the device assigned during Discovery. e.g.: eyJza2lsbElkIjoiYW16bjEuYXNrLnNraWxsLjY4NDZiYjNhLTEwOGMtNDk0Ny1hM2MyLTAyYzNmZjYwNWUzNiIsInN0YWdlIjoiZGV2ZWxvcG1lbnQifQ==_endpointId.
+
 <img src="https://99z2iw-dm2306.files.1drv.com/y4m_Tp9ykOT1ij7Fxo_qd5WwzMcH0qhT5U2UeMlSBT7EOZIqN57Zhjj1JvfL8wdOOw42XQhZR7cIolKO8O-vdVUcqdOmKEb9EnIcepFj6NrjQnZiYrFVomOuTJslOcx3IoDqDfWlPvGfKy-NDfNYuVWbV-ROZQs6zR0XsV5covQ_0-hrIR6yXzfmpj1VKNWomBcicqjNNbZ8rk6kJwQmMKISQ?width=469&height=168&cropmode=none">
