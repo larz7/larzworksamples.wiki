@@ -72,4 +72,4 @@ Alexa expects events to be sent via the AWS SNS framework. We are expected to cr
 | POWER_OFF |    This event describes the device powering off/entering low power mode or application exit. This event signals a customer's intent to stop using the device or service. This is critical to releasing platform focus on Video devices and return to standard 'music' mode.   |  One time at event occurrence |
 
 ### SNS Event API
-<ing src="https://99z2iw-dm2306.files.1drv.com/y4m_Tp9ykOT1ij7Fxo_qd5WwzMcH0qhT5U2UeMlSBT7EOZIqN57Zhjj1JvfL8wdOOw42XQhZR7cIolKO8O-vdVUcqdOmKEb9EnIcepFj6NrjQnZiYrFVomOuTJslOcx3IoDqDfWlPvGfKy-NDfNYuVWbV-ROZQs6zR0XsV5covQ_0-hrIR6yXzfmpj1VKNWomBcicqjNNbZ8rk6kJwQmMKISQ?width=469&height=168&cropmode=none">
+<img src="https://99z2iw-dm2306.files.1drv.com/y4m_Tp9ykOT1ij7Fxo_qd5WwzMcH0qhT5U2UeMlSBT7EOZIqN57Zhjj1JvfL8wdOOw42XQhZR7cIolKO8O-vdVUcqdOmKEb9EnIcepFj6NrjQnZiYrFVomOuTJslOcx3IoDqDfWlPvGfKy-NDfNYuVWbV-ROZQs6zR0XsV5covQ_0-hrIR6yXzfmpj1VKNWomBcicqjNNbZ8rk6kJwQmMKISQ?width=469&height=168&cropmode=none">
