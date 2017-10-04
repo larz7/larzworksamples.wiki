@@ -62,3 +62,8 @@ Alexa Cloud expects certain device state related information to be made aware of
 
 Alexa expects events to be sent via AWS SNS framework. We are expected to create a SNS topic and publish events from all Alexa capable STB's to this topic.
 
+| Tables   |      Are      |  Cool |
+|----------|:-------------:|------:|
+| col 1 is |  left-aligned | $1600 |
+| col 2 is |    centered   |   $12 |
+| col 3 is | right-aligned |    $1 |
