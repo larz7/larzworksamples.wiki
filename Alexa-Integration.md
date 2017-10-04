@@ -1,7 +1,3 @@
-##### Table of Contents  
-[Overview of Functionality](## Overview of Functionality)  
-<a name="headers"/>
-
 ## Overview of Functionality
 IPTV will be transitioning to Alexa as speech recognition technology.  Alexa enables users to input voice commands from the Video Streaming Service remote module to the Set Top Box (STB), replacing the legacy voice command system in use currently.  
 
