@@ -25,7 +25,9 @@ For a proof of concept, the search system is configured to function using the fo
 If functionality is not available for a given scenario (such as attempting to use fast forward during a live broadcast) the system response will be "_Functionality not available for this type of programming._" 
 
 ## Alexa Companion App
-The Alexa Companion App is a free mobile App for iOS, Android and Fire Tablet that will serve as a link between the Amazon Alexa device (such as Echo) and the STB. 
+The Alexa Companion App is a free mobile App for iOS, Android and Fire Tablet that will serve as a link between the Amazon Alexa device (such as Echo) and the STB.<br>
+
 ![](https://1drv.ms/i/s!AkkII7ayvFaZlHjvlRWOj2HxopZb)
+
 Maestro is an orchestration layer that enables client apps (set-top box, mobile devices and the FiOS website) to interact the back end services.   Apps make calls into Maestro to perform various actions such as setup calls - bootup, auth, user preferences, account and device management. Maestro orchestrates all search and playback related APIs and provides client apps with the metadata about the content.
 Maestro receives all traffic from the client apps and invokes various downstream services to perform required operations. Each incoming request is modified to meet the needs of the downstream services and similarly, outgoing data is adjusted based on the client needs. Maestro thus decouples the apps from the back end services permitting each of them to function independently.
