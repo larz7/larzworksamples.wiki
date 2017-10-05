@@ -70,21 +70,21 @@ The snapshot below shows the configuration page for the custom skills added by a
 |Client Authorization Scheme |TBD | 
 
 ### Auth Server
-The AuthServer is used to provide authentication service (accessToken) for Alexa companion app/ Alexa Video Skill Service to communicate with the VZ services with the which in turn can communicate with the STB. It also provides the DB service for keeping track of the pairing between an Alexa device and an STB for each account.
+The AuthServer is used to provide authentication service (accessToken) for Alexa companion app/ Alexa Video Skill Service to communicate with the Video Services with the which in turn communicates with a STB. It also provides the DB service for keeping track of the pairing between an Alexa device and a STB for each account.
 
 ## Cloud Details
 ### Eventing
-Alexa Cloud expects certain device state related information to be made aware of in the form of "Events" for the following reasons:
+Alexa Cloud expects certain device state related information to be made aware of in the form of Events for the following reasons.
 
-* Events help verify the customer is using Video Services, which allows us to bias ambiguous customer requests towards video (and away from music). For example, ‘play Star Wars’ could be the soundtrack or the movie. With events, it will resolve to the movie.
-* Events inform the Alexa platform to route transport commands through to Video services, rather than taking action on the Alexa device itself. While your video service/device is active, ‘Alexa pause’ will send the request to you instead of the Echo device.
-* Events inform Video which of potentially multiple services should get the request by knowing which is actively in use. This is critical for a predictable experience for customers, where their video requests are routed to the service they are currently using (they can always ask explicitly for another skill)
+* Events verify the customer is using Video Services, which allows us to bias ambiguous customer requests towards video (and away from music). For example, ‘play Star Wars’ could be the soundtrack or the movie. With events, it will resolve to the movie.
+* Events inform the Alexa platform to route transport commands through to Video Services rather than taking action on the Alexa device itself. While the Video Service/device is active, the ‘_Alexa pause_’ command will send the request to Video Services instead of the Echo device.
+* Events inform Video Services which of its microservices should get the request by knowing which is actively in use. This is critical for a predictable experience for customers where their video requests are routed to the Video Service they are currently using.
 * In the future, events will allow customers to select on screen items with voice. For example, “_show me popular comedies_” could display a list of results which are sent to Alexa via a LIST_ACTIVE event. A customer voice selection would then choose from on screen items instead of the broad catalog.
 
 ### SNS Event Messages
-Amazon Simple Notification Service (Amazon SNS) is a web service that enables applications, end-users, and devices to instantly send and receive notifications from the cloud.  Amazon Simple Notification Service (SNS) is a flexible, fully managed pub/sub messaging and mobile notifications service for coordinating the delivery of messages to subscribing endpoints and clients. With SNS you can fan-out messages to a large number of subscribers, including distributed systems and services, and mobile devices.
+Amazon Simple Notification Service (Amazon SNS) is a web service that uses pub/sub messaging and mobile notifications services for coordinating the delivery of messages to subscribing endpoints and clients.
 
-Alexa expects events to be sent via the AWS SNS framework. We are expected to create a SNS topic and publish events from all Alexa capable STBs to this topic.
+Alexa expects Events to be sent via the AWS SNS framework. Video Services is required to have a SNS topic and publish Events from all Alexa capable STBs to this topic.
 
 | Command   |     Description     |  Timing |
 |----------|-------------|------|
