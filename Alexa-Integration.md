@@ -8,15 +8,7 @@ The Video Services ecosystem consists of the following.
 *  **AWS Lambda** is a cloud compute service offered by AWS that will host the Video Skill Service code.
 *  **Customers** interacting with the Alexa device and the video services.
 
-
-## Alexa Companion App
-The Alexa Companion App is a prerequisite for building a link between customers' Amazon Alexa devices (such as Echo) and STBs. The Alexa Companion App is free for iOS, Android and Fire Operating Systems.
-
-From [alexa.amazon.com](https://alexa.amazon.com), use the setup wizard to configure new Alexa devices to an STB for testing.
-
-<img src="https://8tz2iw-dm2306.files.1drv.com/y4mb7kPf1tVA5a8GfpOf43MFUgN1ud_I-fwCShzuLrEZF8usMCns2TkM_7Ql15S20xJlaH5oNFrNJy0NuZgWM0zEtil-ooOAvUlFxdzcnroo8xU0JnRwc1mOlvAw6HALczSMXUIU1kEJwIluot-h8F5nzBoVt_56hxRT4OXBz45r8XNbK57OZn-wIbT02vLJXhzKU507SI_jeWM9qGVvYau7Q?width=1503&height=519&cropmode=none">
-
-## Video Skills Proxy
+## Video Skills API
 In Amazon Alexa terminology, a "skill" is a unique capability configured through a customized API that needs to be built (aka Video Skill API).  The Video Skill API will communicate with Video Services which contains the IPTV ecosystem of microservices necessary for streaming video content.
 
 ### Voice Commands
@@ -42,7 +34,14 @@ The search system will be configured to function using the following voice comma
 
 Note: content searches use asset metadata to retrieve results. For example, title, actors, plot synopsis, recommendations, etc.
 
-If functionality is not available for a given scenario (such as attempting to use fast forward during a live broadcast) the Alexa response will be "_Functionality not available for this type of programming._" 
+If functionality is not available for a given scenario (such as attempting to use fast forward during a live broadcast) the Alexa response will be "_Functionality not available for this type of programming._"
+
+## Alexa Companion App
+The Alexa Companion App is a prerequisite for building a link between customers' Amazon Alexa devices (such as Echo) and STBs. The Alexa Companion App is free for iOS, Android and Fire Operating Systems.
+
+From [alexa.amazon.com](https://alexa.amazon.com), use the setup wizard to configure new Alexa devices to an STB for testing.
+
+<img src="https://8tz2iw-dm2306.files.1drv.com/y4mb7kPf1tVA5a8GfpOf43MFUgN1ud_I-fwCShzuLrEZF8usMCns2TkM_7Ql15S20xJlaH5oNFrNJy0NuZgWM0zEtil-ooOAvUlFxdzcnroo8xU0JnRwc1mOlvAw6HALczSMXUIU1kEJwIluot-h8F5nzBoVt_56hxRT4OXBz45r8XNbK57OZn-wIbT02vLJXhzKU507SI_jeWM9qGVvYau7Q?width=1503&height=519&cropmode=none"> 
 
 ## Integration
 The snapshot below shows the configuration page for the custom skills added by a third party developer.
