@@ -92,13 +92,13 @@ The endpointId is a base64 encoded version of  `{"skillId":"amzn1.ask.skill.6846
 > Example: eyJza2lsbElkdummysyntaxnNraWxsLjY4NDZiYjNhdummysyntaxNWUzNiIsInN0YWdlIjoiZGV2ZWxvcG1lbnQifQ==_endpointId` 
 
 ## Data Flow
-**For each Alexa Linked account, Alexa cloud sends a Discover directive in a periodic interval to the Video Skill Proxy.**
+* For each Alexa Linked account, Alexa cloud sends a Discover directive in a periodic interval to the Video Skill Proxy.
 
-**The Discover directive sent from Alexa Cloud has the following fields.**
+* The Discover directive sent from Alexa Cloud has the following fields.
 
-**In addition to the periodic message, Alexa also sends the same Discover directive when a user has initiated device pairing by selecting "Manage Devices" in the Alexa Companion App.**
+* In addition to the periodic message, Alexa also sends the same Discover directive when a user has initiated device pairing by selecting "Manage Devices" in the Alexa Companion App.
 
-**The Account-Services microservice uses an API `/v1/account/devices` which returns details of all the devices under a given account.**
+* The Account-Services microservice uses an API `/v1/account/devices` which returns details of all the devices under a given account.
 
-**Alexa Cloud expects a response which contains an array of Endpoint objects for every Alexa capable device under the User's account.**
+* Alexa Cloud expects a response which contains an array of Endpoint objects for every Alexa capable device under the User's account.
 
