@@ -1,7 +1,7 @@
 ## Overview of Functionality
 This document describes integrating Alexa Voice Service with IPTV Video Services. The goal is for voice commands through  remote devices to be recognized by Set Top Boxes (STBs).
 
-## About IPTV Video Services
+## Architecture
 The IPTV Video Services ecosystem consists of the following.
 *  **Customers** interacting with their Alexa device, a remote device and STB.
 * The **Video Skills API** is a schema containing [voice commands](https://github.com/larz7/larzworksamples/wiki/Alexa-Integration#voice-commands) which are converted to Directives (JSON messages) that are sent to Video Services.
