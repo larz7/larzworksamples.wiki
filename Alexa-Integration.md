@@ -61,7 +61,7 @@ The snapshot below shows the configuration page for the custom skills added to A
 |Client Authorization Scheme |TBD | 
 
 ### Auth Server
-The AuthServer is used to provide authentication service (accessToken) for the Alexa companion app and Alexa Video Skill Service to communicate with the Video Services with the which in turn communicates with a STB. It also provides the DB service for keeping track of the pairing between an Alexa device and a STB for each account.
+The AuthServer is used to provide authentication service (accessToken) for the Alexa Companion App and Alexa Skill API to communicate with the Video Services which in turn communicates with STBs. It also provides the service for keeping track of the pairing between an Alexa device and a STB for each account.
 
 ## Cloud Details
 ### Eventing
