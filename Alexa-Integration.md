@@ -5,7 +5,7 @@ IPTV will be transitioning to Alexa for integrating speech recognition technolog
 The Video Services ecosystem consists of the following.
 * The **Video Skill API** is a schema containing the [voice commands](https://github.com/larz7/larzworksamples/wiki/Alexa-Integration#voice-commands) which are converted to Directives (JSON messages) that are sent to Video Services.
 * **Video Services is composed of many microservices**, some of which receive messages from the Video Skill API and sends them back to Video Services using the accessToken provided during authentication flow.
-*  **AWS Lambda** is a cloud compute service offered by AWS that will host the Video Skill Service code.
+*  **AWS Lambda** is a cloud compute service offered by AWS that will host Video Services code.
 *  **Customers** interacting with the Alexa device and the video services.
 
 ## Video Skills API
@@ -53,12 +53,23 @@ The screen shot below shows the configuration page for account linking.  This wi
 | Authorization URL |Used by the Alexa Companion App to request the authorization code from the AuthServer. | 
 | Client Id |A custom value to designate linking to a skill in the API.| 
 | Domain List  | Enter any domains other than the Authorization URL where content is retrieved. | 
-|Scope | TBD| 
+|Scope | TBD | 
 | Redirect URLs  |Used by the AuthServer to redirect the user after a successful SSO login along with the authorization code. | 
 |Authorization Grant Type | Select Implicit grant.| 
 |Access Token URI|The authorization code is used by Alexa Cloud to retrieve the access token and refresh token.  | 
-|Client Secret |TBD | 
+|Client Secret |A string command to allow Alexa to authenticate with the Access Token URI.| 
 |Client Authorization Scheme |TBD | 
+
+### Data Flow
+
+* For each Alexa Linked account, Alexa Cloud sends a Discover directive in a periodic interval to the Video Skill API.  This is a JSON message to discover is asking what skills are being used.  The Discover directive has the following fields.
+
+* In addition to the periodic message, Alexa also sends the same Discover directive when a user has initiated device pairing by selecting Manage Devices in the Alexa Companion App.
+
+* The Account-Services microservice uses an API ``/v1/account/devices`` which returns details of all the devices under a given account.
+
+* Alexa Cloud expects a response which contains an array of Endpoint objects for each Alexa device within a User account.
+
 
 ### OAuth Server
 The OAuthServer is used to provide authentication service (accessToken) for the Alexa Companion App and Alexa Skill API to communicate with the Video Services which in turn communicates with STBs. It also provides the service for keeping track of the pairing between an Alexa device and a STB for each account.
@@ -92,14 +103,5 @@ The endpointId is a base64 encoded version of  `{"skillId":"amzn1.ask.skill.6846
 
 > Example: eyJza2lsbElkdummysyntaxnNraWxsLjY4NDZiYjNhdummysyntaxNWUzNiIsInN0YWdlIjoiZGV2ZWxvcG1lbnQifQ==_endpointId` 
 
-## Data Flow
-* For each Alexa Linked account, Alexa cloud sends a Discover directive in a periodic interval to the Video Skill Proxy.
 
-* The Discover directive sent from Alexa Cloud has the following fields.
-
-* In addition to the periodic message, Alexa also sends the same Discover directive when a user has initiated device pairing by selecting "Manage Devices" in the Alexa Companion App.
-
-* The Account-Services microservice uses an API `/v1/account/devices` which returns details of all the devices under a given account.
-
-* Alexa Cloud expects a response which contains an array of Endpoint objects for every Alexa capable device under the User's account.
 
