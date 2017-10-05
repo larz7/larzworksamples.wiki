@@ -40,6 +40,16 @@ Note: content searches use asset metadata to retrieve results.  For example, tit
 
 If functionality is not available for a given scenario (such as attempting to use fast forward during a live broadcast) the system response will be "_Functionality not available for this type of programming._" 
 
+For each Alexa Linked account, Alexa cloud sends a Discover directive in a periodic interval to the Verizon Skill Proxy.
+
+In addition to the periodic message, Alexa also sends the same Discover directive when a user has initiated device pairing by selecting "Manage Devices" in the Alexa Companion App.
+
+Account-Services has an API /v1/account/devices which returns information of all the devices under a given account.
+
+The Discover directive sent from Alexa Cloud has the following fields.
+
+Alexa Cloud expects a response which contains an array of Endpoint objects for every Alexa capable device under the User's account.
+
 ## Integration
 The snapshot below shows the configuration page for the custom skills added by a third party developer.
 <img src="https://9tz2iw-dm2306.files.1drv.com/y4mSb8Ka_WNRDQ8eX2K-tfnqh-yZdPXNpTTyTytblkuGO-mbJtijyuWtiWGMxyHdWaT6HAWOBVpzIDL59WJMOo2u3ZOwCoVJTmvUWWv1bdu51aY9XIr2wyaf40OS5xVHTQ9QCifXQV3hMkjJFqhWpGMCr4WjJ9OsEut2sE3NNtlRak-6uY1AWibX7IuL8QhB_xo9Md--97MhAXx8OgTb_MiPA?width=806&height=1079&cropmode=none">
