@@ -56,14 +56,23 @@ Alexa Cloud expects a response which contains an array of Endpoint objects for e
 The snapshot below shows the configuration page for the custom skills added by a third party developer.
 <img src="https://9tz2iw-dm2306.files.1drv.com/y4mSb8Ka_WNRDQ8eX2K-tfnqh-yZdPXNpTTyTytblkuGO-mbJtijyuWtiWGMxyHdWaT6HAWOBVpzIDL59WJMOo2u3ZOwCoVJTmvUWWv1bdu51aY9XIr2wyaf40OS5xVHTQ9QCifXQV3hMkjJFqhWpGMCr4WjJ9OsEut2sE3NNtlRak-6uY1AWibX7IuL8QhB_xo9Md--97MhAXx8OgTb_MiPA?width=806&height=1079&cropmode=none">
 
-* The **Authorization URL** is used by the Alexa Companion App to request the authorization code from the AuthServer.
-* The **Redirect URLs** are used by the AuthServer to redirect the user after a successful SSO login along with the authorization code.
-* The **Access Token URI** and the authorization code is used by Alexa Cloud to retrieve the access token and refresh token. 
+| Field   |     Description     | 
+|----------|-------------|
+|  Service Endpoint Type | TBD| 
+|Authorization URL |Used by the Alexa Companion App to request the authorization code from the AuthServer. | 
+| Client Id |TBD| 
+| Domain List  | TBD | 
+|Scope | TBD| 
+| *Redirect URLs  |Used by the AuthServer to redirect the user after a successful SSO login along with the authorization code. | 
+|Authorization Grant Type | TBD| 
+|Access Token URI|The authorization code is used by Alexa Cloud to retrieve the access token and refresh token.  | 
+|Client Secret |TBD | 
+|Client Authorization Scheme |TBD | 
 
 ### Auth Server
 The AuthServer is used to provide authentication service (accessToken) for Alexa companion app/ Alexa Video Skill Service to communicate with the VZ services with the which in turn can communicate with the STB. It also provides the DB service for keeping track of the pairing between an Alexa device and an STB for each account.
 
-## Cloud Detais
+## Cloud Details
 ### Eventing
 Alexa Cloud expects certain device state related information to be made aware of in the form of "Events" for the following reasons:
 
