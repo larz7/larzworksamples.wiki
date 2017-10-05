@@ -54,7 +54,7 @@ The screen shot below shows the configuration page for account linking.  This wi
 | Client Id |A custom value to designate linking to a skill in the API.| 
 | Domain List  | Enter any domains other than the Authorization URL where content is retrieved. | 
 |Scope | TBD | 
-| Redirect URLs  |Used by the OAuthServer to redirect the user and linked authorization code after a successful SSO login.| 
+| Redirect URLs  |Used by the OAuthServer to redirect the user and linked authorization code after a successful SSO.| 
 |Authorization Grant Type | Select Implicit grant.| 
 |Access Token URI|The authorization code is used by Alexa Cloud to retrieve the access token and refresh token.  | 
 |Client Secret |A string statement to allow Alexa to authenticate with the Access Token URI.| 
