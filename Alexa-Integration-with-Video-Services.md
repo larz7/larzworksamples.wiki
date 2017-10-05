@@ -1,24 +1,24 @@
 ## Overview of Functionality
 IPTV will be transitioning to Alexa for integrating speech recognition technology recognized by remote modules used by Video Services to communicate with Set Top Boxes (STBs).
 
-## Video Services
+## About Video Services
 The Video Services ecosystem consists of the following.
-* The **Video Skill API** is a schema containing [voice commands](https://github.com/larz7/larzworksamples/wiki/Alexa-Integration#voice-commands) which are converted to Directives (JSON messages) that are sent to Video Services.
-* **Video Services is composed of many microservices**, some of which receive messages from the Video Skill API and sends them back to Video Services using the accessToken provided during authentication flow.
-*  **AWS Lambda** is a cloud compute service offered by AWS that will host Video Services code.
-*  **Customers** interacting with the Alexa device and the video services.
+* The **Video Skills API** is a schema containing [voice commands](https://github.com/larz7/larzworksamples/wiki/Alexa-Integration#voice-commands) which are converted to Directives (JSON messages) that are sent to Video Services.
+* **Video Services is composed of many microservices**.  Some microservices receive messages from the Video Skills API which sends them back to those microservices using the accessToken provided during authentication flow.
+*  **AWS Lambda** is a cloud service offered by AWS that will host Video Services code (microservices) supporting the Video Skills API.
+*  **Customers** interacting with the Alexa device and Video Services.
 
 ## Video Skills API
-In Amazon Alexa terminology, a "skill" is a unique capability configured through a customized API that needs to be built (aka Video Skill API).  The Video Skill API will communicate with Video Services which contains the IPTV ecosystem of microservices necessary for streaming video content.
+In Amazon Alexa terminology, a skill is a unique capability configured through a customized API that needs to be built.  The Video Skills API will serve to communicate with Video Services supporting streaming video content.
 
 ### Voice Commands
 There are three distinct customer use case scenarios for the Alexa voice command system within Video Services.
 
 1. Functionality during real-time programming.
-2. Trick functionality for Video On Demand (VOD) and Digital Video Recording (DVR).
-3. Searching across content (aka "assets") in addition to customer favorites and recommendations.
+2. Trick functionality for Video On Demand (VOD) and Digital Video Recording (DVR) playback.
+3. Searching across content (aka "assets"), including customer favorites and recommendations.
 
-The search system will be configured to function using the following voice commands.
+The search system will initially be configured to function using the following voice commands.
 
 | Command   |     Usage     | 
 |----------|-------------|
@@ -39,12 +39,12 @@ If functionality is not available for a given scenario (such as attempting to us
 ## Alexa Companion App
 The Alexa Companion App is a prerequisite for building a link between customers' Amazon Alexa devices (such as Echo) and STBs. The Alexa Companion App is free for iOS, Android and Fire Operating Systems.
 
-From [alexa.amazon.com](https://alexa.amazon.com), use the setup wizard to configure new Alexa devices to an STB for testing.
+From [alexa.amazon.com](https://alexa.amazon.com), use the setup wizard to configure new Alexa devices to an STB for development testing.
 
 <img src="https://8tz2iw-dm2306.files.1drv.com/y4mb7kPf1tVA5a8GfpOf43MFUgN1ud_I-fwCShzuLrEZF8usMCns2TkM_7Ql15S20xJlaH5oNFrNJy0NuZgWM0zEtil-ooOAvUlFxdzcnroo8xU0JnRwc1mOlvAw6HALczSMXUIU1kEJwIluot-h8F5nzBoVt_56hxRT4OXBz45r8XNbK57OZn-wIbT02vLJXhzKU507SI_jeWM9qGVvYau7Q?width=1503&height=519&cropmode=none"> 
 
 ## Alexa Integration
-The screen shot below shows the configuration page for account linking.  This will create link between Alexa and Video Services users.
+The screen shot below shows the configuration page for account linking.  This will create links between Alexa and Video Services users.
 <img src="https://9tz2iw-dm2306.files.1drv.com/y4mSb8Ka_WNRDQ8eX2K-tfnqh-yZdPXNpTTyTytblkuGO-mbJtijyuWtiWGMxyHdWaT6HAWOBVpzIDL59WJMOo2u3ZOwCoVJTmvUWWv1bdu51aY9XIr2wyaf40OS5xVHTQ9QCifXQV3hMkjJFqhWpGMCr4WjJ9OsEut2sE3NNtlRak-6uY1AWibX7IuL8QhB_xo9Md--97MhAXx8OgTb_MiPA?width=806&height=1079&cropmode=none">
 
 | Field   |     Description     | 
@@ -62,7 +62,7 @@ The screen shot below shows the configuration page for account linking.  This wi
 
 ### Data Flow
 
-* For each Alexa Linked account, Alexa Cloud sends a Discover directive in a periodic interval to the Video Skill API.  This is a JSON message to discover is asking what skills are being used.  The Discover directive has the following fields.
+* For each Alexa Linked account, Alexa Cloud sends a Discover directive in a periodic interval to the Video Skills API.  This is a JSON message to discover is asking what skills are being used.  The Discover directive has the following fields.
 
 * In addition to the periodic message, Alexa also sends the same Discover directive when a user has initiated device pairing by selecting Manage Devices in the Alexa Companion App.
 
