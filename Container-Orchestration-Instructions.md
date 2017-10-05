@@ -40,9 +40,9 @@ NELSON_GITHUB_TOKEN=xxxxxxxxxxxxxxxxxxxxxxxxx
 NELSON_DOMAIN=your.nelson.domain.com
 </code></pre>
 
-<h3 id="install-authorize" class="linkable">Authorizing with Github</h3>
+<h3 id="install-authorize" class="linkable">Authorizing with GitHub</h3>
 
-<p>Nelson is implemented as a Github OAuth application.  It requires a one time setup when installing it into your Github organizational repo. If you are not familiar with how to setup a Github application, refer to the <a href="https://developer.github.com/guides/basics-of-authentication/">github documentation site</a> for details.</p>
+<p>Nelson is implemented as a GitHub OAuth application.  It requires a one time setup when installing it into your Github organizational repo. If you are not familiar with how to setup a Github application, refer to the <a href="https://developer.github.com/guides/basics-of-authentication/">github documentation site</a> for details.</p>
 
 <p>Nelson should be registered with the exact domain on which the Nelson process runs (take care select the right protocol - http vs https), and the callback URL should be: <code>https://your.nelson.domain.net/auth/exchange</code>.</p>
 
