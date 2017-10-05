@@ -57,7 +57,7 @@ The screen shot below shows the configuration page for account linking.  This wi
 | Redirect URLs  |Used by the OAuthServer to redirect the user and linked authorization code after a successful SSO.| 
 |Authorization Grant Type | Select Implicit grant.| 
 |Access Token URI|The authorization code is used by Alexa Cloud to retrieve the access token and refresh token.  | 
-|Client Secret |A string statement to allow Alexa to authenticate with the Access Token URI.| 
+|Client Secret |A string statement to allow Alexa to authenticate using the Access Token URI.| 
 |Client Authorization Scheme |Select HTTP basic. | 
 
 ### Data Flow
