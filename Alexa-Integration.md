@@ -1,15 +1,15 @@
 ## Overview of Functionality
-IPTV will be transitioning to Alexa as speech recognition technology.  Alexa enables users to input voice commands from the Video Streaming Service remote module to the Set Top Box (STB), replacing the legacy voice command system in use currently.
+IPTV will be transitioning to Alexa for integrating speech recognition technology recognized by remote modules used by Video Services to communicate with Set Top Boxes (STBs).
 
 ## Alexa Companion App
-The Alexa Companion App is a prerequisite for building a link between customers' Amazon Alexa devices (such as Echo) and STBs.  The Alexa Companion App is free for iOS, Android and Fire Operating Systems<br>
+The Alexa Companion App is a prerequisite for building a link between customers' Amazon Alexa devices (such as Echo) and STBs.  The Alexa Companion App is free for iOS, Android and Fire Operating Systems.
 
 From [alexa.amazon.com](https://alexa.amazon.com), use the setup wizard to configure new Alexa devices to an STB for testing.
 
 <img src="https://8tz2iw-dm2306.files.1drv.com/y4mb7kPf1tVA5a8GfpOf43MFUgN1ud_I-fwCShzuLrEZF8usMCns2TkM_7Ql15S20xJlaH5oNFrNJy0NuZgWM0zEtil-ooOAvUlFxdzcnroo8xU0JnRwc1mOlvAw6HALczSMXUIU1kEJwIluot-h8F5nzBoVt_56hxRT4OXBz45r8XNbK57OZn-wIbT02vLJXhzKU507SI_jeWM9qGVvYau7Q?width=1503&height=519&cropmode=none">
 
 ## Video Skills Proxy
-In Amazon Alexa terminology, a "skill" is a unique capability configured through an API we will build.  This document refers to the API as the Video Skill API.  The Video Skill API communicates with Video Services which contains the IPTV ecosystem of microservices necessary for streaming video content.
+In Amazon Alexa terminology, a "skill" is a unique capability configured through a customized API that needs to be built. This document refers to the API as the Video Skill API.  The Video Skill API communicates with Video Services which contains the IPTV ecosystem of microservices necessary for streaming video content.
 
 The Video Streaming Services ecosystem consists of the following.
 *  **Customers** interacting with the Alexa device and the video services.
