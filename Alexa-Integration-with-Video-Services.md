@@ -4,7 +4,7 @@ IPTV will be transitioning to Alexa for integrating speech recognition technolog
 ## About Video Services
 The Video Services ecosystem consists of the following.
 * The **Video Skills API** is a schema containing [voice commands](https://github.com/larz7/larzworksamples/wiki/Alexa-Integration#voice-commands) which are converted to Directives (JSON messages) that are sent to Video Services.
-* **Video Services is composed of many microservices**.  Some microservices receive messages from the Video Skills API which sends them back to those microservices using the accessToken provided during authentication flow.
+* **Video Services is composed of several microservices**.  Some microservices receive messages from the Video Skills API which sends them back to those microservices using the accessToken provided during authentication flow.
 *  **AWS Lambda** is a cloud service offered by AWS that will host Video Services code (microservices) supporting the Video Skills API.
 *  **Customers** interacting with the Alexa device and Video Services.
 
