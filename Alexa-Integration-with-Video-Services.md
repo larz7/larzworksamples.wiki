@@ -1,5 +1,5 @@
 ## Overview of Functionality
-This document describes integrating Alexa Voice Service with IPTV Video Services. The goal is for voice commands through  remote devices to be recognized by Set Top Boxes (STBs).
+This document describes integrating Alexa Voice Service with IPTV Video Services. The goal is for voice commands sent through remote devices to be recognized by Set Top Boxes (STBs).
 
 ## Architecture
 The IPTV Video Services ecosystem consists of the following.
