@@ -1,21 +1,21 @@
 ## Overview of Functionality
-IPTV will be transitioning to Alexa for integrating speech recognition technology recognized by remote modules used by Video Services to communicate with Set Top Boxes (STBs).
+This document describes integrating Amazon Alexa speech recognition technology with IPTV Video Services. The goal is for voice commands from remote devices to be recognized by Set Top Boxes (STBs).
 
 ## About Video Services
 The Video Services ecosystem consists of the following.
 * The **Video Skills API** is a schema containing [voice commands](https://github.com/larz7/larzworksamples/wiki/Alexa-Integration#voice-commands) which are converted to Directives (JSON messages) that are sent to Video Services.
-* **Video Services is composed of several microservices**.  Some microservices receive messages from the Video Skills API which sends them back to those microservices using the accessToken provided during authentication flow.
-*  **AWS Lambda** is a cloud service offered by AWS that will host Video Services code (microservices) supporting the Video Skills API.
+* **Video Services is composed of several microservices** which uses pub/sub to communicate with the Video Skills API.
+*  **AWS Lambda** is a cloud service offered by AWS that will host some Video Services microservices supporting the Video Skills API.
 *  **Customers** interacting with the Alexa device and Video Services.
 
 ## Video Skills API
-In Amazon Alexa terminology, a skill is a unique capability configured through a customized API that needs to be built.  The Video Skills API will serve to communicate with Video Services supporting streaming video content.
+In Amazon Alexa terminology, a skill is a unique capability configured through a customized API. The Video Skills API will serve to communicate with Video Services for streaming video content.
 
 ### Voice Commands
-There are three distinct customer use case scenarios for the Alexa voice command system within Video Services.
+There are three distinct customer use case scenarios for Alexa voice commands to be used within Video Services.
 
 1. Functionality during real-time programming.
-2. Trick functionality for Video On Demand (VOD) and Digital Video Recording (DVR) playback.
+2. Trick functionality for Video On Demand (VOD) and Digital Video Recording (DVR) playback.  Trick functions include fast forward and lookback.
 3. Searching across content (aka "assets"), including customer favorites and recommendations.
 
 The search system will initially be configured to function using the following voice commands.
@@ -34,7 +34,7 @@ The search system will initially be configured to function using the following v
 
 Note: video searches use asset metadata to retrieve results. For example, title, actors, plot synopsis, etc.
 
-If functionality is not available for a given scenario (such as attempting to use fast forward during live programming) the Alexa response will be "_Functionality is not available for this type of programming._."
+If functionality is not available for a given scenario (such as attempting to use fast forward during live programming) the Alexa response will be "_Functionality is not available for this type of programming._"
 
 ## Alexa Companion App
 The Alexa Companion App is a prerequisite for building a link between customers' Amazon Alexa devices (such as Echo) and STBs. The Alexa Companion App is free for iOS, Android and Fire Operating Systems.
@@ -51,8 +51,8 @@ The screen shot below shows the configuration page for account linking.  This wi
 |----------|-------------|
 | Service Endpoint Type | TBD| 
 | Authorization URL |Used by the Alexa Companion App to request the authorization code from the AuthServer. | 
-| Client Id |A custom value to designate linking to a skill in the API.| 
-| Domain List  | Enter any domains other than the Authorization URL where content is retrieved. | 
+| Client Id |A custom value to designate linking to a skill in the Video Skills API.| 
+| Domain List  |Enter any domains other than the Authorization URL where content is retrieved. | 
 |Scope | TBD | 
 | Redirect URLs  |Used by the OAuthServer to redirect the user and linked authorization code after a successful SSO.| 
 |Authorization Grant Type | Select Implicit grant.| 
