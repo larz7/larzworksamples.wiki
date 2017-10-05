@@ -1,21 +1,23 @@
 ## Overview of Functionality
 IPTV will be transitioning to Alexa for integrating speech recognition technology recognized by remote modules used by Video Services to communicate with Set Top Boxes (STBs).
 
+## Video Services
+The Video Services ecosystem consists of the following.
+* The **Video Skill API** is a schema containing the [voice commands](https://github.com/larz7/larzworksamples/wiki/Alexa-Integration#voice-commands) which are converted to Directives (JSON messages) that are sent to Video Services.
+* **Video Services is composed of many microservices**, some of which receive messages from the Video Skill API and sends them back to Video Services using the accessToken provided during authentication flow.
+*  **AWS Lambda** is a cloud compute service offered by AWS that will host the Video Skill Service code.
+*  **Customers** interacting with the Alexa device and the video services.
+
+
 ## Alexa Companion App
-The Alexa Companion App is a prerequisite for building a link between customers' Amazon Alexa devices (such as Echo) and STBs.  The Alexa Companion App is free for iOS, Android and Fire Operating Systems.
+The Alexa Companion App is a prerequisite for building a link between customers' Amazon Alexa devices (such as Echo) and STBs. The Alexa Companion App is free for iOS, Android and Fire Operating Systems.
 
 From [alexa.amazon.com](https://alexa.amazon.com), use the setup wizard to configure new Alexa devices to an STB for testing.
 
 <img src="https://8tz2iw-dm2306.files.1drv.com/y4mb7kPf1tVA5a8GfpOf43MFUgN1ud_I-fwCShzuLrEZF8usMCns2TkM_7Ql15S20xJlaH5oNFrNJy0NuZgWM0zEtil-ooOAvUlFxdzcnroo8xU0JnRwc1mOlvAw6HALczSMXUIU1kEJwIluot-h8F5nzBoVt_56hxRT4OXBz45r8XNbK57OZn-wIbT02vLJXhzKU507SI_jeWM9qGVvYau7Q?width=1503&height=519&cropmode=none">
 
 ## Video Skills Proxy
-In Amazon Alexa terminology, a "skill" is a unique capability configured through a customized API that needs to be built. This document refers to the API as the Video Skill API.  The Video Skill API communicates with Video Services which contains the IPTV ecosystem of microservices necessary for streaming video content.
-
-The Video Streaming Services ecosystem consists of the following.
-*  **Customers** interacting with the Alexa device and the video services.
-* The **Video Skill API** is a schema containing the [voice commands](https://github.com/larz7/larzworksamples/wiki/Alexa-Integration#voice-commands) which are converted to Directives (JSON messages) that are sent to the Voice Skill Service.
-*  **AWS Lambda** is a cloud compute service offered by AWS that will host the Video Skill Service code.
-* **Video Skill Services** receive messages from the Video Skill API and sends them back to Video Services using the accessToken provided during authentication flow.
+In Amazon Alexa terminology, a "skill" is a unique capability configured through a customized API that needs to be built (aka Video Skill API).  The Video Skill API will communicate with Video Services which contains the IPTV ecosystem of microservices necessary for streaming video content.
 
 ### Voice Commands
 There are three distinct customer use case scenarios for the Alexa voice command system within Video Services.
@@ -40,7 +42,7 @@ The search system will be configured to function using the following voice comma
 
 Note: content searches use asset metadata to retrieve results. For example, title, actors, plot synopsis, recommendations, etc.
 
-If functionality is not available for a given scenario (such as attempting to use fast forward during a live broadcast) the Alexam response will be "_Functionality not available for this type of programming._" 
+If functionality is not available for a given scenario (such as attempting to use fast forward during a live broadcast) the Alexa response will be "_Functionality not available for this type of programming._" 
 
 ## Integration
 The snapshot below shows the configuration page for the custom skills added by a third party developer.
@@ -60,16 +62,16 @@ The snapshot below shows the configuration page for the custom skills added by a
 |Client Authorization Scheme |TBD | 
 
 ### Auth Server
-The AuthServer is used to provide authentication service (accessToken) for Alexa companion app/ Alexa Video Skill Service to communicate with the Video Services with the which in turn communicates with a STB. It also provides the DB service for keeping track of the pairing between an Alexa device and a STB for each account.
+The AuthServer is used to provide authentication service (accessToken) for the Alexa companion app and Alexa Video Skill Service to communicate with the Video Services with the which in turn communicates with a STB. It also provides the DB service for keeping track of the pairing between an Alexa device and a STB for each account.
 
 ## Cloud Details
 ### Eventing
-Alexa Cloud expects certain device state related information to be made aware of in the form of Events for the following reasons.
+Alexa Cloud expects device state related information to be made aware of in the form of Events for the following reasons.
 
-* Events verify the customer is using Video Services, which allows us to bias ambiguous customer requests towards video (and away from music). For example, ‘play Star Wars’ could be the soundtrack or the movie. With events, it will resolve to the movie.
-* Events inform the Alexa platform to route transport commands through to Video Services rather than taking action on the Alexa device itself. While the Video Service/device is active, the ‘_Alexa pause_’ command will send the request to Video Services instead of the Echo device.
-* Events inform Video Services which of its microservices should get the request by knowing which is actively in use. This is critical for a predictable experience for customers where their video requests are routed to the Video Service they are currently using.
-* In the future, events will allow customers to select on screen items with voice. For example, “_show me popular comedies_” could display a list of results which are sent to Alexa via a LIST_ACTIVE event. A customer voice selection would then choose from on screen items instead of the broad catalog.
+* Events verify the customer is using Video Services, which allows for non-ambiguous customer requests towards video (and away from music). For example, ‘play Star Wars’ could refer to the soundtrack or the movie. With Events, the request will resolve to the movie.
+* Events inform the Alexa platform to route transport commands through to Video Services rather than taking action on the Alexa device itself. For example, the ‘_Alexa pause_’ command will send the request to Video Services instead of the Echo device.
+* Events inform Video Services which of its microservices should get the request by knowing which is actively in use. This is critical for a predictable customer experience.
+* In the future, events will allow customers to select on screen items with voice. For example, “_show me popular comedies_” could display a list of results which are sent to Alexa via a LIST_ACTIVE event. A customer voice selection would then choose from on screen items instead of the broad catalog from metadata.
 
 ### SNS Event Messages
 Amazon Simple Notification Service (Amazon SNS) is a web service that uses pub/sub messaging and mobile notifications services for coordinating the delivery of messages to subscribing endpoints and clients.
@@ -78,10 +80,10 @@ Alexa expects Events to be sent via the AWS SNS framework. Video Services is req
 
 | Command   |     Description     |  Timing |
 |----------|-------------|------|
-| POWER_ON |  This event describes the device waking from an off or low power state, or an application launching. This event signals a customer's intent to use the device or service. | One time at event occurrence |
-| IN_USE |   This event describes discrete customer activity that can be considered active use. Remote control usage, a Channel Navigation, an Application Launched, Video Playback started, Transport Controls used, etc. These events should not be passive.  For example, ‘_video is playing_’.   |  State changes every 5 minutes if continued. |
-| IS_PLAYING (playing, paused) |This event describes that video playback is currently underway. This event at a minimum should include the IS_PLAYING flag, and optionally the state of the player (playing, paused). |    Once when state changes and every 30 minutes while player is active. |
-| POWER_OFF |    This event describes the device powering off/entering low power mode or application exit. This event signals a customer's intent to stop using the device or service. This is critical to releasing platform focus on Video devices and return to standard 'music' mode.   |  One time at event occurrence |
+| POWER_ON |  Describes the device waking from an off or low power state, or an application launching. This event signals a customer's intent to use the device or service. | One time at event occurrence. |
+| IN_USE |  Describes discrete customer activity that can be considered active use. For example, remote control usage, channel navigation, an application launched, video playback started, etc. These events should not be passive.  For example, ‘_video is playing_’.   |  State changes every 5 minutes if continued. |
+| IS_PLAYING (playing, paused) |Describes video playback as occurring. This event should include the IS_PLAYING flag, and optionally the state of the player (playing, paused). |    Once when state changes and every 30 minutes while player is active. |
+| POWER_OFF | Describes the device powering off/entering low power mode or application exit. This event signals a customer's intent to stop using the device or service. This is critical to releasing platform focus on video devices and return to standard 'music' mode.   |  One time at event occurrence. |
 
 ### SNS Event API
 Following is the format expected of the SNS message.
