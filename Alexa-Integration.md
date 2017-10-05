@@ -77,4 +77,6 @@ Following is the format expected of the SNS message.
 
 The endpointId below is base64 encoded version of  {"skillId":"amzn1.ask.skill.6846bb3a-108c-4947-a3c2-02c3ff605e36","stage":"development"} followed by the actual endpointId of the device assigned during Discovery. e.g.: eyJza2lsbElkIjoiYW16bjEuYXNrLnNraWxsLjY4NDZiYjNhLTEwOGMtNDk0Ny1hM2MyLTAyYzNmZjYwNWUzNiIsInN0YWdlIjoiZGV2ZWxvcG1lbnQifQ==_endpointId.
 
-<img src="https://99z2iw-dm2306.files.1drv.com/y4m_Tp9ykOT1ij7Fxo_qd5WwzMcH0qhT5U2UeMlSBT7EOZIqN57Zhjj1JvfL8wdOOw42XQhZR7cIolKO8O-vdVUcqdOmKEb9EnIcepFj6NrjQnZiYrFVomOuTJslOcx3IoDqDfWlPvGfKy-NDfNYuVWbV-ROZQs6zR0XsV5covQ_0-hrIR6yXzfmpj1VKNWomBcicqjNNbZ8rk6kJwQmMKISQ?width=469&height=168&cropmode=none">
+`{
+
+"endpointId" : "dummyDeviceId" ,`
