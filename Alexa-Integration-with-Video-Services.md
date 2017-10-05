@@ -15,7 +15,7 @@ In Amazon Alexa terminology, a "skill" is a unique capability configured through
 There are three distinct customer use case scenarios for the Alexa voice command system within Video Services.
 
 1. Functionality during real-time programming
-2. Trick functionality for Video On Demand (VOD)
+2. Trick functionality for Video On Demand (VOD) and Digital Video Recording (DVR)
 3. Searching across content (aka "assets")
 
 The search system will be configured to function using the following voice commands.
@@ -23,18 +23,18 @@ The search system will be configured to function using the following voice comma
 | Command   |     Usage     | 
 |----------|-------------|
 | “_Tune to channel x_” | real-time| 
-| “_pause_” |real-time, VOD | 
-| “_play_” | real-time, VOD| 
-| “_rewind x second or minutes_"  | VOD | 
-|“_fast forward x second or minutes_"  | VOD| 
-| “_mute audio_”  |real-time, VOD | 
-|“_lower volume_”  | real-time, VOD| 
-|“_increase volume_” |real-time, VOD | 
-|"_search for..._" |content search | 
+| “_pause_” |real-time, VOD, DVR | 
+| “_play_” | real-time, VOD, DVR| 
+| “_rewind x second or minutes_"  | VOD, DVR | 
+|“_fast forward x second or minutes_"  | VOD, DVR| 
+| “_mute audio_”  |real-time, VOD, DVR | 
+|“_lower volume_”  | real-time, VOD, DVR| 
+|“_increase volume_” |real-time, VOD, DVR | 
+|"_search for..._" |content search, VOD, DVR | 
 
-Note: content searches use asset metadata to retrieve results. For example, title, actors, plot synopsis, recommendations, etc.
+Note: video searches use asset metadata to retrieve results. For example, title, actors, plot synopsis, recommendations, etc.
 
-If functionality is not available for a given scenario (such as attempting to use fast forward during a live broadcast) the Alexa response will be "_Functionality not available for this type of programming._"
+If functionality is not available for a given scenario (such as attempting to use fast forward during live programming) the Alexa response will be "_Functionality is not available for this type of programming._."
 
 ## Alexa Companion App
 The Alexa Companion App is a prerequisite for building a link between customers' Amazon Alexa devices (such as Echo) and STBs. The Alexa Companion App is free for iOS, Android and Fire Operating Systems.
