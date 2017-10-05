@@ -38,11 +38,11 @@ The search system is configured to function using the following voice commands.
 |“_increase volume_” |real-time, VOD | 
 |"_search for..._" |content search | 
 
-Note: content searches use asset metadata to retrieve results.  For example, title, actors, plot synopsis, recommendations, etc.
+Note: content searches use asset metadata to retrieve results. For example, title, actors, plot synopsis, recommendations, etc.
 
 If functionality is not available for a given scenario (such as attempting to use fast forward during a live broadcast) the system response will be "_Functionality not available for this type of programming._" 
 
-For each Alexa Linked account, Alexa cloud sends a Discover directive in a periodic interval to the Verizon Skill Proxy.
+For each Alexa Linked account, Alexa cloud sends a Discover directive in a periodic interval to the Video Skill Proxy.
 
 In addition to the periodic message, Alexa also sends the same Discover directive when a user has initiated device pairing by selecting "Manage Devices" in the Alexa Companion App.
 
@@ -58,8 +58,8 @@ The snapshot below shows the configuration page for the custom skills added by a
 
 | Field   |     Description     | 
 |----------|-------------|
-|  Service Endpoint Type | TBD| 
-|Authorization URL |Used by the Alexa Companion App to request the authorization code from the AuthServer. | 
+| Service Endpoint Type | TBD| 
+| Authorization URL |Used by the Alexa Companion App to request the authorization code from the AuthServer. | 
 | Client Id |TBD| 
 | Domain List  | TBD | 
 |Scope | TBD| 
