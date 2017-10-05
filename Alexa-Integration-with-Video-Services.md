@@ -14,9 +14,9 @@ In Amazon Alexa terminology, a "skill" is a unique capability configured through
 ### Voice Commands
 There are three distinct customer use case scenarios for the Alexa voice command system within Video Services.
 
-1. Functionality during real-time programming
-2. Trick functionality for Video On Demand (VOD) and Digital Video Recording (DVR)
-3. Searching across content (aka "assets")
+1. Functionality during real-time programming.
+2. Trick functionality for Video On Demand (VOD) and Digital Video Recording (DVR).
+3. Searching across content (aka "assets") in addition to customer favorites and recommendations.
 
 The search system will be configured to function using the following voice commands.
 
@@ -32,7 +32,7 @@ The search system will be configured to function using the following voice comma
 |“_increase volume_” |real-time, VOD, DVR | 
 |"_search for..._" |content search, VOD, DVR | 
 
-Note: video searches use asset metadata to retrieve results. For example, title, actors, plot synopsis, recommendations, etc.
+Note: video searches use asset metadata to retrieve results. For example, title, actors, plot synopsis, etc.
 
 If functionality is not available for a given scenario (such as attempting to use fast forward during live programming) the Alexa response will be "_Functionality is not available for this type of programming._."
 
