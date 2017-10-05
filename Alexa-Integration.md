@@ -48,10 +48,6 @@ In addition to the periodic message, Alexa also sends the same Discover directiv
 
 Account-Services has an API /v1/account/devices which returns information of all the devices under a given account.
 
-The Discover directive sent from Alexa Cloud has the following fields.
-
-Alexa Cloud expects a response which contains an array of Endpoint objects for every Alexa capable device under the User's account.
-
 ## Integration
 The snapshot below shows the configuration page for the custom skills added by a third party developer.
 <img src="https://9tz2iw-dm2306.files.1drv.com/y4mSb8Ka_WNRDQ8eX2K-tfnqh-yZdPXNpTTyTytblkuGO-mbJtijyuWtiWGMxyHdWaT6HAWOBVpzIDL59WJMOo2u3ZOwCoVJTmvUWWv1bdu51aY9XIr2wyaf40OS5xVHTQ9QCifXQV3hMkjJFqhWpGMCr4WjJ9OsEut2sE3NNtlRak-6uY1AWibX7IuL8QhB_xo9Md--97MhAXx8OgTb_MiPA?width=806&height=1079&cropmode=none">
@@ -89,7 +85,7 @@ Alexa expects Events to be sent via the AWS SNS framework. Video Services is req
 | Command   |     Description     |  Timing |
 |----------|-------------|------|
 | POWER_ON |  This event describes the device waking from an off or low power state, or an application launching. This event signals a customer's intent to use the device or service. | One time at event occurrence |
-| IN_USE |   This event describes discrete customer activity that can be considered active use. Remote control usage, a Channel Navigation, an Application Launched, Video Playback started, Transport Controls used, etc. These events should NOT be passive, like ‘video is playing’.   |   Once when state changes and once every 5 minutes if continued. |
+| IN_USE |   This event describes discrete customer activity that can be considered active use. Remote control usage, a Channel Navigation, an Application Launched, Video Playback started, Transport Controls used, etc. These events should not be passive.  For example, ‘_video is playing_’.   |  State changes every 5 minutes if continued. |
 | IS_PLAYING (playing, paused) |This event describes that video playback is currently underway. This event at a minimum should include the IS_PLAYING flag, and optionally the state of the player (playing, paused). |    Once when state changes and every 30 minutes while player is active. |
 | POWER_OFF |    This event describes the device powering off/entering low power mode or application exit. This event signals a customer's intent to stop using the device or service. This is critical to releasing platform focus on Video devices and return to standard 'music' mode.   |  One time at event occurrence |
 
@@ -101,3 +97,7 @@ The endpointId is a base64 encoded version of  `{"skillId":"amzn1.ask.skill.6846
 
 > Example: eyJza2lsbElkdummysyntaxnNraWxsLjY4NDZiYjNhdummysyntaxNWUzNiIsInN0YWdlIjoiZGV2ZWxvcG1lbnQifQ==_endpointId` 
 
+## TBD
+The Discover directive sent from Alexa Cloud has the following fields.
+
+Alexa Cloud expects a response which contains an array of Endpoint objects for every Alexa capable device under the User's account.
