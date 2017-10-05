@@ -58,7 +58,7 @@ The screen shot below shows the configuration page for account linking.  This wi
 |Authorization Grant Type | Select Implicit grant.| 
 |Access Token URI|The authorization code is used by Alexa Cloud to retrieve the access token and refresh token.  | 
 |Client Secret |A string statement to allow Alexa to authenticate with the Access Token URI.| 
-|Client Authorization Scheme |TBD | 
+|Client Authorization Scheme |Select HTTP basic. | 
 
 ### Data Flow
 
