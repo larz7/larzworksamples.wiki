@@ -1,21 +1,21 @@
 ## Overview of Functionality
-This document describes integrating Amazon Alexa speech recognition technology with IPTV Video Services. The goal is for voice commands from remote devices to be recognized by Set Top Boxes (STBs).
+This document describes integrating Alexa Voice Service with IPTV Video Services. The goal is for voice commands through  remote devices to be recognized by Set Top Boxes (STBs).
 
-## About Video Services
-The Video Services ecosystem consists of the following.
+## About IPTV Video Services
+The IPTV Video Services ecosystem consists of the following.
+*  **Customers** interacting with their Alexa device, a remote device and STB.
 * The **Video Skills API** is a schema containing [voice commands](https://github.com/larz7/larzworksamples/wiki/Alexa-Integration#voice-commands) which are converted to Directives (JSON messages) that are sent to Video Services.
-* **Video Services is composed of several microservices** which communicate with the Video Skills API.
-*  **AWS Lambda** is a cloud service offered by AWS that will host some Video Services microservices supporting the Video Skills API.
-*  **Customers** interacting with the Alexa device and Video Services.
+* **Video Services is composed of several microservices** which enables streaming video content.
+*  **AWS Lambda** is a cloud service offered by AWS that will host the microservices within Video Services which support the Video Skills API.
 
 ## Video Skills API
-In Amazon Alexa terminology, a skill is a unique capability configured through a customized API. The Video Skills API will serve to communicate with Video Services for streaming video content.
+In Amazon Alexa terminology, a skill is a unique capability configured through a customized API. The Video Skills API will serve to communicate with Video Services.
 
 ### Voice Commands
-There are three distinct customer use case scenarios for Alexa voice commands to be used within Video Services.
+There are three distinct use case scenarios for Alexa voice commands to be used by customers.
 
 1. Functionality during real-time programming.
-2. Trick functionality for Video On Demand (VOD) and Digital Video Recording (DVR) playback.  Trick functions include fast forward and lookback.
+2. Trick functionality for Video On Demand (VOD) and Digital Video Recording (DVR) playback. Trick functions include fast forward and rewind.
 3. Searching across content (aka "assets"), including customer favorites and recommendations.
 
 The search system will initially be configured to function using the following voice commands.
