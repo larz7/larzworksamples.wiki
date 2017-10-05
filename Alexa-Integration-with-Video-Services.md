@@ -86,7 +86,7 @@ Alexa Cloud expects device state related information to be made aware of in the 
 ### SNS Event Messages
 Amazon Simple Notification Service (Amazon SNS) is a web service that uses pub/sub messaging and mobile notifications services for coordinating the delivery of messages to subscribing endpoints and clients.
 
-Alexa expects Events to be sent via the AWS SNS framework. Video Services is required to have a SNS topic and publish Events from all Alexa capable STBs to this topic.
+Alexa expects Events to be sent via the AWS SNS framework. Video Services is required to have a SNS topic and publish Events from all Alexa capable STBs to the designated topic.
 
 | Command   |     Description     |  Timing |
 |----------|-------------|------|
