@@ -4,7 +4,7 @@ This document describes integrating Amazon Alexa speech recognition technology w
 ## About Video Services
 The Video Services ecosystem consists of the following.
 * The **Video Skills API** is a schema containing [voice commands](https://github.com/larz7/larzworksamples/wiki/Alexa-Integration#voice-commands) which are converted to Directives (JSON messages) that are sent to Video Services.
-* **Video Services is composed of several microservices** which uses pub/sub to communicate with the Video Skills API.
+* **Video Services is composed of several microservices** which communicate with the Video Skills API.
 *  **AWS Lambda** is a cloud service offered by AWS that will host some Video Services microservices supporting the Video Skills API.
 *  **Customers** interacting with the Alexa device and Video Services.
 
@@ -55,17 +55,17 @@ The screen shot below shows the configuration page for account linking.  This wi
 | Domain List  |Enter any domains other than the Authorization URL where content is retrieved. | 
 |Scope | TBD | 
 | Redirect URLs  |Used by the OAuthServer to redirect the user and linked authorization code after a successful SSO.| 
-|Authorization Grant Type | Select Implicit grant.| 
+|Authorization Grant Type | Select Implicit Grant.| 
 |Access Token URI|The authorization code is used by Alexa Cloud to retrieve the access token and refresh token.  | 
 |Client Secret |A string statement to allow Alexa to authenticate using the Access Token URI.| 
 |Client Authorization Scheme |Select HTTP basic. | 
 
 ### Data Flow
 
-* For each Alexa Linked account, Alexa Cloud sends a Discover directive in a periodic interval to the Video Skills API.  This is a JSON message to discover is asking what skills are being used.  The Discover directive has the following fields.
+* For each Alexa Linked account, Alexa Cloud sends a Discover Directive in a periodic interval to the Video Skills API.  The Discover Directive is a JSON message to discover what skills are being used.
 <img src="https://6tz2iw-dm2306.files.1drv.com/y4mSRAJGntLj36Qqvbw6cowSlGm9toMOF3vJCJPuV56_Zpa-bTJVy3GnPESqLD1IjgnuzxtFm43ipTiPKKl3gm_sCOrlPfowLOdGRs2CLyNoubWClilfzyb3JE2eEctEJK-FAW-T9IEXKGo_rMOiqtSR7SdAvylMQuUC35EZN7gEP_GQtcBotfk2KYMvanx_sHIhtz2g6IpXqQX6_dASk0ISw?width=1250&height=504&cropmode=none">
 
-* In addition to the periodic message, Alexa also sends the same Discover directive when a user has initiated device pairing by selecting Manage Devices in the Alexa Companion App.
+* In addition to a periodic message, Alexa also sends the same Discover Directive when a user has initiated device pairing by selecting the Manage Devices option in the Alexa Companion App.
 
 * The Account-Services microservice uses an API ``/v1/account/devices`` which returns details of all the devices under a given account.
 
@@ -73,11 +73,11 @@ The screen shot below shows the configuration page for account linking.  This wi
 <img src="https://9dz2iw-dm2306.files.1drv.com/y4m2UNWxH3xiu_KE7FBIEzTHfKsFh_v7Ny3wulFguA1p3qmPK9-dm1jLu3-W5_u8gdHKS8EQUGR5x4pojZ_f5oMpHD_aFP8CEPMCDjNnWOR-HGBcdbqWNp8Funbr2CSgUV4Pip8v-0nIBoapj8cxJRcrhrXbLPjUYjM0dq-PStEI4ajQ9JzpF1AA0N01aGnk_ssx-t8c41ck9gyXxhx6h594Q?width=1258&height=1178&cropmode=none">
 
 ### OAuth Server
-The OAuthServer is used to provide authentication service (accessToken) for the Alexa Companion App and Alexa Skill API to communicate with the Video Services which in turn communicates with STBs. It also provides the service for keeping track of the pairing between an Alexa device and a STB for each account.
+The OAuthServer is used to provide authentication services (accessToken) for the Alexa Companion App and Alexa Skill API to communicate with Video Services which in turn communicates with STBs. It also provides the service for keeping track of the pairing between an Alexa device and a STB for each account.
 
 ## Cloud Details
 ### Eventing
-Alexa Cloud expects device state related information to be made aware of in the form of Events for the following reasons.
+Alexa Cloud expects device state related information to be sent in the form of Events for the following reasons.
 
 * Events verify the customer is using Video Services, which allows for non-ambiguous customer requests towards video (and away from music). For example, ‘play Star Wars’ could refer to the soundtrack or the movie. With Events, the request will resolve to the movie.
 * Events inform the Alexa platform to route transport commands through to Video Services rather than taking action on the Alexa device itself. For example, the ‘_Alexa pause_’ command will send the request to Video Services instead of the Echo device.
