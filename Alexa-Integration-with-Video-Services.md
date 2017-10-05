@@ -3,7 +3,7 @@ IPTV will be transitioning to Alexa for integrating speech recognition technolog
 
 ## Video Services
 The Video Services ecosystem consists of the following.
-* The **Video Skill API** is a schema containing the [voice commands](https://github.com/larz7/larzworksamples/wiki/Alexa-Integration#voice-commands) which are converted to Directives (JSON messages) that are sent to Video Services.
+* The **Video Skill API** is a schema containing [voice commands](https://github.com/larz7/larzworksamples/wiki/Alexa-Integration#voice-commands) which are converted to Directives (JSON messages) that are sent to Video Services.
 * **Video Services is composed of many microservices**, some of which receive messages from the Video Skill API and sends them back to Video Services using the accessToken provided during authentication flow.
 *  **AWS Lambda** is a cloud compute service offered by AWS that will host Video Services code.
 *  **Customers** interacting with the Alexa device and the video services.
@@ -90,13 +90,13 @@ Alexa expects Events to be sent via the AWS SNS framework. Video Services is req
 
 | Command   |     Description     |  Timing |
 |----------|-------------|------|
-| POWER_ON |  Describes the device waking from an off or low power state, or an application launching. This event signals a customer's intent to use the device or service. | One time at event occurrence. |
-| IN_USE |  Describes discrete customer activity that can be considered active use. For example, remote control usage, channel navigation, an application launched, video playback started, etc. These events should not be passive.  For example, ‘_video is playing_’.   |  State changes every 5 minutes if continued. |
+| POWER_ON |  Identifies the device waking from an off or low power state, or an application launching. This event signals a customer's intent to use the device or service. | One time at event occurrence. |
+| IN_USE |  Identifies customer activity that can be considered active use. For example, remote control usage, channel navigation, an application launched, video playback started, etc. These events should not be passive.  For example, ‘_video is playing_’.   |  State changes every 5 minutes if continued. |
 | IS_PLAYING (playing, paused) |Describes video playback as occurring. This event should include the IS_PLAYING flag, and optionally the state of the player (playing, paused). |    Once when state changes and every 30 minutes while player is active. |
-| POWER_OFF | Describes the device powering off/entering low power mode or application exit. This event signals a customer's intent to stop using the device or service. This is critical to releasing platform focus on video devices and return to standard 'music' mode.   |  One time at event occurrence. |
+| POWER_OFF | Identifies the device powering off/entering low power mode or application exit. This event signals a customer's intent to stop using the device or service. This is critical to releasing platform focus on video devices and return to standard 'music' mode.   |  One time at event occurrence. |
 
 ### SNS Event API
-Following is the format expected of the SNS message.
+The SNS message needs to be in the following format.
 <img src="https://9nz2iw-dm2306.files.1drv.com/y4mVFgLjW-r55rlx4Zu1mD-5_o3sn7yCLE_ibUz0fj7LIECpgub9eBJk5zww2oO03r4KUIKfVF3T5WfKqhjxB6ku1usewe7Zs_GySWERe0AfMrqy0AwYEOcDKJ0VR2VDISwn7_NKhLd1Mm9J3lmy3mk5rHAeD5VEpSKeFYROvULZXXnUy0LLXJLVSlghKnU7sXXjxHKZmWoCt1Kk6hHxo31gw?width=483&height=249&cropmode=none">
 
 The endpointId is a base64 encoded version of  `{"skillId":"amzn1.ask.skill.6846bb3a-108c-4947-a3c2-02c3ff605e36","stage":"development"}` followed by the actual endpointId of the device assigned during Discovery. 
