@@ -101,7 +101,7 @@ The SNS message needs to be in the following format.
 
 The endpointId is a base64 encoded version of  `{"skillId":"amzn1.ask.skill.6846bb3a-108c-4947-a3c2-02c3ff605e36","stage":"development"}` followed by the actual endpointId of the device assigned during Discovery. 
 
-> Example: eyJza2lsbElkdummysyntaxnNraWxsLjY4NDZiYjNhdummysyntaxNWUzNiIsInN0YWdlIjoiZGV2ZWxvcG1lbnQifQ==_endpointId` 
+> Example: eyJza2lsbElkdummystringNraWxsLjY4NDZiYjNhdummystringNWUzNiIsInN0dummystring2ZWxvcdummystring==_endpointId` 
 
 
 
