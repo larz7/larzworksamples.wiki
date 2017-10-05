@@ -45,7 +45,7 @@ From [alexa.amazon.com](https://alexa.amazon.com), use the setup wizard to confi
 
 ## Alexa Integration
 The screen shot below shows the configuration page for account linking.  This will create links between Alexa and Video Services users.
-<img src="https://9tz2iw-dm2306.files.1drv.com/y4mSb8Ka_WNRDQ8eX2K-tfnqh-yZdPXNpTTyTytblkuGO-mbJtijyuWtiWGMxyHdWaT6HAWOBVpzIDL59WJMOo2u3ZOwCoVJTmvUWWv1bdu51aY9XIr2wyaf40OS5xVHTQ9QCifXQV3hMkjJFqhWpGMCr4WjJ9OsEut2sE3NNtlRak-6uY1AWibX7IuL8QhB_xo9Md--97MhAXx8OgTb_MiPA?width=806&height=1079&cropmode=none">
+<img src="https://8dz2iw-dm2306.files.1drv.com/y4mRkmWelFQGOpX544Fp8Ptro6X7itJ8CEON4hDNxT1p6NAdzHNAO2rjipvS9JW7UCfb1hEc3KnfbGzB0ZGVlYaj5GKWfFlMl_xuQV8fdrLfHw0abn2JZ8VAAJbQL10oB-S8bJznA0srsuOn8-zcoXSODwDHOFGXE0B9nVv_oIc58bE4JtqB9cwmgfJXdmxGKABKbfqBTKUPp0xMROeryWpQg?width=806&height=1079&cropmode=none">
 
 | Field   |     Description     | 
 |----------|-------------|
@@ -98,7 +98,7 @@ Alexa expects Events to be sent via the AWS SNS framework. Video Services is req
 
 ### SNS Event API
 The SNS message needs to be in the following format.
-<img src="https://9nz2iw-dm2306.files.1drv.com/y4mVFgLjW-r55rlx4Zu1mD-5_o3sn7yCLE_ibUz0fj7LIECpgub9eBJk5zww2oO03r4KUIKfVF3T5WfKqhjxB6ku1usewe7Zs_GySWERe0AfMrqy0AwYEOcDKJ0VR2VDISwn7_NKhLd1Mm9J3lmy3mk5rHAeD5VEpSKeFYROvULZXXnUy0LLXJLVSlghKnU7sXXjxHKZmWoCt1Kk6hHxo31gw?width=483&height=249&cropmode=none">
+<img src="<img src="https://99z2iw-dm2306.files.1drv.com/y4m_Tp9ykOT1ij7Fxo_qd5WwzMcH0qhT5U2UeMlSBT7EOZIqN57Zhjj1JvfL8wdOOw42XQhZR7cIolKO8O-vdVUcqdOmKEb9EnIcepFj6NrjQnZiYrFVomOuTJslOcx3IoDqDfWlPvGfKy-NDfNYuVWbV-ROZQs6zR0XsV5covQ_0-hrIR6yXzfmpj1VKNWomBcicqjNNbZ8rk6kJwQmMKISQ?width=469&height=168&cropmode=none" width="469" height="168" />">
 
 The endpointId is a base64 encoded version of  `{"skillId":"amzn1.ask.skill.6846bb3a-108c-4947-a3c2-02c3ff605e36","stage":"development"}` followed by the actual endpointId of the device assigned during Discovery. 
 
