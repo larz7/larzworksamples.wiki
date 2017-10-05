@@ -1,30 +1,30 @@
 ## Overview of Functionality
-IPTV will be transitioning to Alexa as speech recognition technology.  Alexa enables users to input voice commands from the Video Streaming Service remote module to the Set Top Box (STB), replacing the legacy voice command system in use currently.  
+IPTV will be transitioning to Alexa as speech recognition technology.  Alexa enables users to input voice commands from the Video Streaming Service remote module to the Set Top Box (STB), replacing the legacy voice command system in use currently.
 
 ## Alexa Companion App
-The Alexa Companion App is a free mobile App for iOS, Android and Fire Tablet that will serve as a link between the Amazon Alexa device (such as Echo) and the STB.<br>
+The Alexa Companion App is a prerequisite for building a link between customers' Amazon Alexa devices (such as Echo) and STBs.  The Alexa Companion App is free for iOS, Android and Fire Operating Systems<br>
+
+From [alexa.amazon.com](https://alexa.amazon.com), use the setup wizard to configure new Alexa devices to an STB for testing.
 
 <img src="https://8tz2iw-dm2306.files.1drv.com/y4mb7kPf1tVA5a8GfpOf43MFUgN1ud_I-fwCShzuLrEZF8usMCns2TkM_7Ql15S20xJlaH5oNFrNJy0NuZgWM0zEtil-ooOAvUlFxdzcnroo8xU0JnRwc1mOlvAw6HALczSMXUIU1kEJwIluot-h8F5nzBoVt_56hxRT4OXBz45r8XNbK57OZn-wIbT02vLJXhzKU507SI_jeWM9qGVvYau7Q?width=1503&height=519&cropmode=none">
 
-The Orchestrator service is an orchestration layer that enables client apps (set-top box, mobile devices and the FiOS website) to interact the back end services.   Apps make calls into Maestro to perform various actions such as setup calls - bootup, auth, user preferences, account and device management. Maestro orchestrates all search and playback related APIs and provides client apps with the metadata about the content.
-
 ## Video Skills Proxy
-Using Amazon Alexa terminology, a "skill" is a unique capability configured through an API we will build called the Video Skill API.  The Video Skill API communicates with Video Service.
+In Amazon Alexa terminology, a "skill" is a unique capability configured through an API we will build.  This document refers to the API as the Video Skill API.  The Video Skill API communicates with Video Services which contains the IPTV ecosystem of microservices necessary for streaming video content.
 
-The Video Skill ecosystem consists of the following.
+The Video Streaming Services ecosystem consists of the following.
 *  **Customers** interacting with the Alexa device and the video services.
-* The **Video Skill API** is a schema containing the [voice commands](https://github.com/larz7/larzworksamples/wiki/Alexa-Integration#voice-commands) and converts them to directives (JSON messages) that are sent to the Voice Skill Service.
-*  **AWS Lambda** is a cloud compute service offered by AWS that hosts the Video Skill Service code.
-* The **Voice Skill Service** receives messages from the Video Skill API and sends them to Video Services using the accessToken provided during authentication flow.
+* The **Video Skill API** is a schema containing the [voice commands](https://github.com/larz7/larzworksamples/wiki/Alexa-Integration#voice-commands) which are converted to Directives (JSON messages) that are sent to the Voice Skill Service.
+*  **AWS Lambda** is a cloud compute service offered by AWS that will host the Video Skill Service code.
+* **Video Skill Services** receive messages from the Video Skill API and sends them back to Video Services using the accessToken provided during authentication flow.
 
 ### Voice Commands
-There are three distinct use case scenarios for the Alexa voice command system.
+There are three distinct customer use case scenarios for the Alexa voice command system within Video Services.
 
 1. Functionality during real-time programming
 2. Trick functionality for Video On Demand (VOD)
 3. Searching across content (aka "assets")
 
-The search system is configured to function using the following voice commands.
+The search system will be configured to function using the following voice commands.
 
 | Command   |     Usage     | 
 |----------|-------------|
@@ -40,13 +40,7 @@ The search system is configured to function using the following voice commands.
 
 Note: content searches use asset metadata to retrieve results. For example, title, actors, plot synopsis, recommendations, etc.
 
-If functionality is not available for a given scenario (such as attempting to use fast forward during a live broadcast) the system response will be "_Functionality not available for this type of programming._" 
-
-For each Alexa Linked account, Alexa cloud sends a Discover directive in a periodic interval to the Video Skill Proxy.
-
-In addition to the periodic message, Alexa also sends the same Discover directive when a user has initiated device pairing by selecting "Manage Devices" in the Alexa Companion App.
-
-Account-Services has an API /v1/account/devices which returns information of all the devices under a given account.
+If functionality is not available for a given scenario (such as attempting to use fast forward during a live broadcast) the Alexam response will be "_Functionality not available for this type of programming._" 
 
 ## Integration
 The snapshot below shows the configuration page for the custom skills added by a third party developer.
@@ -97,7 +91,14 @@ The endpointId is a base64 encoded version of  `{"skillId":"amzn1.ask.skill.6846
 
 > Example: eyJza2lsbElkdummysyntaxnNraWxsLjY4NDZiYjNhdummysyntaxNWUzNiIsInN0YWdlIjoiZGV2ZWxvcG1lbnQifQ==_endpointId` 
 
-## TBD
-The Discover directive sent from Alexa Cloud has the following fields.
+## Data Flow
+**For each Alexa Linked account, Alexa cloud sends a Discover directive in a periodic interval to the Video Skill Proxy.**
 
-Alexa Cloud expects a response which contains an array of Endpoint objects for every Alexa capable device under the User's account.
+**The Discover directive sent from Alexa Cloud has the following fields.**
+
+**In addition to the periodic message, Alexa also sends the same Discover directive when a user has initiated device pairing by selecting "Manage Devices" in the Alexa Companion App.**
+
+**The Account-Services microservice uses an API `/v1/account/devices` which returns details of all the devices under a given account.**
+
+**Alexa Cloud expects a response which contains an array of Endpoint objects for every Alexa capable device under the User's account.**
+
