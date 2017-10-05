@@ -9,7 +9,7 @@ The IPTV Video Services ecosystem consists of the following.
 *  **AWS Lambda** is a cloud service offered by AWS that will host the microservices within Video Services which support the Video Skills API.
 
 ## Video Skills API
-In Amazon Alexa terminology, a skill is a unique capability configured through a customized API. The Video Skills API will serve to communicate with Video Services.
+In Amazon Alexa terminology, a skill is a unique capability configured through a customized API. A Video Skills API will be built to communicate with Video Services.
 
 ### Voice Commands
 There are three distinct use case scenarios for Alexa voice commands to be used by customers.
