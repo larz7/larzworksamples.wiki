@@ -75,8 +75,16 @@ Alexa expects events to be sent via the AWS SNS framework. We are expected to cr
 ### SNS Event API
 Following is the format expected of the SNS message.
 
-The endpointId below is base64 encoded version of  {"skillId":"amzn1.ask.skill.6846bb3a-108c-4947-a3c2-02c3ff605e36","stage":"development"} followed by the actual endpointId of the device assigned during Discovery. e.g.: eyJza2lsbElkIjoiYW16bjEuYXNrLnNraWxsLjY4NDZiYjNhLTEwOGMtNDk0Ny1hM2MyLTAyYzNmZjYwNWUzNiIsInN0YWdlIjoiZGV2ZWxvcG1lbnQifQ==_endpointId.
+The endpointId below is base64 encoded version of  {"skillId":"amzn1.ask.skill.6846bb3a-108c-4947-a3c2-02c3ff605e36","stage":"development"} followed by the actual endpointId of the device assigned during Discovery. e.g.: eyJza2lsbElkdummysyntaxnNraWxsLjY4NDZiYjNhdummysyntaxNWUzNiIsInN0YWdlIjoiZGV2ZWxvcG1lbnQifQ==_endpointId.
 
 `{
 
-"endpointId" : "dummyDeviceId" ,`
+"endpointId" : "dummyDeviceId" ,
+"timeofevent" : "1234727829929,
+"states" : [
+{
+"name" : "active" ,
+"value" : POWER_ON"
+}
+]
+}`
