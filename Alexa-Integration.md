@@ -44,24 +44,24 @@ From [alexa.amazon.com](https://alexa.amazon.com), use the setup wizard to confi
 <img src="https://8tz2iw-dm2306.files.1drv.com/y4mb7kPf1tVA5a8GfpOf43MFUgN1ud_I-fwCShzuLrEZF8usMCns2TkM_7Ql15S20xJlaH5oNFrNJy0NuZgWM0zEtil-ooOAvUlFxdzcnroo8xU0JnRwc1mOlvAw6HALczSMXUIU1kEJwIluot-h8F5nzBoVt_56hxRT4OXBz45r8XNbK57OZn-wIbT02vLJXhzKU507SI_jeWM9qGVvYau7Q?width=1503&height=519&cropmode=none"> 
 
 ## Alexa Integration
-The screen shot below shows the configuration page for the custom skills added to Alexa by a third party developer.
+The screen shot below shows the configuration page for account linking.  This will create link between Alexa and Video Services users.
 <img src="https://9tz2iw-dm2306.files.1drv.com/y4mSb8Ka_WNRDQ8eX2K-tfnqh-yZdPXNpTTyTytblkuGO-mbJtijyuWtiWGMxyHdWaT6HAWOBVpzIDL59WJMOo2u3ZOwCoVJTmvUWWv1bdu51aY9XIr2wyaf40OS5xVHTQ9QCifXQV3hMkjJFqhWpGMCr4WjJ9OsEut2sE3NNtlRak-6uY1AWibX7IuL8QhB_xo9Md--97MhAXx8OgTb_MiPA?width=806&height=1079&cropmode=none">
 
 | Field   |     Description     | 
 |----------|-------------|
 | Service Endpoint Type | TBD| 
 | Authorization URL |Used by the Alexa Companion App to request the authorization code from the AuthServer. | 
-| Client Id |TBD| 
-| Domain List  | TBD | 
+| Client Id |A custom value to designate linking to a skill in the API.| 
+| Domain List  | Enter any domains other than the Authorization URL where content is retrieved. | 
 |Scope | TBD| 
 | Redirect URLs  |Used by the AuthServer to redirect the user after a successful SSO login along with the authorization code. | 
-|Authorization Grant Type | TBD| 
+|Authorization Grant Type | Select Implicit grant.| 
 |Access Token URI|The authorization code is used by Alexa Cloud to retrieve the access token and refresh token.  | 
 |Client Secret |TBD | 
 |Client Authorization Scheme |TBD | 
 
-### Auth Server
-The AuthServer is used to provide authentication service (accessToken) for the Alexa Companion App and Alexa Skill API to communicate with the Video Services which in turn communicates with STBs. It also provides the service for keeping track of the pairing between an Alexa device and a STB for each account.
+### OAuth Server
+The OAuthServer is used to provide authentication service (accessToken) for the Alexa Companion App and Alexa Skill API to communicate with the Video Services which in turn communicates with STBs. It also provides the service for keeping track of the pairing between an Alexa device and a STB for each account.
 
 ## Cloud Details
 ### Eventing
