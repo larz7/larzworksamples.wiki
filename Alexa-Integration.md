@@ -24,17 +24,19 @@ There are three distinct use case scenarios for the Alexa voice command system.
 2. Trick functionality for Video On Demand (VOD)
 3. Searching across content (aka "assets")
 
-For a proof of concept, the search system is configured to function using the following voice commands.
+The search system is configured to function using the following voice commands.
 
-“_Tune to channel x_” (real-time)<br>
-“_pause_”<br>
-“_play_”<br>
-“_rewind x second or minutes_" (VOD)<br>
-“_fast forward x second or minutes_" (VOD)<br>
-“_mute audio_” (real-time, VOD)<br>
-“_lower volume_” (real-time, VOD)<br>
-“_increase volume_” (real-time, VOD)<br>
-"_search for..._" (content search)<br>
+| Command   |     Usage     | 
+|----------|-------------|
+| “_Tune to channel x_” | real-time| 
+| “_pause_” |real-time, VOD | 
+| “_play_” | real-time, VOD| 
+| “_rewind x second or minutes_"  | VOD | 
+|“_fast forward x second or minutes_"  | VOD| 
+| “_mute audio_”  |real-time, VOD | 
+|“_lower volume_”  | real-time, VOD| 
+|“_increase volume_” |real-time, VOD | 
+|"_search for..._" |content search | 
 
 Note: content searches use asset metadata to retrieve results.  For example, title, actors, plot synopsis, recommendations, etc.
 
