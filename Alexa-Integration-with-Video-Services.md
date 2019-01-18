@@ -49,11 +49,11 @@ The screen shot below shows the configuration page for account linking.  This wi
 
 | Field   |     Description     | 
 |----------|-------------|
-| Service Endpoint Type | TBD| 
+| Service Endpoint Type |A web service that accepts requests from and sends responses to the Alexa service in the cloud.| 
 | Authorization URL |Used by the Alexa Companion App to request the authorization code from the AuthServer. | 
 | Client Id |A custom value to designate linking to a skill in the Video Skills API.| 
 | Domain List  |Enter any domains other than the Authorization URL where content is retrieved. | 
-|Scope | TBD | 
+|Scope | The amount of tracking for content attributes and events.  | 
 | Redirect URLs  |Used by the OAuthServer to redirect the user and linked authorization code after a successful SSO.| 
 |Authorization Grant Type | Select Implicit Grant.| 
 |Access Token URI|The authorization code is used by Alexa Cloud to retrieve the access token and refresh token.  | 
