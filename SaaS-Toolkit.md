@@ -69,7 +69,7 @@ db.mongodb.username = "client-rw"
 db.mongodb.password = "dummypass"
 
 ```
-If you experience a failed, try the following.
+If errors trigger, try the following.
 
 use admin
 db.system.users.remove({})    <== removing all users
