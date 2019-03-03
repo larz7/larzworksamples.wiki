@@ -1,1 +1,0 @@
-Content displayed here is for work portfolio purposes and sandbox testing.  Instructions are intentionally non-functional.
