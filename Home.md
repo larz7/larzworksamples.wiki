@@ -1,3 +1,3 @@
-This is Larz's work environment for deploying apps and services to the cloud. Docs serve as a testbed for generating HTML from GitHub using tools such as Jekyll, Sphinx, and Hugo.
+This is Larz's work environment for staging documentation and testing static web generator tools such as Jekyll, Sphinx, and Hugo.
 
-**In the interest of intellectual property, all of the documentation is either intentionally incomplete, superseded or deprecated.**
+**all of the documentation here was usable at some point but has not been updated recently.**
