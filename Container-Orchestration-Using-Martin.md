@@ -2,7 +2,7 @@
 
 <p>Martin is a automated software application lifecycle and deployment orchestration tool for teams using a containerized datacenter. Martin can deploy applications to as many datacenters as needed, including containerized spaces within a cloud.
 
-The central purpose of having a containerized datacenter is to isolate app development from network traffic while providing a secure and convenient development environment for software engineers. By packaging apps within containers, all runtime executions run exclusively in a datacenter the same way as it would on a local laptop. Containers can be torn down and rebuilt quickly. Having this capability is essential for application development with large scale overhead such as memory consumption and testing needs.
+The central purpose of having a containerized datacenter is to isolate app development from network traffic while providing a secure and convenient development environment for software engineers. By packaging apps within containers, all runtime executions run exclusively in a datacenter with the same functionality as it would on a local laptop. Containers can be torn down and rebuilt quickly. Having this capability is essential for application development with large scale overhead such as memory consumption and testing needs.
 
 <p>
 <h1>Environment Compatibility</h1>
