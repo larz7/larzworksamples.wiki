@@ -1,18 +1,18 @@
 ## Overview
-The following instructions apply to the server back end service for a SaaS toolset and browser client app.  Installing the toolkit and client app will enable you to manage the many workflows that power the product.
+The following instructions apply to the server back end service for a SaaS toolset and browser client app. Installing the toolkit and client app will enable you to manage the many workflows that power the SaaS product.
 
 The back end service includes:
 
 * A proxy system that proxies:
-  * Simple proxy for forwarding requests to get around cross-domain restrictions
-  * HMAC proxy for forwarding requests to integration services
-  * S2S proxy for managing services through discovery and devadmin
-* Monitoring of proxied requests to monitor health of workflow services
-* Other miscellaneous back end services required by the `Client`
+  * A simple proxy for forwarding requests to get around cross-domain restrictions.
+  * A HMAC proxy for forwarding requests to integration services.
+  * A S2S proxy for managing services through discovery and devadmin.
+* Monitoring of proxied requests to monitor health of workflow services.
+* Other miscellaneous back end services required by the `Client`.
 
 ## Prerequisites
 
-* Make sure you have at a minimum **Java 7** installed. The default version installed on Mac OSX is Java 6.  You will need to install the latest version of Java if you have not done so already.
+* Make sure you have **Java 7** or above installed. The current default version installed on Mac OSX is Java 6.  You will need to install the latest version of Java if you have not done so already.
 
 * Make sure you have a local instance of MongoDB running. You should use Version 2 since QA has encountered problems using Mongo 3 . Brew will install MongoDB version 3 by default.  Run `brew install mongodb`.
 
