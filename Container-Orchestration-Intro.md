@@ -2,7 +2,7 @@
 
 <p>Nelson is a open source, automated application lifecycle and deployment orchestration tool for a Dockerized datacenter. Nelson was built with the intention of automating as many aspects to the application deployment workflow as possible.  Nelson is run on a single tenant and can deploy applications to as many datacenters as needed.<br>
 <p>
-You can utilize Nelson with cluster managers such as <a href="https://www.nomadproject.io/">Nomad</a>, <a href="https://www.docker.com/products/docker-swarm">Swarm</a> and <a href="http://mesos.apache.org/">Mesos</a> (Marathon &amp; Chronos). Nelson is best suited for runtime environments that have a scheduler in place since Nelson exclusively handles application lifecycle and overall deployment orchestration.</p>
+You can utilize Nelson in concert with cluster managers such as <a href="https://www.nomadproject.io/">Nomad</a>, <a href="https://www.docker.com/products/docker-swarm">Swarm</a> and <a href="http://mesos.apache.org/">Mesos</a>. Nelson exclusively handles application lifecycle and overall deployment orchestration so you will need a scheduler runtime environments.</p>
 <p>
 <h1 id="overview-workflow">
   Workflow
