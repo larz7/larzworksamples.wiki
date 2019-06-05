@@ -10,9 +10,9 @@ The following instructions apply to the server back end service for a SaaS tools
 
 ## Prerequisites
 
-* Make sure you have **Java 7** or above installed. The current default version installed on macOS is Java 6. You will need to install the latest version of Java if you have not done so already.
+* Make sure you have **Java 7** or above installed.
 
-* Make sure you have a local instance of MongoDB running. You should use Version 2 since QA has encountered problems using Mongo 3. Brew will install MongoDB version 3 by default.  Run `brew install mongodb`.
+* Make sure you have a local instance of MongoDB version 2 or above running. Run `brew install mongodb`.
 
 ```sh
 brew install mongodb26
