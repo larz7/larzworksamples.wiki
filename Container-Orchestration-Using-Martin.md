@@ -6,12 +6,12 @@ The central purpose of having a containerized datacenter is to isolate app devel
 
 <p>
 <h1>Environment Compatibility</h1>
-Martin is Git-centric so your configuration is treated as any code checkin to your application repo. This includes the declarative manifest file that Martin uses to receive its instructions. Adopting this approach offers reduced deployment risk. Every change to the system has an audit trail. Changes can be backed out independently when the need arises. There is also a reduced security risk when using Martin. Container images used at runtime and the container registry are not cached and do not store metadata. This approach improves the security posture of your containers when conducting security audits of your development environment.   
+Martin works best in a Git environment. Configuration details are maintained in a manifest file that Martin uses to receive its instructions. The manifest is treated the same as any code checkin to your application repo. Adopting this approach offers reduced deployment risk. Every change to the system has an audit trail. Changes can be backed out independently when the need arises. There is also a reduced security risk with this approach. Container images used at runtime and the container registry are not cached. Martin does not store metadata so your security posture is improved when conducting security audits of your development environment. The metadata Martin requires is automatically generated and flushed after each deployment.
 <p>
 
 * You can utilize Martin in concert with cluster managers such as <a href="https://www.nomadproject.io/">Nomad</a>, <a href="https://www.docker.com/products/docker-swarm">Swarm</a> and <a href="http://mesos.apache.org/">Mesos</a>.
-* You can use any runtime scheduler with Nelson.</p>
-* You can use any CI/CD build tool with Martin. The metadata Martin requires is automatically generated and published with each deployment.
+* You can use any runtime scheduler with Martin.
+* You can use any CI/CD build tool with Martin.
 
 
 
