@@ -1,4 +1,4 @@
-<h1 id="overview" class="page-header">Overview</h1>
+<h1>Overview</h1>
 
 <p>Martin is a automated application lifecycle and deployment orchestration tool for a containerized datacenter. Martin is run on a single tenant and can deploy applications to as many datacenters as needed.
 
