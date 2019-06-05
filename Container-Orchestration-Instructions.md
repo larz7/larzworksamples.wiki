@@ -10,14 +10,14 @@ Martin deploys as a docker container which can be deployed on bare metal with a 
 <ul>
 <li>8-16GB of RAM</li>
 <li>100GB of disk space (preferably SSDs)</li>
-<li>Ubuntu 15.10 (We have found Docker runs faster on Debian bases)</li>
+<li>Ubuntu 15.10 (Docker runs faster on Debian bases)</li>
 </ul>
 
 <h3 id="install-launching" class="linkable">Launching Containers</h3>
 
 <p>The Docker command used to start the system:</p>
 
-<pre><code>docker run --name nelson \
+<pre><code>docker run --name martin \
  --log-driver journald \
  --env-file martin.env \
  -p 8080:9000 \
@@ -32,7 +32,7 @@ Martin deploys as a docker container which can be deployed on bare metal with a 
 <div class="alert alert-warning" role="alert">
 The database is a simple <a href="http://www.h2database.com/">H2</a> file-based datastore.</div>
 
-<p>Nelson requires a set of environment variables and the contents of the aforementioned <code>martin.env</code>:</p>
+<p>Martin requires a set of environment variables and the contents of the aforementioned <code>martin.env</code>:</p>
 
 <pre><code>MARTIN_SECURITY_BLOB=XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 MARTIN_GITHUB_SECRET=xxxxxxxxxxxxxxxxxxxxxxxxx
