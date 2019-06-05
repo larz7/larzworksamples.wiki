@@ -1,9 +1,7 @@
 ## Overview
 The following instructions apply to the server back end service for a SaaS toolset and browser client app. Installing the toolkit and client app will enable you to manage the many workflows that power the SaaS product.
 
-The back end service includes:
-
-* A proxy system that proxies:
+* The back end service includes a proxy system that performs the following functions.
   * A simple proxy for forwarding requests to get around cross-domain restrictions.
   * A HMAC proxy for forwarding requests to integration services.
   * A S2S proxy for managing services through discovery and devadmin.
@@ -12,9 +10,9 @@ The back end service includes:
 
 ## Prerequisites
 
-* Make sure you have **Java 7** or above installed. The current default version installed on Mac OSX is Java 6.  You will need to install the latest version of Java if you have not done so already.
+* Make sure you have **Java 7** or above installed. The current default version installed on macOS is Java 6. You will need to install the latest version of Java if you have not done so already.
 
-* Make sure you have a local instance of MongoDB running. You should use Version 2 since QA has encountered problems using Mongo 3 . Brew will install MongoDB version 3 by default.  Run `brew install mongodb`.
+* Make sure you have a local instance of MongoDB running. You should use Version 2 since QA has encountered problems using Mongo 3. Brew will install MongoDB version 3 by default.  Run `brew install mongodb`.
 
 ```sh
 brew install mongodb26
@@ -85,7 +83,7 @@ http://localhost:9000/client/
 
 ## Initial Setup
 Your first time loading the service/client you will need to disable auth.
-* First, go the the Admin/Managed Constants section and create an entry for business-id.  You can copy the values from dev.
+* First, go the the Admin/Managed Constants section and create an entry for business-id. You can copy the values from dev.
 * Then, find your account under Admin/Accounts and add the services/Admin/Super User role.
 * Once your account has been saved with the super admin role you can enable auth and restart the xxxx-service
 * Log out and back in again
