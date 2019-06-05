@@ -73,7 +73,7 @@ If errors trigger, try the following.
 db.system.users.remove({})    <== removing all users
 db.system.version.remove({}) <== removing current version
 db.system.version.insert({ "_id" : "authSchema", "currentVersion" : 3 })
-``
+```
 
 Point your browser to:
 
