@@ -53,7 +53,7 @@ $ cd services
 
 * Use Jenkins to [get your own certs](https://jenkins.xxxx.xxxxx.net:8443/job/buildtools-generate-cert/) for communicating with dev/qa and download them after the build is complete.
 * Create (or copy your own) config file in ```http/src/main/resources/local.conf```.
-* Edit ```local.conf``` to make sure that:
+* Edit ```local.conf``` to make sure of the following.
   * Database ```db.mongodb.servers``` is pointed to ```localhost:27017```
   * Authentication is disabled via ```webapp.service.auth.disabled```
   * Point to your jenkins-generated certs via ```xxxxxx.ws.s2s``` and all its associated keys
@@ -69,7 +69,7 @@ db.mongodb.password = "dummypass"
 ```
 If errors trigger, try the following.
 
-use admin
+```use admin
 db.system.users.remove({})    <== removing all users
 db.system.version.remove({}) <== removing current version
 db.system.version.insert({ "_id" : "authSchema", "currentVersion" : 3 })
