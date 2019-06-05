@@ -1,28 +1,22 @@
 <h1 id="overview" class="page-header">Overview</h1>
 
-<p>Nelson is a open source, automated application lifecycle and deployment orchestration tool for a Dockerized datacenter. Nelson was built with the intention of automating as many aspects to the application deployment workflow as possible.  Nelson is run on a single tenant and can deploy applications to as many datacenters as needed.<br>
+<p>Martin is a automated application lifecycle and deployment orchestration tool for a containerized datacenter. Martin is run on a single tenant and can deploy applications to as many datacenters as needed.
+
+The central purpose of a containerized datacenter is to isolate app development from network traffic while providing a secure and convenient development environment for software engineers. Containers can be torn down and rebuilt quickly. Having this capability is essential for application development with large scale overhead such as memory consumption and other scaling needs. Datacenters can also ported to any other containerized space such as within a cloud.
+
+By packaging apps within containers, all runtime executions run exclusively in a protected datacenter the same way as it would on a local laptop.
 <p>
-You can utilize Nelson in concert with cluster managers such as <a href="https://www.nomadproject.io/">Nomad</a>, <a href="https://www.docker.com/products/docker-swarm">Swarm</a> and <a href="http://mesos.apache.org/">Mesos</a>. Nelson is compatible with any runtime scheduler.</p>
+<h1>Environment Compatibility</h1>
+* You can utilize Martin in concert with cluster managers such as <a href="https://www.nomadproject.io/">Nomad</a>, <a href="https://www.docker.com/products/docker-swarm">Swarm</a> and <a href="http://mesos.apache.org/">Mesos</a>.
+* You can use any runtime scheduler with Nelson.</p>
+* You can use any CI/CD build tool with Martin. The metadata Martin requires is automatically generated and published with each deployment.
 <p>
-Nelson is Git-centric so your configuration is treated as any code checkin to your application repo. This includes the declarative manifest file that Nelson uses to receive its instructions. If you need configuration changes, modify it, check it in, and redeploy.
+Martin is Git-centric so your configuration is treated as any code checkin to your application repo. This includes the declarative manifest file that Martin uses to receive its instructions. If you need configuration changes, modify it, check it in, and redeploy.
 
-Adopting this approach has several advantages.
+Adopting this provides reduced deployment risk. Every change to the system has an audit trail. Changes can be backed out independently. There is also a reduced security risk when using Martin. Container images used at runtime and the container registry do not not store metadata. Therefore, the security of your containers is not an issue when conducting security audits of your development environment
 
-Reduced deployment risk: by deploying smaller sets of changes more frequently, you can know exactly what change set went into a particular version. There are several development workflows available with Nelson; you can choose your deployment cadence and the amount of code that goes into a specific release.
 
-Container images used at runtime are essentially inert and the container registry / image store does not need to be tightly secured, because no private information or system secrets are in the container a-priori.
 
-Every single change to the system has an audit trail, thanks to Git.
-</h1>
-<p>
-<p>Nelson essentially splits the build-&gt;deploy-&gt;release phases into two major parts:
-first, the building, testing and propagating of containers, and second, the deployment,
-validation and migration of traffic. Each has distinctly different properties. The following diagram attempts to give a high-level view of the first major part of the workflow; building, testing and propagating of containers.</p>
 
-<div class="clearing">
-  <img src="https://github.com/larz7/larzworksamples/blob/master/high-level-workflow.png">
-  </div>
-<p>
-You can use any CI/CD build tool with Nelson. The metadata Nelson requires is automatically generated and published with each deployment.</p>
 
 
