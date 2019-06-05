@@ -30,7 +30,7 @@ Martin deploys as a docker container which can be deployed on bare metal with a 
 </code></pre>
 
 <div class="alert alert-warning" role="alert">
-The database is a simple <a href="http://www.h2database.com/">H2</a> file-based datastore.</div>
+The database is a <a href="http://www.h2database.com/">H2</a> file-based datastore.</div>
 
 <p>Martin requires a set of environment variables and the contents of the aforementioned <code>martin.env</code>:</p>
 
