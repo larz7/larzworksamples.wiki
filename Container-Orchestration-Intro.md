@@ -8,7 +8,8 @@ By packaging apps within containers, all runtime executions run exclusively in a
 
 <p>
 <h1>Environment Compatibility</h1>
-Martin is Git-centric so your configuration is treated as any code checkin to your application repo. This includes the declarative manifest file that Martin uses to receive its instructions. Adopting this approach offers reduced deployment risk. Every change to the system has an audit trail. Changes can be backed out independently when the need arises. There is also a reduced security risk when using Martin. Container images used at runtime and the container registry are not cached and do not store metadata. This approach improves the security posture of your containers when conducting security audits of your development environment.
+Martin is Git-centric so your configuration is treated as any code checkin to your application repo. This includes the declarative manifest file that Martin uses to receive its instructions. Adopting this approach offers reduced deployment risk. Every change to the system has an audit trail. Changes can be backed out independently when the need arises. There is also a reduced security risk when using Martin. Container images used at runtime and the container registry are not cached and do not store metadata. This approach improves the security posture of your containers when conducting security audits of your development environment.   
+<p>
 
 * You can utilize Martin in concert with cluster managers such as <a href="https://www.nomadproject.io/">Nomad</a>, <a href="https://www.docker.com/products/docker-swarm">Swarm</a> and <a href="http://mesos.apache.org/">Mesos</a>.
 * You can use any runtime scheduler with Nelson.</p>
