@@ -67,10 +67,9 @@ db.mongodb.username = "client-rw"
 db.mongodb.password = "dummypass"
 
 ```
-If errors trigger, try the following.
+If errors trigger, try the following as admin.
 
 ```
-use admin
 db.system.users.remove({})    <== removing all users
 db.system.version.remove({}) <== removing current version
 db.system.version.insert({ "_id" : "authSchema", "currentVersion" : 3 })
