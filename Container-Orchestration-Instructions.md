@@ -1,3 +1,4 @@
+<h1 id="overview" data-subheading-of="operator-guide">Overview</h1>
 <p>Martin is intended to be deployed on-premises and should be co-located with your source code repo in GitHub.
 
 Martin deploys as a docker container which can be deployed on bare metal with a systemd unit, or on a cloud container service such as AWS ECS, GCE, Azure, and Digital Ocean.</p>
@@ -44,13 +45,13 @@ MARTIN_DOMAIN=your.nelson.domain.com
 
 <p>Martin is implemented as a GitHub OAuth application. It requires a one time setup when installing it into your Github organizational repo. If you are not familiar with how to setup a Github application, refer to the <a href="https://developer.github.com/guides/basics-of-authentication/">github documentation site</a> for details.</p>
 
-<p>Nelson should be registered with the exact domain on which the Nelson process runs (take care select the right protocol - http vs https), and the callback URL should be: <code>https://your.nelson.domain.net/auth/exchange</code>.</p>
+<p>Nelson should be registered with the exact domain on which the Nelson process runs (take care select the right protocol - http vs https), and the callback URL should be: <code>https://your.martin.domain.net/auth/exchange</code>.</p>
 
-<p>Be sure to take the <code>clientId</code> and <code>clientSecret</code> supplied by GitHub and add them to the nelson configuration mentioned above. This process should work equally well on both <a href="https://github.com">github.com</a> and GitHub Enterprise.</p>
+<p>Be sure to take the <code>clientId</code> and <code>clientSecret</code> supplied by GitHub and add them to the Martin configuration mentioned above. This process should work equally well on both <a href="https://github.com">github.com</a> and GitHub Enterprise.</p>
 
 <h3 id="install-done" class="linkable">Problems with Installation</h3>
 
-<p>After completion of the above steps you should be able to browse to the Martin URL and login using your GitHub account. If you encounter problems during this setup process, check the logs from the <em>Martin</em> container.</p>
+<p>After completion of the above steps you should be able to browse to the Martin URL and login using your GitHub account. If you encounter problems during this setup process, check the logs from the Martin container.</p>
 
 <h1 id="ops-credentials" data-subheading-of="operator-guide">Credentials</h1>
 
@@ -59,7 +60,7 @@ MARTIN_DOMAIN=your.nelson.domain.com
 <pre><code>myorg/&lt;namespace&gt;/&lt;resource&gt;/creds/&lt;unitName&gt;
 </code></pre>
 
-<p>The variable parts of this path are relevant to Nelson:</p>
+<p>The variable parts of this path are relevant to Martin:</p>
 
 <ul>
 <li><code>&lt;namespace&gt;</code>: one of <code>dev</code>, <code>qa</code>, <code>prod</code>.</li>
@@ -67,7 +68,7 @@ MARTIN_DOMAIN=your.nelson.domain.com
 <li><code>&lt;unitName&gt;</code>: the name of the unit being deployed, for example <code>howdy-http</code></li>
 </ul>
 
-<p>If a unit does not have access to a resource within a given namespace, the secret will not exist. All secrets at these paths can be expected to contain fields named <code>username</code> and <code>password</code>.  Extended properties depend on the type of <a href="https://www.vaultproject.io/docs/auth/index.html">auth backend</a> holding the secret, so as an operations team member you have a responsibility to ensure that the credentials you are providing are necessary, and to engage security team advice if you are not certain about access requirements.</p>
+<p>If a unit does not have access to a resource within a given namespace, the secret will not exist. All secrets at these paths can be expected to contain fields named <code>username</code> and <code>password</code>. Extended properties depend on the type of <a href="https://www.vaultproject.io/docs/auth/index.html">auth backend</a> holding the secret, so as an operations team member you have a responsibility to ensure that the credentials you are providing are necessary, and to engage security team advice if you are not certain about access requirements.</p>
 
 <p>In order to obtain the credentials in your container runtime, it is typically expected that users will leverage <a href="https://github.com/hashicorp/consul-template">consul-template</a> to render their credentials. Consul Template has built in support for extracting credentials from Vault, so the amount of user-facing integration work is very minimal.</p>
 
