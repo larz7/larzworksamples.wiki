@@ -63,14 +63,12 @@ The screen shot below shows the configuration page for account linking.  This wi
 ### Data Flow
 
 * For each Alexa Linked account, Alexa Cloud sends a Discover Directive in a periodic interval to the Video Skills API.  The Discover Directive is a JSON message to discover what skills are being used.
-<img src="https://6tz2iw-dm2306.files.1drv.com/y4mSRAJGntLj36Qqvbw6cowSlGm9toMOF3vJCJPuV56_Zpa-bTJVy3GnPESqLD1IjgnuzxtFm43ipTiPKKl3gm_sCOrlPfowLOdGRs2CLyNoubWClilfzyb3JE2eEctEJK-FAW-T9IEXKGo_rMOiqtSR7SdAvylMQuUC35EZN7gEP_GQtcBotfk2KYMvanx_sHIhtz2g6IpXqQX6_dASk0ISw?width=1250&height=504&cropmode=none">
 
 * In addition to a periodic message, Alexa also sends the same Discover Directive when a user has initiated device pairing by selecting the Manage Devices option in the Alexa Companion App.
 
 * The Account-Services microservice uses an API ``/v1/account/devices`` which returns details of all the devices under a given account.
 
 * Alexa Cloud expects a response which contains an array of Endpoint objects for each Alexa device within a User account.
-<img src="https://9dz2iw-dm2306.files.1drv.com/y4m2UNWxH3xiu_KE7FBIEzTHfKsFh_v7Ny3wulFguA1p3qmPK9-dm1jLu3-W5_u8gdHKS8EQUGR5x4pojZ_f5oMpHD_aFP8CEPMCDjNnWOR-HGBcdbqWNp8Funbr2CSgUV4Pip8v-0nIBoapj8cxJRcrhrXbLPjUYjM0dq-PStEI4ajQ9JzpF1AA0N01aGnk_ssx-t8c41ck9gyXxhx6h594Q?width=1258&height=1178&cropmode=none">
 
 ### OAuth Server
 The OAuthServer is used to provide authentication services (accessToken) for the Alexa Companion App and Alexa Skill API to communicate with Video Services which in turn communicates with STBs. It also provides the service for keeping track of the pairing between an Alexa device and a STB for each account.
