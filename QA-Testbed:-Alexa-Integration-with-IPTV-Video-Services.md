@@ -92,7 +92,7 @@ Alexa expects Events to be sent via the AWS SNS framework. Video Services is req
 | POWER_OFF | Identifies the device powering off/entering low power mode or application exit. This event signals a customer's intent to stop using the device or service. This is critical to releasing platform focus on video devices and return to standard 'music' mode.   |  One time at event occurrence. |
 
 ### SNS Event API
-The SNS message needs to be in the following format: eyJza2lsbElkdummystringNraWxsLjY4NDZiYjNhdummystringNWUzNiIsInN0dummystring2ZWxvcdummystring==_endpointId` 
+The SNS message needs to be in the following format: `eyJza2lsbElkdummystringNraWxsLjY4NDZiYjNhdummystringNWUzNiIsInN0dummystring2ZWxvcdummystring==_endpointId`` 
 
 The endpointId is a base64 encoded version of `{"skillId":"amzn1.ask.skill.6846bb3a-108c-4947-a3c2-02c3ff605e36","stage":"development"}` followed by the actual endpointId of the device assigned during Discovery. 
 
