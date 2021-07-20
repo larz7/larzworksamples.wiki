@@ -35,12 +35,13 @@ The search system will initially be configured to function using the following v
 Video searches use asset metadata to retrieve results. For example, title, actors, plot synopsis, etc. If functionality is not available for a given scenario the Alexa response will be "_Functionality is not available for this type of programming._" For example, attempting to use fast forward during live programming is not supported. 
 
 ## Alexa Companion App
-The Alexa Companion App is a prerequisite for building a link between customers' Amazon Alexa devices (such as Echo) and STBs. The Alexa Companion App is free for iOS, Android and Fire Operating Systems.
+The Alexa Companion App is a prerequisite for building a link between customers' Amazon Alexa devices and STBs. The Alexa Companion App is free for iOS, Android, and Fire Operating Systems.
 
 From [alexa.amazon.com](https://alexa.amazon.com), use the setup wizard to configure new Alexa devices to an STB for development testing.
 
 ## Alexa Integration
 The screen shot below shows the configuration page for account linking.  This will create links between Alexa and Video Services users.
+
 <img src="https://8dz2iw-dm2306.files.1drv.com/y4mRkmWelFQGOpX544Fp8Ptro6X7itJ8CEON4hDNxT1p6NAdzHNAO2rjipvS9JW7UCfb1hEc3KnfbGzB0ZGVlYaj5GKWfFlMl_xuQV8fdrLfHw0abn2JZ8VAAJbQL10oB-S8bJznA0srsuOn8-zcoXSODwDHOFGXE0B9nVv_oIc58bE4JtqB9cwmgfJXdmxGKABKbfqBTKUPp0xMROeryWpQg?width=806&height=1079&cropmode=none">
 
 | Field   |     Description     | 
