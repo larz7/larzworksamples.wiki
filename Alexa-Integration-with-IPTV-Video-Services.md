@@ -2,14 +2,10 @@
 Integrating Alexa Voice Service with IPTV Video Services enables voice commands sent through remote devices to be recognized by Set Top Boxes (STBs).
 
 ## Architecture
-The IPTV Video Services ecosystem consists of the following:
-*  **Customers** interacting with their Alexa device, a remote device, and STB.
-* The **Video Skills API** is a schema containing voice commands which are converted to Directives (JSON messages) that are sent to Video Services.
-* **Video Services** is composed of several microservices which enable streaming video content.
-*  **AWS Lambda** is a cloud service offered by AWS that will host the microservices within Video Services which support the Video Skills API.
+The IPTV Video Services ecosystem is composed of several microservices which enable streaming video content. The Operations team represents the customer experience interacting with their Alexa device, a remote device, and STB.
 
 ## Video Skills API
-In Amazon Alexa terminology, a skill is a unique capability configured through a customized API. You build a Video Skills API to communicate with Video Services.
+The **Video Skills API** is a schema containing voice commands which are converted to JSON messages and sent to Video Services.In Amazon Alexa terminology, a skill is a unique capability configured through a customized API. You build a Video Skills API to communicate with Video Services.  **AWS Lambda** is a cloud service offered by AWS that will host the microservices within Video Services which support the Video Skills API.
 
 ### Voice Commands
 There are three distinct use case scenarios for Alexa voice commands to be used by customers:
