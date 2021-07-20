@@ -53,10 +53,46 @@ To run tests, you must have `promtool` and `overhaul` available in your path. Ru
 ./bin/install-promtool
 ./bin/install-overhaul
 ```
+## Setup
+Docker is used for deployment infrastructure. The recommended path for installation is to [fetch the installer from docker.com](https://docs.docker.com/docker-for-mac/). The all-in-one Docker Toolbox installer will provide a VirutalBox VM and the relevant docker client binaries.
 
+Once installed, the all-one-one toolbox should have created a Docker VM named `default` and given you access to the `docker-machine command`.
+
+```
+docker-machine status default
+```
+
+If the `default` machine isn't already running, you should be able to start it.
+
+```
+docker-machine start default
+```
+
+ping $(docker-machine ip default)
+```
+
+You need to configure some Docker environment variables in `docker-machine env default`.
+
+```
+eval $(docker-machine env default)
+```
+
+All images are stored in a private registry, but there is a primary development repository, and in order to configure it you must tell docker how to login to it. The following is an example:
+
+```
+docker login -u myuser -p mypass -e myemail docker.xxxx.null.net
+```
+
+This will write a JSON configuration file to `~/.docker/config.json`, which contains the login credentials you just provided, and is a standard Docker point of configuration.
+
+Verify your installation with the following image pull.
+
+```
+docker pull docker.xxxx.xxxx.com/xxxxx/build-name-3-2-jdk8
+```
 ### Locally Running the Docker Image
 
-Automate Martinusing following command from the root of the Martin source tree.
+Automate Martin using following command from the root of the Martin source tree.
 
 ```
 docker run --rm \
@@ -144,9 +180,9 @@ MARTIN_GITHUB_TOKEN=xxxxxxxxxxxxxxxxxxxxxxxxx
 MARTIN_DOMAIN=your.nelson.domain.com
 </code></pre>
 
-<h3 id="install-authorize" class="linkable">Authorizing with GitHub</h3>
+<h3 id="install-authorize" class="linkable">Authorizing with Git</h3>
 
-<p>Martin is implemented with OAuth. It requires installing in your Github repo. If you are not familiar with how to set up a Github application, refer to the <a href="https://developer.github.com/guides/basics-of-authentication/">github documentation site</a> for details.</p>
+<p>Martin is implemented with OAuth. It requires installing in your Git repo.</p>
 
 <p>Martin requires an HTTPS domain with a callback URL of: <code>https://your.martin.domain.net/auth/exchange</code>.</p>
 
