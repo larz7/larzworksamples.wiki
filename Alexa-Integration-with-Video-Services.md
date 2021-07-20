@@ -40,7 +40,7 @@ The Alexa Companion App is a prerequisite for building a link between customers'
 From [alexa.amazon.com](https://alexa.amazon.com), use the setup wizard to configure new Alexa devices to an STB for development testing.
 
 ## Alexa Integration
-The screen shot below shows the configuration page for account linking.  This will create links between Alexa and Video Services users.
+Use the configuration page to create links between Alexa and Video Services users.
 
 <img src="https://8dz2iw-dm2306.files.1drv.com/y4mRkmWelFQGOpX544Fp8Ptro6X7itJ8CEON4hDNxT1p6NAdzHNAO2rjipvS9JW7UCfb1hEc3KnfbGzB0ZGVlYaj5GKWfFlMl_xuQV8fdrLfHw0abn2JZ8VAAJbQL10oB-S8bJznA0srsuOn8-zcoXSODwDHOFGXE0B9nVv_oIc58bE4JtqB9cwmgfJXdmxGKABKbfqBTKUPp0xMROeryWpQg?width=806&height=1079&cropmode=none">
 
@@ -57,6 +57,7 @@ The screen shot below shows the configuration page for account linking.  This wi
 |Access Token URI|The authorization code is used by Alexa Cloud to retrieve the access token and refresh token.  | 
 |Client Secret |A string statement to allow Alexa to authenticate using the Access Token URI.| 
 |Client Authorization Scheme |Select HTTP basic. | 
+
 
 ### Data Flow
 
