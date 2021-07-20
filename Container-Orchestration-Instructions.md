@@ -3,7 +3,7 @@
 
 <h1 id="install-machine" data-subheading-of="operator-guide">Setup</h1>
 
-<p>Martin processes require low CPU cycles and memory. However, propagating the Docker containers from the stage registry to the remote locations can result in the Docker daemon spinning considerable space on disk. The following specs are recommended:</p>
+<p>Martin processes require low CPU cycles and memory. However, propagating the Docker containers from the stage registry can result in the Docker daemon consuming considerable space on disk. The following specs are recommended:</p>
 
 <ul>
 <li>8-16GB of RAM</li>
@@ -13,7 +13,7 @@
 
 <h3 id="install-launching" class="linkable">Launching Containers</h3>
 
-<p>The Docker command used to start the system:</p>
+<p>The Docker commands used to start the system:</p>
 
 <pre><code>docker run --name martin \
  --log-driver journald \
@@ -45,11 +45,11 @@ MARTIN_DOMAIN=your.nelson.domain.com
 
 <p>Martin requires an HTTPS domain with a callback URL of: <code>https://your.martin.domain.net/auth/exchange</code>.</p>
 
-<p>Take the <code>clientId</code> and <code>clientSecret</code> supplied by GitHub and add them to the Martin configuration mentioned above. This process should work equally well on both <a href="https://github.com">github.com</a> and GitHub Enterprise.</p>
+<p>Take the <code>clientId</code> and <code>clientSecret</code> supplied by GitHub and add them to the Martin configuration. This process works equally well on both <a href="https://github.com">github.com</a> and GitHub Enterprise.</p>
 
 <h3 id="install-done" class="linkable">Problems with Installation</h3>
 
-<p>After completion of the above steps you should be able to browse to the Martin URL and login using your GitHub account. If you encounter problems during this setup process, check the logs from the Martin container.</p>
+<p>After completion of the above steps you will be able to browse to the Martin URL and login using your GitHub account. If you encounter problems during this setup process, check the logs from the Martin container.</p>
 
 <h1 id="ops-credentials" data-subheading-of="operator-guide">Credentials</h1>
 
