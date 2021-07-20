@@ -67,7 +67,7 @@ If the `default` machine isn't already running, you should be able to start it.
 ```
 docker-machine start default
 ```
-
+```
 ping $(docker-machine ip default)
 ```
 
