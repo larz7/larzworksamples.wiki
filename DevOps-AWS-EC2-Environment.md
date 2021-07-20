@@ -1,6 +1,6 @@
 ## Overview
 
-This document describes how to use AWS CLI for a big picture understanding of the DevOps AWS EC2 environment. The complexities of managing multiple VPCs demand that our DevOps team have full visibility into ongoing changes that occur. The primary method we will use is running diff snapshots.  At this time, some snapshot processes are automated and other diff processes are run manually.
+The complexities of managing multiple VPCs in the DevOps AWS EC2 environment demands that DevOps have full visibility into all changes that occur. The primary method used is running diff snapshots.  At this time, some snapshot processes are run manually and some diff processes are automated.
 
 ## Prerequisites
 
