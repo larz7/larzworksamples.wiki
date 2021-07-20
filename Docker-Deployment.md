@@ -1,5 +1,5 @@
 ## Setup
-Docker is used for deployment infrastructure. The recommended path for installation is to [fetch the installer from docker.com](https://docs.docker.com/engine/installation/mac/) and follow the instructions. The all-in-one Docker Toolbox installer will provide a VirutalBox VM and the relevant docker client binaries. It is also possible to install via Homebrew, but these recipes can often be out of date so its typically better to install / upgrade via the toolbox method.
+Docker is used for deployment infrastructure. The recommended path for installation is to [fetch the installer from docker.com](https://docs.docker.com/docker-for-mac/). The all-in-one Docker Toolbox installer will provide a VirutalBox VM and the relevant docker client binaries.
 
 Once installed, the all-one-one toolbox should have created a Docker VM named `default` and given you access to the `docker-machine command`.
 
