@@ -76,8 +76,8 @@ Alexa Cloud expects device state related information to be sent in the form of E
 
 * Events verify the customer is using Video Services, which allows for non-ambiguous customer requests towards video (and away from music). For example, ‘play Star Wars’ could refer to the soundtrack or the movie. With Events, the request will resolve to the movie.
 * Events inform the Alexa platform to route transport commands through to Video Services rather than taking action on the Alexa device itself. For example, the ‘_Alexa pause_’ command will send the request to Video Services instead of the Echo device.
-* Events inform Video Services which of its microservices should get the request by knowing which is actively in use. This is critical for a predictable customer experience.
-* In the future, events will allow customers to select on screen items with voice. For example, “_show me popular comedies_” could display a list of results which are sent to Alexa via a LIST_ACTIVE event. A customer voice selection would then choose from on screen items instead of the broad catalog from metadata.
+* Events inform Video Services which of its microservices should get the request by knowing which is actively in use. This is important for a predictable customer experience.
+* Events allow customers to select on screen items with voice. For example, “_show me popular comedies_” could display a list of results which are sent to Alexa via a LIST_ACTIVE event. A customer voice selection would then choose from on screen items instead of the broad catalog from metadata.
 
 ### SNS Event Messages
 Amazon Simple Notification Service (Amazon SNS) is a web service that uses pub/sub messaging and mobile notifications services for coordinating the delivery of messages to subscribed endpoints and clients.
