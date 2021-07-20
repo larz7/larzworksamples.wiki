@@ -21,8 +21,102 @@ Martin configuration details are maintained in a manifest file that Martin uses 
 <li>100GB of disk space (preferably SSDs)</li>
 <li>Ubuntu 15.10 (Docker runs faster on Debian bases)</li>
 </ul>
+### Locally running with SBT
 
-<h3 id="install-launching" class="linkable">Launching Containers</h3>
+1. Set up environment vars for Docker interaction using a username / password combination:
+
+```
+export MARTIN_DOCKER_USERNAME=XXXXXXXXXXXX
+export MARTIN_DOCKER_PASSWORD=XXXXXXXXXXXX
+export MARTIN_DOCKER_HOST=XXXXXXXXXXXX
+```
+
+2.  Add a line to your `/etc/hosts` so `martin.local` domain points to your local loopback interface.
+
+```
+127.0.0.1 martin.local
+```
+
+3. Start the Martin service by using the following command inside your SBT shell:
+
+```
+http/re-start
+```
+
+4. Open your browser at [martin.local:9000](http://martin.local:9000) to confirm the service is operational.
+
+### Running tests
+
+To run tests, you must have `promtool` and `overhaul` available in your path. Run the scripts to fetch `promtool` and `overhaul` and install to `/usr/local/bin`:
+
+```sh
+./bin/install-promtool
+./bin/install-overhaul
+```
+
+### Locally Running the Docker Image
+
+Automate Martinusing following command from the root of the Martin source tree.
+
+```
+docker run --rm \
+  --name martin-local \
+  --env-file /tmp/martin/martin.env \
+  -p 9000:9000 \
+  -v "`pwd`/etc/classpath/revolver/logback.xml":/opt/application/conf/logback.xml \
+  -v "`pwd`/etc/development/docker/martin.cfg":/opt/application/conf/martin.cfg \
+  -v "`pwd`/db":/opt/application/db \
+  docker.xxxx.xxxxx.com/units/martin:latest
+```
+
+The `martin.env` file resembles:
+
+```
+MARTIN_SECURITY_BLOB=xxxxxxxxxxxx
+MARTIN_GITHUB_SECRET=xxxxxxxxxxxx
+MARTIN_GITHUB_CLIENT_ID=xxxxxxxxxxxx
+MARTIN_DOMAIN=xxxxxxxxxxxx
+GITHUB_USER=xxxxxxxxxxxx
+GITHUB_TOKEN=xxxxxxxxxxxx
+```
+
+<a ref="conventions"><a>
+
+### Conventions
+
+* `JSON` responses from the API should use `snake_case`. This is because not all client-side scripting languages (namely, javascript) can handle keys that have dashes, and `camelCase` is unsupported.
+
+* Any functions that are going to be called for user or event actions should reside in the `Martin` object and have a `Martin[A]` return value where `A` is the type you want to return. Functions in this object are meant to assemble results from various other sub-systems such as `Git` and `Storage`) into something usable by clients of the API.
+
+### Administration
+
+Admin tasks facilitate running the system locally and operating Martin in production.
+
+#### Create a set of namespaces in a datacenter
+
+When adding a datacenter to the system, be sure to create appropriate namesapces for that location too. Without this, deployments will fail as there will be no matching namespace to that which was requested.
+
+```
+curl -v -X POST \
+-H "Content-type: application/json" \
+-H 'Cookie:martin.session="XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"' \
+-d '[ "dev", "qa", "prod" ]' \
+https://HOST/v1/datacenters/us-east-1/namespaces
+```
+
+#### Register a manual deployment
+
+You will need a Cassandra service registered as cass-websrv--4-8-4--infrastructure and you want to make this available to be depended on as cass-websrv@4.8
+
+```
+curl -vL -X POST \
+-H "Content-type: application/json" \
+-H "Cookie:martin.session=$NELSON_SESSION" \
+-d '{ "datacenter": "everyman", "namespace": "devel", "service_type": "dev-xxx-cass-dev", "version": "4.8.4", "hash": "xxxxxxxxxx", "description": "shared development cassandra", "port": 9042 }'  https://nelson.xxx.xxxxxn.net/v1/deployments
+
+```
+
+### Launching Containers
 
 <p>The Docker commands used to start the system:</p>
 
