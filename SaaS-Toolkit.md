@@ -1,5 +1,5 @@
 ## Overview
-The following instructions apply to the server back end service for a SaaS toolset and browser client app. Installing the toolkit and client app will enable you to manage the many workflows that power the SaaS product.
+The following instructions apply to the server back end service for a SaaS toolset and browser client app. Installing the toolkit and client app will enable you to manage workflows that power the SaaS product.
 
 * The back end service includes a proxy system that performs the following functions.
   * A simple proxy for forwarding requests to get around cross-domain restrictions.
@@ -12,7 +12,9 @@ The following instructions apply to the server back end service for a SaaS tools
 
 * Make sure you have **Java 7** or above installed.
 
-* Make sure you have a local instance of MongoDB version 2 or above running. Run `brew install mongodb`.
+* Make sure you have a local instance of MongoDB version 2 or above running. 
+
+Run `brew install mongodb`.
 
 ```sh
 brew install mongodb26
