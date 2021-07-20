@@ -3,7 +3,7 @@
 
 <h1 id="install-machine" data-subheading-of="operator-guide">Setup</h1>
 
-<p>Martin processes are light, requiring low CPU cycles and memory. However, propagating the Docker containers from the stage registry to the remote locations can result in the Docker daemon spinning considerable space on disk. The following specs are recommended:</p>
+<p>Martin processes require low CPU cycles and memory. However, propagating the Docker containers from the stage registry to the remote locations can result in the Docker daemon spinning considerable space on disk. The following specs are recommended:</p>
 
 <ul>
 <li>8-16GB of RAM</li>
