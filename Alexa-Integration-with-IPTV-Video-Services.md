@@ -12,13 +12,13 @@ The IPTV Video Services ecosystem consists of the following:
 In Amazon Alexa terminology, a skill is a unique capability configured through a customized API. You build a Video Skills API to communicate with Video Services.
 
 ### Voice Commands
-There are three distinct use case scenarios for Alexa voice commands to be used by customers.
+There are three distinct use case scenarios for Alexa voice commands to be used by customers:
 
 1. Functionality during real-time programming.
-2. Trick functionality for Video On Demand (VOD) and Digital Video Recording (DVR) playback. Trick functions include fast forward and rewind.
-3. Searching across content (aka "assets"), including customer favorites and recommendations.
+2. Fast forward and rewind for Video On Demand (VOD) and Digital Video Recording (DVR) playback.
+3. Searching across assets, including customer favorites and recommendations.
 
-The search system will initially be configured to function using the following voice commands:
+The search system is configured using the following voice commands:
 
 | Command   |     Usage     | 
 |----------|-------------|
@@ -32,7 +32,7 @@ The search system will initially be configured to function using the following v
 |“_increase volume_” |real-time, VOD, DVR | 
 |"_search for..._" |content search, VOD, DVR | 
 
-Video searches use asset metadata to retrieve results. For example, title, actors, plot synopsis, etc. If functionality is not available for a given scenario the Alexa response will be "_Functionality is not available for this type of programming._" For example, attempting to use fast forward during live programming is not supported. 
+Video searches use asset metadata to retrieve results. For example, title, actors, and plot synopsis. If functionality is not available for a scenario the Alexa response will be "_Functionality is not available for this type of programming._" For example, attempting to use fast forward during live programming is not supported. 
 
 ## Alexa Companion App
 The Alexa Companion App is a prerequisite for building a link between customers' Amazon Alexa devices and STBs. The Alexa Companion App is free for iOS, Android, and Fire Operating Systems.
@@ -63,9 +63,9 @@ Use the configuration page to create links between Alexa and Video Services user
 
 ### Data Flow
 
-* For each Alexa Linked account, Alexa Cloud sends a Discover Directive in a periodic interval to the Video Skills API.  The Discover Directive is a JSON message to discover what skills are being used.
+* For each Alexa Linked account, Alexa Cloud sends a Discover Directive to the Video Skills API request payload in JSON format to discover which skills are being used.
 
-* In addition to a periodic message, Alexa also sends the same Discover Directive when a user has initiated device pairing by selecting the Manage Devices option in the Alexa Companion App.
+* Alexa also sends the same Discover Directive when a user has initiated device pairing by selecting the Manage Devices option in the Alexa Companion App.
 
 * The Account-Services microservice uses an API ``/v1/account/devices`` which returns details of all the devices under a given account.
 
