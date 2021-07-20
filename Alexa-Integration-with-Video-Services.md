@@ -18,7 +18,7 @@ There are three distinct use case scenarios for Alexa voice commands to be used 
 2. Trick functionality for Video On Demand (VOD) and Digital Video Recording (DVR) playback. Trick functions include fast forward and rewind.
 3. Searching across content (aka "assets"), including customer favorites and recommendations.
 
-The search system will initially be configured to function using the following voice commands.
+The search system will initially be configured to function using the following voice commands:
 
 | Command   |     Usage     | 
 |----------|-------------|
@@ -32,9 +32,7 @@ The search system will initially be configured to function using the following v
 |“_increase volume_” |real-time, VOD, DVR | 
 |"_search for..._" |content search, VOD, DVR | 
 
-Note: video searches use asset metadata to retrieve results. For example, title, actors, plot synopsis, etc.
-
-If functionality is not available for a given scenario (such as attempting to use fast forward during live programming) the Alexa response will be "_Functionality is not available for this type of programming._"
+Video searches use asset metadata to retrieve results. For example, title, actors, plot synopsis, etc. If functionality is not available for a given scenario the Alexa response will be "_Functionality is not available for this type of programming._" For example, attempting to use fast forward during live programming is not supported. 
 
 ## Alexa Companion App
 The Alexa Companion App is a prerequisite for building a link between customers' Amazon Alexa devices (such as Echo) and STBs. The Alexa Companion App is free for iOS, Android and Fire Operating Systems.
