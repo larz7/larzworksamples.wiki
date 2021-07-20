@@ -28,12 +28,12 @@ The search system is configured using the following voice commands:
 |“_increase volume_” |real-time, VOD, DVR | 
 |"_search for..._" |content search, VOD, DVR | 
 
-Video searches use asset metadata to retrieve results. For example, title, actors, and plot synopsis. If functionality is not available for a scenario the Alexa response will be "_Functionality is not available for this type of programming._" For example, attempting to use fast forward during live programming is not supported. 
+Video searches use asset metadata to retrieve results. For example, title, actors, and plot synopsis. If functionality is not available for a scenario, the Alexa response will be "_Functionality is not available for this type of programming._" Attempting to use fast forward during live programming is not supported. 
 
 ## Alexa Companion App
 The Alexa Companion App is a prerequisite for building a link between customers' Amazon Alexa devices and STBs. The Alexa Companion App is free for iOS, Android, and Fire Operating Systems.
 
-From [alexa.amazon.com](https://alexa.amazon.com), use the setup wizard to configure new Alexa devices to an STB for development testing.
+From [alexa.amazon.com](https://alexa.amazon.com), use the setup wizard to configure new Alexa devices to an STB for operations testing.
 
 ## Alexa Integration
 Use the configuration page to create links between Alexa and Video Services users.
@@ -59,7 +59,7 @@ Use the configuration page to create links between Alexa and Video Services user
 
 ### Data Flow
 
-* For each Alexa Linked account, Alexa Cloud sends a Discover Directive to the Video Skills API request payload in JSON format to discover which skills are being used.
+* For each Alexa Linked account, Alexa Cloud sends a Discover Directive to the Video Skills API in a JSON request payload to discover which skills are being used.
 
 * Alexa also sends the same Discover Directive when a user has initiated device pairing by selecting the Manage Devices option in the Alexa Companion App.
 
@@ -80,23 +80,23 @@ Alexa Cloud expects device state related information to be sent in the form of E
 * In the future, events will allow customers to select on screen items with voice. For example, “_show me popular comedies_” could display a list of results which are sent to Alexa via a LIST_ACTIVE event. A customer voice selection would then choose from on screen items instead of the broad catalog from metadata.
 
 ### SNS Event Messages
-Amazon Simple Notification Service (Amazon SNS) is a web service that uses pub/sub messaging and mobile notifications services for coordinating the delivery of messages to subscribing endpoints and clients.
+Amazon Simple Notification Service (Amazon SNS) is a web service that uses pub/sub messaging and mobile notifications services for coordinating the delivery of messages to subscribed endpoints and clients.
 
-Alexa expects Events to be sent via the AWS SNS framework. Video Services is required to have a SNS topic and publish Events from all Alexa capable STBs to the designated topic.
+Alexa expects events to be sent via the AWS SNS framework. Video Services is required to have a SNS topic and publish Events from all Alexa capable STBs to the designated topic.
 
 | Command   |     Description     |  Timing |
 |----------|-------------|------|
 | POWER_ON |  Identifies the device waking from an off or low power state, or an application launching. This event signals a customer's intent to use the device or service. | One time at event occurrence. |
 | IN_USE |  Identifies customer activity that can be considered active use. For example, remote control usage, channel navigation, an application launched, video playback started, etc. These events should not be passive.  For example, ‘_video is playing_’.   |  State changes every 5 minutes if continued. |
-| IS_PLAYING (playing, paused) |Describes video playback as occurring. This event should include the IS_PLAYING flag, and optionally the state of the player (playing, paused). |    Once when state changes and every 30 minutes while player is active. |
-| POWER_OFF | Identifies the device powering off/entering low power mode or application exit. This event signals a customer's intent to stop using the device or service. This is critical to releasing platform focus on video devices and return to standard 'music' mode.   |  One time at event occurrence. |
+| IS_PLAYING (playing, paused) |Describes video playback as occurring. This event should include the IS_PLAYING flag, and optionally the state of the player (playing, paused). |   Once when state changes and every 30 minutes while player is active. |
+| POWER_OFF | Identifies the device powering off/entering low power mode or application exit. This event signals a customer's intent to stop using the device or service. This is critical to releasing platform focus on video devices and return to standard 'music' mode.   |  Occurs one time at event occurrence. |
 
 ### SNS Event API
-The SNS message needs to be in the following format: 
+SNS messages need to be in the following format: 
 
 `eyJza2lsbElkdummystringNraWxsLjY4NDZiYjNhdummystringNWUzNiIsInN0dummystring2ZWxvcdummystring==_endpointId`
 
-The endpointId is a base64 encoded version of `{"skillId":"amzn1.ask.skill.6846bb3a-108c-4947-a3c2-02c3ff605e36","stage":"development"}` followed by the actual endpointId of the device assigned during Discovery. 
+The `endpointId` is a base64 encoded version of `{"skillId":"amzn1.ask.skill.6846bb3a-108c-4947-a3c2-02c3ff605e36","stage":"development"}` followed by the actual `endpointId` of the device assigned during Discovery. 
 
 
 
