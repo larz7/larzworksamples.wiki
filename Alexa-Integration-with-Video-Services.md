@@ -44,6 +44,7 @@ The screen shot below shows the configuration page for account linking.  This wi
 
 <img src="https://8dz2iw-dm2306.files.1drv.com/y4mRkmWelFQGOpX544Fp8Ptro6X7itJ8CEON4hDNxT1p6NAdzHNAO2rjipvS9JW7UCfb1hEc3KnfbGzB0ZGVlYaj5GKWfFlMl_xuQV8fdrLfHw0abn2JZ8VAAJbQL10oB-S8bJznA0srsuOn8-zcoXSODwDHOFGXE0B9nVv_oIc58bE4JtqB9cwmgfJXdmxGKABKbfqBTKUPp0xMROeryWpQg?width=806&height=1079&cropmode=none">
 
+
 | Field   |     Description     | 
 |----------|-------------|
 | Service Endpoint Type |A web service that accepts requests from and sends responses to the Alexa service in the cloud.| 
