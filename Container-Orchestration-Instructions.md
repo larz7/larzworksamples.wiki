@@ -81,5 +81,42 @@ MARTIN_DOMAIN=your.nelson.domain.com
 
 <p>In order to obtain the credentials in your container runtime, it is typically expected that users will leverage <a href="https://github.com/hashicorp/consul-template">consul-template</a> to render their credentials. Consul Template has built in support for extracting credentials from Vault, so the amount of user-facing integration work is very minimal.</p>
 
-The internal Vault has the root path of <code>/code</code>, so be sure to use that prefix if you reference a vault path in your consul-template templates. For example, a full path might be <code>/code/dev/cassandra-4-2/xxxx</code>, or something similar. Your operations staff can assist with specific queries you might have.
+The internal Vault has the root path of <code>/code</code>, so be sure to use that prefix if you reference a vault path in your consul-template templates. For example, a full path might be <code>/code/dev/cassandra-4-2/xxxx</code>, or something similar. Your operations staff can assist with specific queries you might have.</p>
+
+## Travis CI
+Travis CI is used for generating builds and functional testing. The Travis CI installation is located at [https://travis.null.net](https://travis.null.net). 
+
+Enabling a build for a GitHub repository requires that you have admin rights to the repo. For repositories that you do not own you can access builds and logs but not control the build directly. If you want to enable a build for a repository not in your own user-space on GitHub then you must be added as a <a href="https://help.github.com/articles/inviting-collaborators-to-a-personal-repository/">repository collaborator</a>.
+
+For most Scala-based projects, a .travis.yml is all you need to generate builds. Place this file in the root of your Github repository in a file named `.travis.yml`:
+
+```
+language: scala
+
+scala:
+  - 2.10.5
+
+jdk:
+  - oraclejdk8
+
+branches:
+  only:
+    - master
+
+sudo: required
+
+before_script:
+  - "if [ $TRAVIS_PULL_REQUEST = 'false' ]; then git checkout -qf $TRAVIS_BRANCH; fi"
+
+script:
+  - "if [ $TRAVIS_PULL_REQUEST = 'false' ]; then sbt ++$TRAVIS_SCALA_VERSION 'release with-defaults'; else sbt ++$TRAVIS_SCALA_VERSION test coverageReport coverageAggregate; fi"
+  - find $HOME/.sbt -name "*.lock" | xargs rm
+  - find $HOME/.data -name "data-*.properties" | xargs rm
+
+cache:
+  directories:
+    - $HOME/.data/cache
+    - $HOME/.sbt/boot/scala-$TRAVIS_SCALA_VERSION
+
+```
 </div>
