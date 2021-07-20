@@ -154,31 +154,10 @@ MARTIN_DOMAIN=your.nelson.domain.com
 
 <h3 id="install-done" class="linkable">Problems with Installation</h3>
 
-<p>After completion of the above steps you will be able to browse to the Martin URL and login using your GitHub account. If you encounter problems during this setup process, check the logs from the Martin container.</p>
-
-# Credentials
-
-<p>In order to provide user applications with credentials at runtime, a back end must be provisioned in <a href="https://www.vaultproject.io/">Vault</a>. This can either by one of the provided secret back ends which generate credentials dynamically, or a generic backend for an arbitrary credential blob. Martin is using the following convention regarding how it resolves credential paths, from a <code>root</code> of your choosing. The following example assumes <code>myorg</code> is the <code>root</code>:</p>
-
-<pre><code>myorg/&lt;namespace&gt;/&lt;resource&gt;/creds/&lt;unitName&gt;
-</code></pre>
-
-<p>The variable parts of this path are relevant to Martin:</p>
-
-<ul>
-<li><code>&lt;namespace&gt;</code>: one of <code>dev</code>, <code>qa</code>, <code>prod</code>.</li>
-<li><code>&lt;resource&gt;</code>: the name of a resource, like <code>mysql</code></li>
-<li><code>&lt;unitName&gt;</code>: the name of the unit being deployed, for example <code>howdy-http</code></li>
-</ul>
-
-<p>If a unit does not have access to a resource within a given namespace, the secret will not exist. All secrets at these paths can be expected to contain fields named <code>username</code> and <code>password</code>. Extended properties depend on the type of <a href="https://www.vaultproject.io/docs/auth/index.html">auth backend</a> holding the secret, so as an operations team member you have a responsibility to ensure that the credentials you are providing are necessary, and to engage security team advice if you are not certain about access requirements.</p>
-
-<p>In order to obtain the credentials in your container runtime, it is typically expected that users will leverage <a href="https://github.com/hashicorp/consul-template">consul-template</a> to render their credentials. Consul Template has built in support for extracting credentials from Vault, so the amount of user-facing integration work is very minimal.</p>
-
-The internal Vault has the root path of <code>/code</code>, so be sure to use that prefix if you reference a vault path in your consul-template templates. For example, a full path might be <code>/code/dev/cassandra-4-2/xxxx</code>, or something similar. Your operations staff can assist with specific queries you might have.</p>
+<p>After completion of the above steps you will be able to browse to the Martin URL and login using your Git account. If you encounter problems during this setup process, check the logs from the Martin container.</p>
 
 # Travis CI
-Travis CI is used for generating builds and functional testing. Place the .travis.yml file in the root of your Git repository in a file named `.travis.yml`:
+Travis CI is integrated into the IPTV environment for generating builds. Configure the `.travis.yml` file to point to the root of your Git repository:
 
 ```
 language: scala
@@ -209,4 +188,27 @@ cache:
     - $HOME/.sbt/boot/scala-$TRAVIS_SCALA_VERSION
 
 ```
+
+Credentials
+
+<p>Martin uses the following convention regarding how it resolves credential paths, from a <code>root</code> of your choosing. The following example assumes <code>myorg</code> is the <code>root</code>:</p>
+
+<pre><code>myorg/&lt;namespace&gt;/&lt;resource&gt;/creds/&lt;unitName&gt;
+</code></pre>
+
+<p>The variable parts of this path are relevant to Martin:</p>
+
+<ul>
+<li><code>&lt;namespace&gt;</code>: one of <code>dev</code>, <code>qa</code>, <code>prod</code>.</li>
+<li><code>&lt;resource&gt;</code>: the name of a resource, like <code>mysql</code></li>
+<li><code>&lt;unitName&gt;</code>: the name of the unit being deployed, for example <code>howdy-http</code></li>
+</ul>
+
+<p>If a unit does not have access to a resource within a given namespace, the secret will not exist. All secrets at these paths can be expected to contain fields named <code>username</code> and <code>password</code>. Extended properties depend on the type of <a href="https://www.vaultproject.io/docs/auth/index.html">auth backend</a> holding the secret, so as an operations team member you have a responsibility to ensure that the credentials you are providing are necessary, and to engage security team advice if you are not certain about access requirements.</p>
+
+<p>In order to obtain the credentials in your container runtime, it is typically expected that users will leverage <a href="https://github.com/hashicorp/consul-template">consul-template</a> to render their credentials. Consul Template has built in support for extracting credentials from Vault, so the amount of user-facing integration work is very minimal.</p>
+
+The internal Vault has the root path of <code>/code</code>, so be sure to use that prefix if you reference a vault path in your consul-template templates. For example, a full path might be <code>/code/dev/cassandra-4-2/xxxx</code>, or something similar. Your operations staff can assist with specific queries you might have.</p>
+
+
 </div>
