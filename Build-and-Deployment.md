@@ -1,42 +1,7 @@
 ## Overview
 This document describes the basic setup and configuration requirements to use Travis and Nelson, the primary build and deployment tools used within the engineering team.  
 
-## Travis CI
-Travis CI is used for generating builds and functional testing. The Travis CI installation is located at [https://travis.null.net](https://travis.null.net). 
 
-Enabling a build for a GitHub repository requires that you have admin rights to the repo. For repositories that you do not own you can access builds and logs but not control the build directly. If you want to enable a build for a repository not in your own user-space on GitHub then you must be added as a <a href="https://help.github.com/articles/inviting-collaborators-to-a-personal-repository/">repository collaborator</a>.
-
-For most Scala-based projects, a .travis.yml is all you need to generate builds. Place this file in the root of your Github repository in a file named `.travis.yml`:
-
-```
-language: scala
-
-scala:
-  - 2.10.5
-
-jdk:
-  - oraclejdk8
-
-branches:
-  only:
-    - master
-
-sudo: required
-
-before_script:
-  - "if [ $TRAVIS_PULL_REQUEST = 'false' ]; then git checkout -qf $TRAVIS_BRANCH; fi"
-
-script:
-  - "if [ $TRAVIS_PULL_REQUEST = 'false' ]; then sbt ++$TRAVIS_SCALA_VERSION 'release with-defaults'; else sbt ++$TRAVIS_SCALA_VERSION test coverageReport coverageAggregate; fi"
-  - find $HOME/.sbt -name "*.lock" | xargs rm
-  - find $HOME/.data -name "data-*.properties" | xargs rm
-
-cache:
-  directories:
-    - $HOME/.data/cache
-    - $HOME/.sbt/boot/scala-$TRAVIS_SCALA_VERSION
-
-```
 
 ## Nelson Container Orchestration Tool
 Nelson is an automated deployment tool that functions within a containerized architecture. See <a href="https://github.com/larz7/larzworksamples/wiki/Container-Orchestration-Instructions">Nelson docs</a> for reference.
