@@ -43,9 +43,9 @@ MARTIN_DOMAIN=your.nelson.domain.com
 
 <p>Martin is implemented with OAuth. It requires installing in your Github repo. If you are not familiar with how to set up a Github application, refer to the <a href="https://developer.github.com/guides/basics-of-authentication/">github documentation site</a> for details.</p>
 
-<p>Martin should be registered with the exact domain on which the Martin process runs. The callback URL needs to be: <code>https://your.martin.domain.net/auth/exchange</code>.</p>
+<p>Martin requires an HTTPS domain with a callback URL of: <code>https://your.martin.domain.net/auth/exchange</code>.</p>
 
-<p>Be sure to take the <code>clientId</code> and <code>clientSecret</code> supplied by GitHub and add them to the Martin configuration mentioned above. This process should work equally well on both <a href="https://github.com">github.com</a> and GitHub Enterprise.</p>
+<p>Take the <code>clientId</code> and <code>clientSecret</code> supplied by GitHub and add them to the Martin configuration mentioned above. This process should work equally well on both <a href="https://github.com">github.com</a> and GitHub Enterprise.</p>
 
 <h3 id="install-done" class="linkable">Problems with Installation</h3>
 
