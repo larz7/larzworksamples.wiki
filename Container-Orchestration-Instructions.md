@@ -1,11 +1,9 @@
 <h1 id="overview" data-subheading-of="operator-guide">Overview</h1>
-<p>Martin is intended to be deployed on-premises and should be co-located with your source code repo in GitHub.
-
-Martin deploys as a docker container which can be deployed on bare metal with a systemd unit, or on a cloud container service such as AWS ECS, GCE, Azure, and Digital Ocean.</p>
+<p>Martin is a docker container which can be deployed on bare metal with a systemd unit, or on a cloud container service such as AWS ECS, GCE, Azure, and Digital Ocean. Martin is intended to be deployed inside your source code repo in GitHub.</p>
 
 <h1 id="install-machine" data-subheading-of="operator-guide">Setup</h1>
 
-<p>Martin is a lightweight process requiring low CPU cycles and memory. However, propagating the Docker containers from the stage registry to the remote locations can result in the Docker daemon considerable space on disk. With this in mind, the following specs are recommended:</p>
+<p>Martin processes are light, requiring low CPU cycles and memory. However, propagating the Docker containers from the stage registry to the remote locations can result in the Docker daemon spinning considerable space on disk. The following specs are recommended:</p>
 
 <ul>
 <li>8-16GB of RAM</li>
@@ -32,7 +30,7 @@ Martin deploys as a docker container which can be deployed on bare metal with a 
 <div class="alert alert-warning" role="alert">
 The database is a <a href="http://www.h2database.com/">H2</a> file-based datastore.</div>
 
-<p>Martin requires a set of environment variables and the contents of the aforementioned <code>martin.env</code>:</p>
+<p>Martin requires a set of environment variables and the contents of <code>martin.env</code>:</p>
 
 <pre><code>MARTIN_SECURITY_BLOB=XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 MARTIN_GITHUB_SECRET=xxxxxxxxxxxxxxxxxxxxxxxxx
@@ -43,9 +41,9 @@ MARTIN_DOMAIN=your.nelson.domain.com
 
 <h3 id="install-authorize" class="linkable">Authorizing with GitHub</h3>
 
-<p>Martin is implemented as a GitHub OAuth application. It requires a one time setup when installing it into your Github organizational repo. If you are not familiar with how to setup a Github application, refer to the <a href="https://developer.github.com/guides/basics-of-authentication/">github documentation site</a> for details.</p>
+<p>Martin is implemented with OAuth. It requires installing in your Github repo. If you are not familiar with how to set up a Github application, refer to the <a href="https://developer.github.com/guides/basics-of-authentication/">github documentation site</a> for details.</p>
 
-<p>Nelson should be registered with the exact domain on which the Nelson process runs (take care select the right protocol - http vs https), and the callback URL should be: <code>https://your.martin.domain.net/auth/exchange</code>.</p>
+<p>Martin should be registered with the exact domain on which the Martin process runs. The callback URL needs to be: <code>https://your.martin.domain.net/auth/exchange</code>.</p>
 
 <p>Be sure to take the <code>clientId</code> and <code>clientSecret</code> supplied by GitHub and add them to the Martin configuration mentioned above. This process should work equally well on both <a href="https://github.com">github.com</a> and GitHub Enterprise.</p>
 
