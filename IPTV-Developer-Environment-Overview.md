@@ -4,7 +4,7 @@
 Martin can be deployed on bare metal with a systemd unit, or on a cloud container service such as AWS ECS, GCE, Azure, and Digital Ocean. Martin is intended to be deployed to as many datacenters as needed. inside your source code repo in GitHub.<p>
 
 <p>
-<h1>Environment Compatibility</h1>
+<h1>Container Orchestration</h1>
 Martin configuration details are maintained in a manifest file that Martin uses to receive its instructions. The manifest is treated the same as any code checkin to your application repo. Adopting this approach offers reduced deployment risk. Every change to the system has an audit trail. Changes can be backed out independently when the need arises. There is also a reduced security risk with this approach. Container images used at runtime and the container registry are not cached. Martin does not store metadata so your security posture is improved when conducting security audits of your development environment. The metadata Martin requires is automatically generated and flushed after each deployment.
 <p>
 
@@ -62,7 +62,7 @@ MARTIN_DOMAIN=your.nelson.domain.com
 
 <p>After completion of the above steps you will be able to browse to the Martin URL and login using your GitHub account. If you encounter problems during this setup process, check the logs from the Martin container.</p>
 
-<h1 id="ops-credentials" data-subheading-of="operator-guide">Credentials</h1>
+# Credentials
 
 <p>In order to provide user applications with credentials at runtime, a back end must be provisioned in <a href="https://www.vaultproject.io/">Vault</a>. This can either by one of the provided secret back ends which generate credentials dynamically, or a generic backend for an arbitrary credential blob. Martin is using the following convention regarding how it resolves credential paths, from a <code>root</code> of your choosing. The following example assumes <code>myorg</code> is the <code>root</code>:</p>
 
@@ -83,7 +83,7 @@ MARTIN_DOMAIN=your.nelson.domain.com
 
 The internal Vault has the root path of <code>/code</code>, so be sure to use that prefix if you reference a vault path in your consul-template templates. For example, a full path might be <code>/code/dev/cassandra-4-2/xxxx</code>, or something similar. Your operations staff can assist with specific queries you might have.</p>
 
-## Travis CI
+# Travis CI
 Travis CI is used for generating builds and functional testing. Place the .travis.yml file in the root of your Git repository in a file named `.travis.yml`:
 
 ```
