@@ -1,7 +1,7 @@
 ## Overview of Functionality
 Integrating Alexa Voice Service with IPTV Video Services enables voice commands sent through remote devices to be recognized by Set Top Boxes (STBs).
 
-## Architecture
+## Testing Strategy
 The IPTV Video Services ecosystem is composed of several microservices which enable streaming video content. The Operations team represents the customer experience interacting with their Alexa device, a remote device, and STB.
 
 ## Video Skills API
