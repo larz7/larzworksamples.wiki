@@ -1,5 +1,28 @@
 # Overview
 <p>IPTV software development lifecycle and deployment runs in a containerized datacenter deployed on The Google Compute Engine (GCE) cloud container service. The purpose of having a containerized datacenter is to isolate  development from corporate network traffic while providing a secure and convenient environment for software engineers. Containers can be torn down and rebuilt quickly without large scale overhead such as memory consumption.<p>
+<h1>Container Orchestration</h1>
+Martin is a homegrown IPTV container orchestration tool deployed inside the datacenters and maintained inside your source code repo in Git.<p>
+
+Setting up Docker is the first step in IPTV containerization. Your container will sync with Martin's runtime scheduler and Travis CI/CD build tool.<p>
+<p>
+# Setup
+
+<p>Martin is implemented with OAuth. It requires installing in your Git repo.</p>
+
+<p>Martin requires an HTTPS domain with a callback URL of: <code>https://your.martin.domain.net/auth/exchange</code>.</p>
+
+<p>Take the <code>clientId</code> and <code>clientSecret</code> supplied by GitHub and add them to the Martin configuration. This process works equally well on both <a href="https://github.com">github.com</a> and GitHub Enterprise.</p>
+
+<p>After completion of the above steps you will be able to browse to the Martin URL and login using your Git account. If you encounter problems during this setup process, check Martin's logs for anomalies.</p>
+
+<p>Martin uses the following minimum requirements:</p>
+
+<ul>
+<li>8-16GB of RAM</li>
+<li>100GB of disk space (preferably SSDs)</li>
+<li>Ubuntu 15.10 (Docker runs faster on Debian bases)</li>
+</ul>
+```
 # Set up Docker
 
 1. Set up environment vars for Docker interaction using a username / password combination:
@@ -65,29 +88,7 @@ Verify your installation with the following image pull.
 ```
 docker pull docker.xxxx.xxxx.com/xxxxx/build-name-3-2-jdk8
 
-<h1>Container Orchestration</h1>
-Martin is a homegrown IPTV container orchestration tool deployed inside the datacenters and maintained inside your source code repo in Git.<p>
 
-Setting up Docker is the first step in IPTV containerization. Your container will sync with Martin's runtime scheduler and Travis CI/CD build tool.<p>
-<p>
-# Setup
-
-<p>Martin is implemented with OAuth. It requires installing in your Git repo.</p>
-
-<p>Martin requires an HTTPS domain with a callback URL of: <code>https://your.martin.domain.net/auth/exchange</code>.</p>
-
-<p>Take the <code>clientId</code> and <code>clientSecret</code> supplied by GitHub and add them to the Martin configuration. This process works equally well on both <a href="https://github.com">github.com</a> and GitHub Enterprise.</p>
-
-<p>After completion of the above steps you will be able to browse to the Martin URL and login using your Git account. If you encounter problems during this setup process, check Martin's logs for anomalies.</p>
-
-<p>Martin uses the following minimum requirements:</p>
-
-<ul>
-<li>8-16GB of RAM</li>
-<li>100GB of disk space (preferably SSDs)</li>
-<li>Ubuntu 15.10 (Docker runs faster on Debian bases)</li>
-</ul>
-```
 ### Locally Running the Docker Image
 
 Automate Martin using following command from the root of the Martin source tree.
@@ -163,6 +164,12 @@ The database is a <a href="http://www.h2database.com/">H2</a> file-based datasto
 
 <p>Martin requires a set of environment variables and the contents of <code>martin.env</code>:</p>
 
+<ul>
+<li><code>&lt;namespace&gt;</code>: one of <code>dev</code>, <code>qa</code>, <code>prod</code>.</li>
+<li><code>&lt;resource&gt;</code>: the name of a resource, like <code>mysql</code></li>
+<li><code>&lt;unitName&gt;</code>: the name of the unit being deployed, for example <code>howdy-http</code></li>
+</ul>
+
 <pre><code>MARTIN_SECURITY_BLOB=XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 MARTIN_GITHUB_SECRET=xxxxxxxxxxxxxxxxxxxxxxxxx
 MARTIN_GITHUB_CLIENT_ID=xxxxxxxxxxxxxxxxxxxxxxxxx
@@ -176,14 +183,6 @@ MARTIN_DOMAIN=your.nelson.domain.com
 
 <pre><code>myorg/&lt;namespace&gt;/&lt;resource&gt;/creds/&lt;unitName&gt;
 </code></pre>
-
-<p>The variable parts of this path are relevant to Martin:</p>
-
-<ul>
-<li><code>&lt;namespace&gt;</code>: one of <code>dev</code>, <code>qa</code>, <code>prod</code>.</li>
-<li><code>&lt;resource&gt;</code>: the name of a resource, like <code>mysql</code></li>
-<li><code>&lt;unitName&gt;</code>: the name of the unit being deployed, for example <code>howdy-http</code></li>
-</ul>
 
 # Travis CI
 Travis CI is integrated into the IPTV environment for generating builds. Configure the `.travis.yml` file to point to the root of your Git repository:
