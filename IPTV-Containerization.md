@@ -15,7 +15,8 @@ Martin uses the following minimum requirements:</p>
 <li>Ubuntu 15.10 (Docker runs faster on Debian bases)</li>
 <li>Martin requires an HTTPS domain with a callback URL of: <code>https://your.martin.domain.net/auth/exchange</code>.</li>
 </ul>
-```
+
+## Integration Steps
 <p>
 1. Set up environment vars for Docker interaction using a username / password combination:
 
