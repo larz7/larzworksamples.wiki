@@ -9,7 +9,7 @@ Prerequisites
 * Martin requires a set of environment variables and the contents of <code>martin.env</code>:
 
 <pre>
-<code>&lt;namespace&gt;</code>: one of <code>dev</code>, <code>qa</code>, <code>prod</code>
+<code>&lt;namespace&gt;</code>: <code>dev</code>, <code>qa</code>, or <code>prod</code>
 <code>&lt;resource&gt;</code>: the name of a resource, e.g. <code>mysql</code>
 <code>&lt;unitName&gt;</code>: the name of the unit being deployed, e.g <code>yourlaptop-http</code>
 </pre>
@@ -45,18 +45,18 @@ eval $(docker-machine env default)
 
 ```
 
-Configure Docker to login to your Git repository. This will write a JSON configuration file to `~/.docker/config.json`, which contains the login credentials you just provided, and is a standard Docker point of configuration:
+6. Configure Docker to login to your Git repository. This will write a JSON configuration file to `~/.docker/config.json`, which contains the login credentials you just provided, and is a standard Docker point of configuration:
 
 ```
 docker login -u myuser -p mypass -e myemail docker.xxxx.null.net
 ```
-6. Verify your installation by pulling the following image:
+7. Verify your installation by pulling the following image:
 
 `docker pull docker.xxxx.xxxx.com/xxxxx/build-name-3-2-jdk8`
 
-7. Automate Martin when running the Docker image:
+8. Automate Martin when running the Docker image:
 
-From the root of your Martin source tree, use the following command:
+From the root of your Martin source tree, run the following command:
 
 ```
 docker run --rm \
@@ -80,7 +80,7 @@ GIT_USER=xxxxxxxxxxxx
 GIT_TOKEN=xxxxxxxxxxxx
 ```
 
-# Launching Containers
+# Launching your Containerized Datacenter
 
 <p>Start Docker:</p>
 
