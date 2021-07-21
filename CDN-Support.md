@@ -60,12 +60,12 @@ OR
 
 ### How to update CDN settings in InventoryService
 
-To update the CDN settings in InventoryService, you can either create the CDN artifact (if it does not exist already), or
+To update the CDN settings in InventoryService, either create the CDN artifact (if it does not exist already), or
 just update existing CDN settings.
 
 Both update and create will wipe the existing CDN setting for the id (default/carrier/custom) and replace with the new one.
 
-To update, do a PUT call on InventoryService /v2/artifact with JSON body:
+To update, run a PUT call on InventoryService /v2/artifact with JSON body:
 
 `PUT /v2/artifact`
 
