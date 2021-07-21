@@ -1,35 +1,18 @@
 # Overview
-<p>IPTV software development lifecycle and deployment runs in a containerized datacenter deployed on The Google Compute Engine (GCE) cloud container service. The purpose of having a containerized datacenter is to isolate  development from corporate network traffic while providing a secure and convenient environment for software engineers. Containers can be torn down and rebuilt quickly without large scale overhead such as memory consumption.<p>
-# Container Orchestration
-
-Martin is a homegrown IPTV container orchestration tool deployed inside a Docker datacenter and maintained inside your source code repo in Git.<p>
-
-<p>Martin requires a set of environment variables and the contents of <code>martin.env</code>:</p>
-
-<ul>
-<li><code>&lt;namespace&gt;</code>: one of <code>dev</code>, <code>qa</code>, <code>prod</code>.</li>
-<li><code>&lt;resource&gt;</code>: the name of a resource, e.g. <code>mysql</code></li>
-<li><code>&lt;unitName&gt;</code>: the name of the unit being deployed, e.g <code>yourlaptop-http</code></li>
-</ul>
-
-<pre><code>MARTIN_SECURITY_BLOB=XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-MARTIN_GITHUB_SECRET=xxxxxxxxxxxxxxxxxxxxxxxxx
-MARTIN_GITHUB_CLIENT_ID=xxxxxxxxxxxxxxxxxxxxxxxxx
-MARTIN_GITHUB_TOKEN=xxxxxxxxxxxxxxxxxxxxxxxxx
-MARTIN_DOMAIN=your.nelson.domain.com
-</code></pre>
+<p>IPTV software development lifecycle and deployment runs in a containerized datacenter. The purpose of having a containerized datacenter is to isolate software development from corporate network traffic while providing a secure and convenient environment for software engineers. Containers can be torn down and rebuilt quickly without large scale overhead such as memory consumption.<p>
 
 # Docker-Martin Configuration
-After completing the Docker-Martin configuration steps, your Docker container will sync with your Git account, Martin's runtime scheduler, and Travis CI/CD build tool.<p>
-<p>
-Martin uses the following minimum requirements:</p>
+Martin is a homegrown IPTV container orchestration tool and runtime scheduler deployed inside a Docker datacenter. After completing the following Docker-Martin configuration steps, your source code repo in Git will be sync with your datacenter. You can additionally sync with the Travis CI/CD build tool.<p>
 
-<ul>
-<li>8-16GB of RAM</li>
-<li>100GB of disk space</li>
-<li>Ubuntu 15.10 (Docker runs faster on Debian bases)</li>
-<li>Martin requires an HTTPS domain with a callback URL of: <code>https://your.martin.domain.net/auth/exchange</code>.</li>
-</ul>
+Prerequisites
+* You will need to have Ubuntu 15.10 installed and an HTTPS domain with a callback URL of: <code>https://your.martin.domain.net/auth/exchange</code>.
+* Martin requires a set of environment variables and the contents of <code>martin.env</code>:
+
+<pre>
+<code>&lt;namespace&gt;</code>: one of <code>dev</code>, <code>qa</code>, <code>prod</code>
+<code>&lt;resource&gt;</code>: the name of a resource, e.g. <code>mysql</code>
+<code>&lt;unitName&gt;</code>: the name of the unit being deployed, e.g <code>yourlaptop-http</code>
+</pre>
 
 ## Integration Steps
 <p>
@@ -86,7 +69,7 @@ docker run --rm \
   docker.xxxx.xxxxx.com/units/martin:latest
 ```
 
-The `martin.env` file will be:
+The `martin.env` file will look like:
 
 ```
 MARTIN_SECURITY_BLOB=xxxxxxxxxxxx
@@ -96,6 +79,7 @@ MARTIN_DOMAIN=xxxxxxxxxxxx
 GITHUB_USER=xxxxxxxxxxxx
 GITHUB_TOKEN=xxxxxxxxxxxx
 ```
+
 # Launching Containers
 
 <p>Start Docker:</p>
@@ -112,6 +96,16 @@ GITHUB_TOKEN=xxxxxxxxxxxx
  /martin:latest
 </code></pre>
 
+You should see a log output of:
+
+<pre><code>MARTIN_SECURITY_BLOB=XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+MARTIN_GITHUB_SECRET=xxxxxxxxxxxxxxxxxxxxxxxxx
+MARTIN_GITHUB_CLIENT_ID=xxxxxxxxxxxxxxxxxxxxxxxxx
+MARTIN_GITHUB_TOKEN=xxxxxxxxxxxxxxxxxxxxxxxxx
+MARTIN_DOMAIN=your.nelson.domain.com
+</code></pre>
+
+Your Docker-Martin integration is complete.
 
 # Travis CI
 Travis CI is integrated into the IPTV environment for generating builds. Configure the `.travis.yml` file to point to the root of your Git repository:
