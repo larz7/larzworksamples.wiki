@@ -42,7 +42,6 @@ http/re-start
 
 ```
 eval $(docker-machine env default)
-
 ```
 
 5. Configure Docker to login to your Git repository. This will write a JSON configuration file to `~/.docker/config.json`, which contains the login credentials you just provided, and is a standard Docker point of configuration:
@@ -52,7 +51,9 @@ docker login -u myuser -p mypass -e myemail docker.xxxx.null.net
 ```
 6. Verify your installation by pulling the following image:
 
-`docker pull docker.xxxx.xxxx.com/xxxxx/build-name-3-2-jdk8`
+```
+docker pull docker.xxxx.xxxx.com/xxxxx/build-name-3-2-jdk8
+```
 
 7. Automate Martin when running the Docker image:
 
