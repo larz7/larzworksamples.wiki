@@ -11,7 +11,7 @@ Martin uses the following minimum requirements:</p>
 
 <ul>
 <li>8-16GB of RAM</li>
-<li>100GB of disk space (preferably SSDs)</li>
+<li>100GB of disk space</li>
 <li>Ubuntu 15.10 (Docker runs faster on Debian bases)</li>
 <li>Martin requires an HTTPS domain with a callback URL of: <code>https://your.martin.domain.net/auth/exchange</code>.</li>
 </ul>
@@ -54,15 +54,14 @@ docker login -u myuser -p mypass -e myemail docker.xxxx.null.net
 
 This will write a JSON configuration file to `~/.docker/config.json`, which contains the login credentials you just provided, and is a standard Docker point of configuration.
 
-Verify your installation with the following image pull.
+6. Verify your installation by pulling the following image:
 
 ```
 docker pull docker.xxxx.xxxx.com/xxxxx/build-name-3-2-jdk8
 
+7. Automate Martin when running the Docker image:
 
-# Automate Martin when Running the Docker Image
-
-Automate Martin using the following command from the root of your Martin source tree.
+From the root of your Martin source tree, use the following command:
 
 ```
 docker run --rm \
@@ -75,7 +74,7 @@ docker run --rm \
   docker.xxxx.xxxxx.com/units/martin:latest
 ```
 
-The `martin.env` file resembles:
+The `martin.env` file will resemble:
 
 ```
 MARTIN_SECURITY_BLOB=xxxxxxxxxxxx
@@ -86,7 +85,7 @@ GITHUB_USER=xxxxxxxxxxxx
 GITHUB_TOKEN=xxxxxxxxxxxx
 ```
 
-## Create Namespaces
+# Create Namespaces
 
 Admin tasks facilitate running the systems locally and production operations.
 
