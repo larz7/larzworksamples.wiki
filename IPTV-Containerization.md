@@ -44,7 +44,7 @@ http/re-start
 eval $(docker-machine env default)
 ```
 
-5. Configure Docker to login to your Git repository. This will write a JSON configuration file to `~/.docker/config.json`, which contains the login credentials you just provided, and is a standard Docker point of configuration:
+5. Configure Docker to login to your Git repository. This will write a JSON configuration file to `~/.docker/config.json`, which contains the login credentials you just provided:
 
 ```
 docker login -u myuser -p mypass -e myemail docker.xxxx.null.net
@@ -97,7 +97,7 @@ GIT_TOKEN=xxxxxxxxxxxx
  /martin:latest
 </code></pre>
 
-You should see a log output of:
+You will see a log output of:
 
 <pre><code>MARTIN_SECURITY_BLOB=XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 MARTIN_GIT_SECRET=xxxxxxxxxxxxxxxxxxxxxxxxx
@@ -109,7 +109,7 @@ MARTIN_DOMAIN=your.nelson.domain.com
 Your Docker-Martin integration is complete.
 
 # Configure Travis CI
-Travis CI is integrated into the IPTV environment. To generate builds, onfigure the `.travis.yml` file to point to the root of your Git repository. Then run:
+Travis CI is integrated into the IPTV environment. To generate builds, configure the `.travis.yml` file to point to the root of your Git repository. Next, run:
 
 ```
 language: scala
