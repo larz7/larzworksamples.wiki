@@ -3,11 +3,11 @@ Each package requires:
 
 * Java 7 (Oracle JDK preferred, but compatible with OpenJDK)
 * EMR Access
-  * Needs ability to create emr jobs
+  * Needs theability to create EMR jobs
 * S3 Access
-  * read/write access to `s3://{xxxx,xxxx,xxxprod}-dsc-dataset-store` bucket (depending on the environment the package is getting deployed to)
+  * read/write access to `s3://{xxxx,xxxx,xxxprod}-dsc-dataset-store` bucket, depending on the environment the package is getting deployed to.
 
-The following configurations need to be supplied.
+The following configurations need to be supplied:
 
 * `xxxxx.xxx.env`: Environment for bucket selection. Defaults to `dev`, other choices: `null`, `xxxx`, `xxxxx`
 * `xxxxx.xxx.dataset.scheduler.modelEvaluation.enable`: Toggle for enabling report workflows.  Reporting workflow periodically triggers an EMR job that evaluates the efficacy of our models.  This should be set to `true`
@@ -17,7 +17,7 @@ In addition to this configuration, the jar specified in config `xxxxxxx.test.dat
 
 ## Deploying .jar files to S3
 
-Each .jar needs to be uploaded to s3 into the `s3://{xxxx.null.null}-dsc-dataset-store/test-evaluator` directory (actual directory depends on the environment the package is getting deployed to).
+Each .jar needs to be uploaded to s3 into the `s3://{xxxx.null.null}-dsc-dataset-store/test-evaluator` directory. The actual directory depends on the environment the package is getting deployed to.
 
 ```
 Group: xxxxx.ws.xxx-test-evaluator
