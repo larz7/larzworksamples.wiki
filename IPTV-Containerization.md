@@ -1,27 +1,21 @@
 <h1 id="overview" data-subheading-of="operator-guide">Overview</h1>
-<p>Martin is a software application lifecycle and deployment orchestration tool to support a containerized datacenter. The purpose of having a containerized datacenter is to isolate app development from network traffic while providing a secure and convenient development environment for software engineers. By packaging apps within containers, all runtime executions run exclusively in a datacenter with the same functionality as it would on a device. Containers can be torn down and rebuilt quickly. Having this capability is essential for application development with large scale overhead such as memory consumption and testing needs.<p>
-
-Martin can be deployed on bare metal with a systemd unit, or on a cloud container service such as AWS ECS, GCE, Azure, and Digital Ocean. Martin is intended to be deployed to as many datacenters as needed. inside your source code repo in GitHub.<p>
-
+<p>IPTV software development lifecycle and deployment runs in a containerized datacenter. The purpose of having a containerized datacenter is to isolate  development from corporate network traffic while providing a secure and convenient environment for software engineers. Containers can be torn down and rebuilt quickly without large scale overhead such as memory consumption.<p>
 <p>
 <h1>Container Orchestration</h1>
-Martin configuration instructions are maintained in a manifest file. The manifest is treated the same as any code checkin to your application repo. Every change to the system has an audit trail where changes can be backed out independently if the need arises. Container images used at runtime and the container registry are not cached. The metadata Martin requires is automatically generated but not saved after each deployment.
-<p>
+Martin is a homegrown IPTV orchestration tool that works with cluster managers such as <a href="https://www.nomadproject.io/">Nomad</a>, <a href="https://www.docker.com/products/docker-swarm">Swarm</a> and <a href="http://mesos.apache.org/">Mesos</a>. Martin can be deployed on bare metal with a systemd unit, or on a cloud container service such as AWS ECS, GCE, Azure, and Digital Ocean. Martin is intended to be deployed to as many datacenters as needed and maintained inside your source code repo in Git.<p>
 
-* You can utilize Martin in concert with cluster managers such as <a href="https://www.nomadproject.io/">Nomad</a>, <a href="https://www.docker.com/products/docker-swarm">Swarm</a> and <a href="http://mesos.apache.org/">Mesos</a>.
-* You can use any runtime scheduler with Martin.
-* You can use any CI/CD build tool with Martin.
+# Setup
 
-<h1 id="install-machine" data-subheading-of="operator-guide">Setup</h1>
-
-<p>Martin processes require low CPU cycles and memory. However, propagating the Docker containers from the stage registry can result in the Docker daemon consuming considerable space on disk. The following specs are recommended:</p>
+<p>Martin uses the following minimum requirements:</p>
 
 <ul>
 <li>8-16GB of RAM</li>
 <li>100GB of disk space (preferably SSDs)</li>
 <li>Ubuntu 15.10 (Docker runs faster on Debian bases)</li>
 </ul>
-### Locally running with SBT
+
+### Set up Docker
+Setting up Docker is the first step in IPTV containerization. Your container will sync with Martin's runtime scheduler and Travis CI/CD build tool.
 
 1. Set up environment vars for Docker interaction using a username / password combination:
 
@@ -53,10 +47,6 @@ To run tests, you must have `promtool` and `overhaul` available in your path. Ru
 ./bin/install-promtool
 ./bin/install-overhaul
 ```
-## Setup
-Docker is used for deployment infrastructure. The recommended path for installation is to [fetch the installer from docker.com](https://docs.docker.com/docker-for-mac/). The all-in-one Docker Toolbox installer will provide a VirutalBox VM and the relevant docker client binaries.
-
-Once installed, the all-one-one toolbox should have created a Docker VM named `default` and given you access to the `docker-machine command`.
 
 ```
 docker-machine status default
@@ -115,8 +105,6 @@ MARTIN_DOMAIN=xxxxxxxxxxxx
 GITHUB_USER=xxxxxxxxxxxx
 GITHUB_TOKEN=xxxxxxxxxxxx
 ```
-
-<a ref="conventions"><a>
 
 ### Conventions
 
