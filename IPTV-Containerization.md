@@ -3,9 +3,10 @@
 <h1>Container Orchestration</h1>
 Martin is a homegrown IPTV container orchestration tool deployed inside the datacenters and maintained inside your source code repo in Git.<p>
 
-Setting up Docker is the first step in IPTV containerization. Your container will sync with Martin's runtime scheduler and Travis CI/CD build tool.<p>
+Docker containers will sync with you Git account, Martin's runtime scheduler, and Travis CI/CD build tool.<p>
+
+## Docker-Martin Configuration
 <p>
-# Setup
 
 <p>Martin is implemented with OAuth. It requires installing in your Git repo.</p>
 
@@ -175,13 +176,6 @@ MARTIN_GITHUB_SECRET=xxxxxxxxxxxxxxxxxxxxxxxxx
 MARTIN_GITHUB_CLIENT_ID=xxxxxxxxxxxxxxxxxxxxxxxxx
 MARTIN_GITHUB_TOKEN=xxxxxxxxxxxxxxxxxxxxxxxxx
 MARTIN_DOMAIN=your.nelson.domain.com
-</code></pre>
-
-### Authorizing with Git
-
-<p>Martin uses the following convention regarding how it resolves credential paths, from a <code>root</code> of your choosing. The following example assumes <code>myorg</code> is the <code>root</code>:</p>
-
-<pre><code>myorg/&lt;namespace&gt;/&lt;resource&gt;/creds/&lt;unitName&gt;
 </code></pre>
 
 # Travis CI
