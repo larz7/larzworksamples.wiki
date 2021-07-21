@@ -1,11 +1,26 @@
 # Overview
 <p>IPTV software development lifecycle and deployment runs in a containerized datacenter deployed on The Google Compute Engine (GCE) cloud container service. The purpose of having a containerized datacenter is to isolate  development from corporate network traffic while providing a secure and convenient environment for software engineers. Containers can be torn down and rebuilt quickly without large scale overhead such as memory consumption.<p>
-<h1>Container Orchestration</h1>
+# Container Orchestration
+
 Martin is a homegrown IPTV container orchestration tool deployed inside a Docker datacenter and maintained inside your source code repo in Git.<p>
 
-After completing the Docker-Martin configuration steps, your Docker container will sync with your Git account, Martin's runtime scheduler, and Travis CI/CD build tool.<p>
+<p>Martin requires a set of environment variables and the contents of <code>martin.env</code>:</p>
 
-## Docker-Martin Configuration
+<ul>
+<li><code>&lt;namespace&gt;</code>: one of <code>dev</code>, <code>qa</code>, <code>prod</code>.</li>
+<li><code>&lt;resource&gt;</code>: the name of a resource, e.g. <code>mysql</code></li>
+<li><code>&lt;unitName&gt;</code>: the name of the unit being deployed, e.g <code>yourlaptop-http</code></li>
+</ul>
+
+<pre><code>MARTIN_SECURITY_BLOB=XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+MARTIN_GITHUB_SECRET=xxxxxxxxxxxxxxxxxxxxxxxxx
+MARTIN_GITHUB_CLIENT_ID=xxxxxxxxxxxxxxxxxxxxxxxxx
+MARTIN_GITHUB_TOKEN=xxxxxxxxxxxxxxxxxxxxxxxxx
+MARTIN_DOMAIN=your.nelson.domain.com
+</code></pre>
+
+# Docker-Martin Configuration
+After completing the Docker-Martin configuration steps, your Docker container will sync with your Git account, Martin's runtime scheduler, and Travis CI/CD build tool.<p>
 <p>
 Martin uses the following minimum requirements:</p>
 
@@ -44,20 +59,17 @@ http/re-start
 
 ```
 eval $(docker-machine env default)
+
 ```
 
-Configure Docker to login to your Git repository:
+Configure Docker to login to your Git repository. This will write a JSON configuration file to `~/.docker/config.json`, which contains the login credentials you just provided, and is a standard Docker point of configuration:
 
 ```
 docker login -u myuser -p mypass -e myemail docker.xxxx.null.net
 ```
-
-This will write a JSON configuration file to `~/.docker/config.json`, which contains the login credentials you just provided, and is a standard Docker point of configuration.
-
 6. Verify your installation by pulling the following image:
 
-```
-docker pull docker.xxxx.xxxx.com/xxxxx/build-name-3-2-jdk8
+`docker pull docker.xxxx.xxxx.com/xxxxx/build-name-3-2-jdk8`
 
 7. Automate Martin when running the Docker image:
 
@@ -74,7 +86,7 @@ docker run --rm \
   docker.xxxx.xxxxx.com/units/martin:latest
 ```
 
-The `martin.env` file will resemble:
+The `martin.env` file will be:
 
 ```
 MARTIN_SECURITY_BLOB=xxxxxxxxxxxx
@@ -84,27 +96,9 @@ MARTIN_DOMAIN=xxxxxxxxxxxx
 GITHUB_USER=xxxxxxxxxxxx
 GITHUB_TOKEN=xxxxxxxxxxxx
 ```
+# Launching Containers
 
-# Create Namespaces
-
-Admin tasks facilitate running the systems locally and production operations.
-
-#### Create a set of namespaces in the datacenter
-
-When adding a datacenter to the system, be sure to create appropriate namesapces for that location.
-
-```
-curl -v -X POST \
--H "Content-type: application/json" \
--H 'Cookie:martin.session="XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"' \
--d '[ "dev", "qa", "prod" ]' \
-https://HOST/v1/datacenters/us-east-1/namespaces
-```
-
-
-## Launching Containers
-
-<p>The Docker commands used to start the system:</p>
+<p>Start Docker:</p>
 
 <pre><code>docker run --name martin \
  --log-driver journald \
@@ -118,23 +112,6 @@ https://HOST/v1/datacenters/us-east-1/namespaces
  /martin:latest
 </code></pre>
 
-<div class="alert alert-warning" role="alert">
-The database is a <a href="http://www.h2database.com/">H2</a> file-based datastore.</div>
-
-<p>Martin requires a set of environment variables and the contents of <code>martin.env</code>:</p>
-
-<ul>
-<li><code>&lt;namespace&gt;</code>: one of <code>dev</code>, <code>qa</code>, <code>prod</code>.</li>
-<li><code>&lt;resource&gt;</code>: the name of a resource, like <code>mysql</code></li>
-<li><code>&lt;unitName&gt;</code>: the name of the unit being deployed, for example <code>howdy-http</code></li>
-</ul>
-
-<pre><code>MARTIN_SECURITY_BLOB=XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-MARTIN_GITHUB_SECRET=xxxxxxxxxxxxxxxxxxxxxxxxx
-MARTIN_GITHUB_CLIENT_ID=xxxxxxxxxxxxxxxxxxxxxxxxx
-MARTIN_GITHUB_TOKEN=xxxxxxxxxxxxxxxxxxxxxxxxx
-MARTIN_DOMAIN=your.nelson.domain.com
-</code></pre>
 
 # Travis CI
 Travis CI is integrated into the IPTV environment for generating builds. Configure the `.travis.yml` file to point to the root of your Git repository:
