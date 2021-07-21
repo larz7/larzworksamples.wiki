@@ -73,11 +73,11 @@ The `martin.env` file will look like:
 
 ```
 MARTIN_SECURITY_BLOB=xxxxxxxxxxxx
-MARTIN_GITHUB_SECRET=xxxxxxxxxxxx
-MARTIN_GITHUB_CLIENT_ID=xxxxxxxxxxxx
+MARTIN_GIT_SECRET=xxxxxxxxxxxx
+MARTIN_GIT_CLIENT_ID=xxxxxxxxxxxx
 MARTIN_DOMAIN=xxxxxxxxxxxx
-GITHUB_USER=xxxxxxxxxxxx
-GITHUB_TOKEN=xxxxxxxxxxxx
+GIT_USER=xxxxxxxxxxxx
+GIT_TOKEN=xxxxxxxxxxxx
 ```
 
 # Launching Containers
@@ -99,9 +99,9 @@ GITHUB_TOKEN=xxxxxxxxxxxx
 You should see a log output of:
 
 <pre><code>MARTIN_SECURITY_BLOB=XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-MARTIN_GITHUB_SECRET=xxxxxxxxxxxxxxxxxxxxxxxxx
-MARTIN_GITHUB_CLIENT_ID=xxxxxxxxxxxxxxxxxxxxxxxxx
-MARTIN_GITHUB_TOKEN=xxxxxxxxxxxxxxxxxxxxxxxxx
+MARTIN_GIT_SECRET=xxxxxxxxxxxxxxxxxxxxxxxxx
+MARTIN_GIT_CLIENT_ID=xxxxxxxxxxxxxxxxxxxxxxxxx
+MARTIN_GIT_TOKEN=xxxxxxxxxxxxxxxxxxxxxxxxx
 MARTIN_DOMAIN=your.nelson.domain.com
 </code></pre>
 
