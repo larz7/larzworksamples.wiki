@@ -16,7 +16,7 @@ Prerequisites
 
 ## Integration Steps
 <p>
-1. Set up environment vars for Docker interaction using a username / password combination:
+First, set up environment vars for Docker interaction using a username / password combination:
 
 ```
 export MARTIN_DOCKER_USERNAME=XXXXXXXXXXXX
@@ -24,37 +24,37 @@ export MARTIN_DOCKER_PASSWORD=XXXXXXXXXXXX
 export MARTIN_DOCKER_HOST=XXXXXXXXXXXX
 ```
 
-2.  Add a line to your `/etc/hosts` so `martin.local` domain points to your local loopback interface.
+1. Add a line to your `/etc/hosts` so `martin.local` domain points to your local loopback interface.
 
 ```
 127.0.0.1 martin.local
 ```
 
-3. Start the Martin service by using the following command inside your SBT shell:
+2. Start the Martin service by using the following command inside your SBT shell:
 
 ```
 http/re-start
 ```
 
-4. Open your browser at [martin.local:9000](http://martin.local:9000) to confirm the service is operational.
+3. Open your browser at [martin.local:9000](http://martin.local:9000) to confirm the service is operational.
 
-5. Configure some Docker environment variables in `docker-machine env default`.
+4. Configure some Docker environment variables in `docker-machine env default`.
 
 ```
 eval $(docker-machine env default)
 
 ```
 
-6. Configure Docker to login to your Git repository. This will write a JSON configuration file to `~/.docker/config.json`, which contains the login credentials you just provided, and is a standard Docker point of configuration:
+5. Configure Docker to login to your Git repository. This will write a JSON configuration file to `~/.docker/config.json`, which contains the login credentials you just provided, and is a standard Docker point of configuration:
 
 ```
 docker login -u myuser -p mypass -e myemail docker.xxxx.null.net
 ```
-7. Verify your installation by pulling the following image:
+6. Verify your installation by pulling the following image:
 
 `docker pull docker.xxxx.xxxx.com/xxxxx/build-name-3-2-jdk8`
 
-8. Automate Martin when running the Docker image:
+7. Automate Martin when running the Docker image:
 
 From the root of your Martin source tree, run the following command:
 
