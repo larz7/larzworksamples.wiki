@@ -48,35 +48,13 @@ http/re-start
 
 4. Open your browser at [martin.local:9000](http://martin.local:9000) to confirm the service is operational.
 
-### Running tests
-
-To run tests, you must have `promtool` and `overhaul` available in your path. Run the scripts to fetch `promtool` and `overhaul` and install to `/usr/local/bin`:
-
-```sh
-./bin/install-promtool
-./bin/install-overhaul
-```
-
-```
-docker-machine status default
-```
-
-If the `default` machine isn't already running, you should be able to start it.
-
-```
-docker-machine start default
-```
-```
-ping $(docker-machine ip default)
-```
-
-You need to configure some Docker environment variables in `docker-machine env default`.
+5. Configure some Docker environment variables in `docker-machine env default`.
 
 ```
 eval $(docker-machine env default)
 ```
 
-All images are stored in a private registry, but there is a primary development repository, and in order to configure it you must tell docker how to login to it. The following is an example:
+Configure Docker to login to your Git repository:
 
 ```
 docker login -u myuser -p mypass -e myemail docker.xxxx.null.net
@@ -90,9 +68,9 @@ Verify your installation with the following image pull.
 docker pull docker.xxxx.xxxx.com/xxxxx/build-name-3-2-jdk8
 
 
-### Locally Running the Docker Image
+# Automate Martin when Running the Docker Image
 
-Automate Martin using following command from the root of the Martin source tree.
+Automate Martin using the following command from the root of your Martin source tree.
 
 ```
 docker run --rm \
@@ -116,11 +94,11 @@ GITHUB_USER=xxxxxxxxxxxx
 GITHUB_TOKEN=xxxxxxxxxxxx
 ```
 
-### Administration
+## Create Namespaces
 
 Admin tasks facilitate running the systems locally and production operations.
 
-#### Create a set of namespaces in thea datacenter
+#### Create a set of namespaces in the datacenter
 
 When adding a datacenter to the system, be sure to create appropriate namesapces for that location.
 
@@ -132,19 +110,8 @@ curl -v -X POST \
 https://HOST/v1/datacenters/us-east-1/namespaces
 ```
 
-#### Register a manual deployment
 
-You will need a Cassandra service registered as cass-websrv--4-8-4--infrastructure and you want to make this available to be depended on as cass-websrv@4.8
-
-```
-curl -vL -X POST \
--H "Content-type: application/json" \
--H "Cookie:martin.session=$NELSON_SESSION" \
--d '{ "datacenter": "everyman", "namespace": "devel", "service_type": "dev-xxx-cass-dev", "version": "4.8.4", "hash": "xxxxxxxxxx", "description": "shared development cassandra", "port": 9042 }'  https://nelson.xxx.xxxxxn.net/v1/deployments
-
-```
-
-### Launching Containers
+## Launching Containers
 
 <p>The Docker commands used to start the system:</p>
 
