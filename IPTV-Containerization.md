@@ -1,31 +1,22 @@
 # Overview
 <p>IPTV software development lifecycle and deployment runs in a containerized datacenter deployed on The Google Compute Engine (GCE) cloud container service. The purpose of having a containerized datacenter is to isolate  development from corporate network traffic while providing a secure and convenient environment for software engineers. Containers can be torn down and rebuilt quickly without large scale overhead such as memory consumption.<p>
 <h1>Container Orchestration</h1>
-Martin is a homegrown IPTV container orchestration tool deployed inside the datacenters and maintained inside your source code repo in Git.<p>
+Martin is a homegrown IPTV container orchestration tool deployed inside a Docker datacenter and maintained inside your source code repo in Git.<p>
 
-Docker containers will sync with you Git account, Martin's runtime scheduler, and Travis CI/CD build tool.<p>
+After completing the Docker-Martin configuration steps, your Docker container will sync with your Git account, Martin's runtime scheduler, and Travis CI/CD build tool.<p>
 
 ## Docker-Martin Configuration
 <p>
-
-<p>Martin is implemented with OAuth. It requires installing in your Git repo.</p>
-
-<p>Martin requires an HTTPS domain with a callback URL of: <code>https://your.martin.domain.net/auth/exchange</code>.</p>
-
-<p>Take the <code>clientId</code> and <code>clientSecret</code> supplied by GitHub and add them to the Martin configuration. This process works equally well on both <a href="https://github.com">github.com</a> and GitHub Enterprise.</p>
-
-<p>After completion of the above steps you will be able to browse to the Martin URL and login using your Git account. If you encounter problems during this setup process, check Martin's logs for anomalies.</p>
-
-<p>Martin uses the following minimum requirements:</p>
+Martin uses the following minimum requirements:</p>
 
 <ul>
 <li>8-16GB of RAM</li>
 <li>100GB of disk space (preferably SSDs)</li>
 <li>Ubuntu 15.10 (Docker runs faster on Debian bases)</li>
+<li>Martin requires an HTTPS domain with a callback URL of: <code>https://your.martin.domain.net/auth/exchange</code>.</li>
 </ul>
 ```
-# Set up Docker
-
+<p>
 1. Set up environment vars for Docker interaction using a username / password combination:
 
 ```
