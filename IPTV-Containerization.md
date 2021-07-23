@@ -109,7 +109,9 @@ MARTIN_DOMAIN=your.nelson.domain.com
 Your Docker-Martin integration is complete.
 
 # Configure Travis CI
-Travis CI is integrated into the IPTV environment. To generate builds, configure the `.travis.yml` file to point to the root of your Git repository. Next, run:
+Travis CI is integrated into the IPTV environment. To generate builds, configure the `.travis.yml` file to point to the root of your Git repository. 
+
+Run:
 
 ```
 language: scala
