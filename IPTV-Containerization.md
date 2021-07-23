@@ -2,7 +2,7 @@
 <p>IPTV software development lifecycle and deployment runs in a containerized datacenter. The purpose of having a containerized datacenter is to isolate software development from corporate network traffic while providing a secure and convenient environment for software engineers. Containers can be torn down and rebuilt quickly without large scale overhead such as memory consumption.<p>
 
 # Docker-Martin Configuration
-Martin is a homegrown IPTV container orchestration tool and runtime scheduler deployed inside a Docker datacenter. After completing the following Docker-Martin integration steps, your source code repo in Git will be sync with your datacenter. You can additionally sync with the Travis CI/CD build tool.<p>
+Martin is a homegrown IPTV container orchestration tool and runtime scheduler deployed inside a Docker datacenter. After completing the following Docker-Martin integration steps, your source code repo in Git will be sync with your datacenter. You can additionally sync'd with the Travis CI/CD build tool.<p>
 
 Prerequisites
 * You will need to have Ubuntu 15.10 installed and an HTTPS domain with a callback URL of: <code>https://your.martin.domain.net/auth/exchange</code>.
@@ -38,13 +38,13 @@ http/re-start
 
 3. Open your browser at [martin.local:9000](http://martin.local:9000) to confirm the service is operational.
 
-4. Configure some Docker environment variables in `docker-machine env default`.
+4. Configure Docker environment variables in `docker-machine env default`.
 
 ```
 eval $(docker-machine env default)
 ```
 
-5. Configure Docker to login to your Git repository. This will write a JSON configuration file to `~/.docker/config.json`, which contains the login credentials you just provided:
+5. Configure Docker to login to your Git repository. This command will write a JSON configuration file to `~/.docker/config.json`, which contains the login credentials you provided:
 
 ```
 docker login -u myuser -p mypass -e myemail docker.xxxx.null.net
@@ -70,7 +70,7 @@ docker run --rm \
   docker.xxxx.xxxxx.com/units/martin:latest
 ```
 
-The `martin.env` file will look like:
+The `martin.env` file will look like this:
 
 ```
 MARTIN_SECURITY_BLOB=xxxxxxxxxxxx
