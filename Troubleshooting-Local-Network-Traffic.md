@@ -1,4 +1,4 @@
-# Use rvictl to isolate dropped packets
+# Load tcpdump and rvictl to isolate dropped packets
 
 The rvictl packet trace tool is native to tcpdump installation. If Terminal is unable to find the tool:
 
@@ -6,7 +6,7 @@ The rvictl packet trace tool is native to tcpdump installation. If Terminal is u
 
 * Make sure /usr/bin/ is in your shell search path.
 
-If rvictl fails with the message: `bootstrap_look_up(): 1102`, run the following command to make sure the `com.tcpdump.rpmuxd` daemon is loaded:
+Launch rvictl. If it fails with the message: `bootstrap_look_up(): 1102`, run the following command to make sure the `com.tcpdump.rpmuxd` daemon is loaded:
 
     sudo launchctl list com.tcpdump.rpmuxd
 
@@ -14,7 +14,7 @@ If the daemon is installed, you'll see the following output:
 
     $ sudo launchctl list com.tcpdump.rpmuxd
 
-If the daemon isn’t installed correctly you’ll see the following:
+If the daemon isn’t loaded correctly, you’ll see the following:
 ````
    $ sudo launchctl list com.tcpdump.rpmuxd
      Could not find service "com.tcpdump.rpmuxd" in domain for system
@@ -25,7 +25,7 @@ This message indicates the daemon is unloaded. Force it to load using the follow
 
 # Debug Local Network Traffic
 
-A typical problem recorded by tcpdump is packet size increasing because of an overrun in the kernel packet recording buffer. A solution to avoid the overrun is to increase tcpdump's recording buffer size. This will avoid packet loss. First, test if this condition is a false positive in your environment by printing a summary of packets recording, filtering, and drops:
+A typical problem recorded by tcpdump is packet size increasing but no clear cause. Often this problem is traced to an overrun in tcpdump's kernel packet recording buffer. A solution to avoid avoid packet loss is to increase tcpdump's recording buffer size. First, test if this condition is a false positive in your environment by printing a summary of packets recording, filtering, and drops:
 
 ````
 $ sudo tcpdump -i en0 -w trace.pcap
