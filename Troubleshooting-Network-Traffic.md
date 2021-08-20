@@ -1,8 +1,8 @@
 # Load tcpdump and rvictl to isolate dropped packets
 
-The rvictl packet trace tool is native to tcpdump installation. If Terminal is unable to find the tool:
+One of the most common causes of software failure to run is a problem on a local network. Tp help track down the problem, use the rvictl packet trace tool, native to tcpdump installation. If Terminal is unable to find the tool:
 
-* Make sure you have the latest version of tcpdump installed.
+* Make sure you have the latest version of tcpdump installed. See [tcpdump.org](https://www.tcpdump.org/)
 
 * Make sure /usr/bin/ is in your shell search path.
 
