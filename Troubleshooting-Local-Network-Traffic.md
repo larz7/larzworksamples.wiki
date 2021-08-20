@@ -25,7 +25,7 @@ This message indicates the daemon is unloaded. Force it to load using the follow
 
 # Debug Local Network Traffic
 
-A typical problem recorded by tcpdump is packet size increasing because of an overrun in the kernel packet recording buffer. A solution to avoid the overrun is to increase tcpdump's recording buffer size. This will avoid packet loss. Test if this condition is a false positive by printing a summary of packets recording, filtering, and drops:
+A typical problem recorded by tcpdump is packet size increasing because of an overrun in the kernel packet recording buffer. A solution to avoid the overrun is to increase tcpdump's recording buffer size. This will avoid packet loss. First, test if this condition is a false positive in your environment by printing a summary of packets recording, filtering, and drops:
 
 ````
 $ sudo tcpdump -i en0 -w trace.pcap
