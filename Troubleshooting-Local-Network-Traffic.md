@@ -23,7 +23,7 @@ This message indicates the daemon is unloaded. Force it to load using the follow
 
     sudo launchctl load -w /System/Library/LaunchDaemons/com.tcpdump.rpmuxd.plist
 
-# Debug Local Network Traffic
+# Increase Buffer Size
 
 A typical problem recorded by tcpdump is packet size increasing but no clear cause. Often this problem is traced to an overrun in tcpdump's kernel packet recording buffer. A solution to avoid avoid packet loss is to increase tcpdump's recording buffer size. First, test if this condition is a false positive in your environment by printing a summary of packets recording, filtering, and drops:
 
