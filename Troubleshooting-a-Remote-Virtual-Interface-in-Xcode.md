@@ -1,4 +1,4 @@
-# Troubleshooting a Remote Virtual Interface (RVI) in Xcode
+# Using rvictl
 
 The rvictl tool is native to Xcode installation. If Terminal is unable to find the tool:
 
@@ -25,10 +25,8 @@ Could not find service "com.apple.rpmuxd" in domain for system
 This message can indicate that the daemon is unloaded. You can force it to load as follows:
 
 sudo launchctl load -w /System/Library/LaunchDaemons/com.apple.rpmuxd.plist
-Understand How Your Network Debugging Tool Deals with Local Traffic
-Some network debugging tools have problems dealing with traffic to or from the local machine, and some work best with that arrangement. Consult the documentation that comes with your tool for up-to-date information about its limitations.
 
-For example, the tcpdump tool may flag the TCP checksum of packets sent by the local machine as bad. This is because of TCP checksum offloading. It’s not a fatal problem, but if the bad checksums bother you, turn off this check by passing the -K option to tcpdump.
+# Debugging Local Network Traffic
 
 Avoid Dropped Packets by Increasing the Recording Buffer Size
 If you record all the bytes of each packet, it’s possible to overrun the kernel’s packet recording buffer. In this case, your packet trace tool should report a problem. For example, the tcpdump tool prints a summary of how many packets were recorded, filtered, and dropped when you stop the recording.
