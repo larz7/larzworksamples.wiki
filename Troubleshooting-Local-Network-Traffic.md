@@ -25,7 +25,7 @@ This message indicates the daemon is unloaded. Force it to load using the follow
 
 # Debug Local Network Traffic
 
-A typical false positive recorded by tcpdump is packet size increasing because of an overrun in the kernel packet recording buffer. In this case, rvictl will report a problem. Avoid dropped packets by increasing tcpdump's recording buffer size. Test this condition by printing a summary of packets recording, filtering, and drops:
+A typical false positive recorded by tcpdump is packet size increasing because of an overrun in the kernel packet recording buffer. In this case, rvictl will report a problem. A solution to avoid the overrun is to by increasing tcpdump's recording buffer size. This will avoid packet loss. Test this condition by printing a summary of packets recording, filtering, and drops:
 
 ````
 $ sudo tcpdump -i en0 -w trace.pcap
