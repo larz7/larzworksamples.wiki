@@ -6,22 +6,22 @@ The rvictl packet trace tool is native to tcpdump installation. If Terminal is u
 
 * Make sure /usr/bin/ is in your shell search path.
 
-If rvictl fails with the message: `bootstrap_look_up(): 1102`, run the following command to make sure the `com.apple.rpmuxd` daemon is installed and loaded:
+If rvictl fails with the message: `bootstrap_look_up(): 1102`, run the following command to make sure the `com.tcpdump.rpmuxd` daemon is installed and loaded:
 
-    sudo launchctl list com.apple.rpmuxd
+    sudo launchctl list com.tcpdump.rpmuxd
 
 If the daemon is installed correctly, you will see the following output:
 
-    $ sudo launchctl list com.apple.rpmuxd
+    $ sudo launchctl list com.tcpdump.rpmuxd
 
 If the daemon isn’t installed correctly you’ll see the following:
 ````
-   $ sudo launchctl list com.apple.rpmuxd
-     Could not find service "com.apple.rpmuxd" in domain for system
+   $ sudo launchctl list com.tcpdump.rpmuxd
+     Could not find service "com.tcpdump.rpmuxd" in domain for system
 ````
 This message can indicate that the daemon is unloaded. You can force it to load using the following command:
 
-    sudo launchctl load -w /System/Library/LaunchDaemons/com.apple.rpmuxd.plist
+    sudo launchctl load -w /System/Library/LaunchDaemons/com.tcpdump.rpmuxd.plist
 
 # Debugging Local Network Traffic
 
@@ -39,4 +39,12 @@ tcpdump: listening on en0, link-type EN10MB (Ethernet), capture size 65535 bytes
 177 packets received by filter
 0 packets dropped by kernel
 ````
-If the dropped count is non-zero, increase the packet recording buffer size by passing the -B option to tcpdump.
+If the dropped count is non-zero, increase the packet recording buffer size by passing the -t option to tcpdump:
+
+````
+tcpdump -i eth2 -t
+
+listening on eth2, link-type EN10MB (Ethernet), capture size 65535 bytes
+STP 802.1d, Config, Flags [none], bridge-id 8000.52:54:00:e1:1c:10.8003, length 43
+STP 802.1d, Config, Flags [none], bridge-id 8000.52:54:00:e1:1c:10.8003, length 43
+````
