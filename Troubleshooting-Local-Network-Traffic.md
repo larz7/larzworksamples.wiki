@@ -6,7 +6,7 @@ The rvictl packet trace tool is native to tcpdump installation. If Terminal is u
 
 * Make sure /usr/bin/ is in your shell search path.
 
-If rvictl fails with the message: `bootstrap_look_up(): 1102`, run the following command to make sure the `com.tcpdump.rpmuxd` daemon is installed and loaded:
+If rvictl fails with the message: `bootstrap_look_up(): 1102`, run the following command to make sure the `com.tcpdump.rpmuxd` daemon is loaded:
 
     sudo launchctl list com.tcpdump.rpmuxd
 
