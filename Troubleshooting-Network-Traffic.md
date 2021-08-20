@@ -1,6 +1,6 @@
 # Load tcpdump and rvictl to isolate dropped packets
 
-One of the most common causes of software failure to run is a problem on a local network. Tp help track down the problem, use the rvictl packet trace tool, native to tcpdump installation. If Terminal is unable to find the tool:
+One of the most common causes of software failure to run is a problem on a local network. To help track down the problem, use the rvictl packet trace tool, native to tcpdump installation. If Terminal is unable to find the tool:
 
 * Make sure you have the latest version of [tcpdump](https://www.tcpdump.org) installed.
 
