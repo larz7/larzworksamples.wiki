@@ -25,10 +25,14 @@ This message can indicate that the daemon is unloaded. You can force it to load 
 
 # Debugging Local Network Traffic
 
-Avoid dropped packets by increasing tcpdump's recording buffer size. If you record all the bytes of each packet, you may encounter an overrun in the kernel packet recording buffer. In this case, rvictl will report a problem. For example, the tcpdump tool prints a summary of how many packets were recorded, filtered, and dropped when you stop the recording.
+Avoid dropped packets by increasing tcpdump's recording buffer size. If you record all the bytes of each packet, you may encounter an overrun in the kernel packet recording buffer. In this case, rvictl will report a problem. Print a summary of packets recording, filtering, and drops by running:
 
 ````
 $ sudo tcpdump -i en0 -w trace.pcap
+`````
+You'll see output similar to the following:
+
+````
 tcpdump: listening on en0, link-type EN10MB (Ethernet), capture size 65535 bytes
 ^C
 94 packets captured
