@@ -10,7 +10,7 @@ If rvictl fails with the message: `bootstrap_look_up(): 1102`, run the following
 
     sudo launchctl list com.tcpdump.rpmuxd
 
-If the daemon is installed correctly, you will see the following output:
+If the daemon is installed, you'll see the following output:
 
     $ sudo launchctl list com.tcpdump.rpmuxd
 
@@ -19,13 +19,13 @@ If the daemon isn’t installed correctly you’ll see the following:
    $ sudo launchctl list com.tcpdump.rpmuxd
      Could not find service "com.tcpdump.rpmuxd" in domain for system
 ````
-This message can indicate that the daemon is unloaded. You can force it to load using the following command:
+This message indicates the daemon is unloaded. Force it to load using the following command:
 
     sudo launchctl load -w /System/Library/LaunchDaemons/com.tcpdump.rpmuxd.plist
 
-# Debugging Local Network Traffic
+# Debug Local Network Traffic
 
-Avoid dropped packets by increasing tcpdump's recording buffer size. If you record all the bytes of each packet, you may encounter an overrun in the kernel packet recording buffer. In this case, rvictl will report a problem. Print a summary of packets recording, filtering, and drops by running:
+A typical false positive recorded by tcpdump is packet size increasing because of an overrun in the kernel packet recording buffer. In this case, rvictl will report a problem. Avoid dropped packets by increasing tcpdump's recording buffer size. Test this condition by printing a summary of packets recording, filtering, and drops:
 
 ````
 $ sudo tcpdump -i en0 -w trace.pcap
