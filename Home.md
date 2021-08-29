@@ -1,1 +1,1 @@
-This is Larz's technical documentation portfolio.
+This is Larz's Verizon technical documentation portfolio.
